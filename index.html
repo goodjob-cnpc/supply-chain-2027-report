@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年供应链（计划物流部）重点工作任务规划报告</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #edf2f7;
+      --fg: #0f172a;
+      --muted: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
+    .stack-6 > * + * { margin-top: 20px; }
+    .stack-4 > * + * { margin-top: 14px; }
+    .stack-3 > * + * { margin-top: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 22px; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .badge-sq { border-radius: 6px; }
+    .badge-p0, .tag-risk {
+      border: 1px solid var(--error);
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+    }
+    .badge-p1, .tag-role {
+      border: 1px solid var(--warning);
+      color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 10%, transparent);
+    }
+    .badge-p2, .tag-build {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+    .badge-ok, .tag-eff {
+      border: 1px solid var(--success);
+      color: var(--success);
+      background: color-mix(in srgb, var(--success) 10%, transparent);
+    }
+    .badge-muted {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: color-mix(in srgb, var(--muted) 8%, transparent);
+    }
+    h1 { margin: 8px 0 6px; font-size: 22px; line-height: 1.3; font-weight: 700; }
+    h2 { margin: 4px 0 0; font-size: 16px; line-height: 1.4; font-weight: 700; }
+    h3 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; }
+    .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 17px; font-weight: 700; margin: 4px 0; }
+    .stat-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .c-primary { color: var(--primary); }
+    .c-error { color: var(--error); }
+    .c-warning { color: var(--warning); }
+    .c-success { color: var(--success); }
+    .c-muted { color: var(--muted); }
+    .pillars-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn[data-active="true"],
+    .filter-pill[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .filter-bar { padding: 14px 18px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-row + .filter-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .filter-pill {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .task-owner { font-size: 12px; color: var(--muted); }
+    .task-owner strong { color: var(--fg); }
+    .dim-box {
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      padding: 13px 14px;
+      font-size: 12.5px;
+    }
+    .panel-pain { border-left: 3px solid var(--error); }
+    .panel-sol  { border-left: 3px solid var(--primary); }
+    .panel-ben  { border-left: 3px solid var(--success); }
+    .dim-title { font-weight: 700; margin-bottom: 6px; font-size: 12.5px; }
+    .dim-box ul { margin: 0; padding-left: 16px; }
+    .dim-box li { margin-bottom: 5px; }
+    .dim-box li:last-child { margin-bottom: 0; }
+    .panel-proc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 8px 12px;
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      border-left: 4px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 6%, var(--bg));
+    }
+    .proc-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
+    .proc-text { flex: 1; min-width: 240px; color: var(--fg); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
+    th {
+      padding: 11px 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--card-border);
+    }
+    tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, transparent); }
+    .hidden { display: none !important; }
+    .empty { padding: 36px; text-align: center; font-size: 13px; color: var(--muted); }
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container stack-6">
+
+    <!-- Header -->
+    <header class="card card-pad stack-4">
+      <div class="header-top">
+        <div>
+          <div class="badges">
+            <span class="badge badge-p2">2027 供应链重点工作任务</span>
+            <span class="badge badge-ok">基于 12/15 真实调研</span>
+            <span class="badge badge-muted">痛点&amp;问题点 × 解决思路 × 预计收益 × 流程优化重点方向</span>
+          </div>
+          <h1>2027 年供应链（计划物流部）重点工作任务规划报告</h1>
+          <p class="subtitle">
+            访谈来源：2026年12月15日 上午 09:03（39分24秒）｜ 访谈对象：王丽（计划物流部）、刘勇（物流）｜ 调研人：庞程（流程）
+          </p>
+        </div>
+        <div class="badges no-print">
+          <button id="theme-toggle" class="btn" type="button">切换深/浅色</button>
+          <button onclick="window.print()" class="btn" type="button">打印 / 导出 PDF</button>
+        </div>
+      </div>
+
+      <!-- 4 Strategic Pillars -->
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">方向一 · 围绕“好电站”</div>
+          <div class="stat-val c-primary">资产全链路 + 帮扶</div>
+          <div class="stat-desc">代理商物料周转赋能、40万在建盘点系统、120/150天定时回装确认</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">方向二 · 降本提效</div>
+          <div class="stat-val c-error">400万+ 错配 &amp; AI仓网</div>
+          <div class="stat-desc">交付计划×物流合并、源头区域化KPI拉齐、AI辅助仓网测算</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">方向三 · 赋能前端一线</div>
+          <div class="stat-val c-warning">双流合一 &amp; T+1 发货</div>
+          <div class="stat-desc">退货/三方调拨废OA并入LTC（1月上线）、小安备件T+2→T+1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">方向四 · 海外增长 &amp; 合规</div>
+          <div class="stat-val c-success">海外S&amp;OP + ECN合规</div>
+          <div class="stat-desc">海外预测分级审批与滞销消化、产研BOM采购层级ECN管控</div>
+        </div>
+      </div>
+
+      <!-- Flow Dept 4 Core Value Pillars -->
+      <div class="pillars-bar">
+        <strong>流程部四大核心抓手：</strong>
+        <span class="badge badge-sq tag-build">① 从无到有流程搭建</span>
+        <span class="badge badge-sq tag-role">② 理清部门职责边界</span>
+        <span class="badge badge-sq tag-eff">③ 节点路径优化提效</span>
+        <span class="badge badge-sq tag-risk">④ 风险管控与止损挽回</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs no-print">
+      <button class="tab-btn" data-tab="details" data-active="true">1. 9 大重点任务详述（含流程优化重点方向）</button>
+      <button class="tab-btn" data-tab="overview" data-active="false">2. 一页纸全景总览表</button>
+      <button class="tab-btn" data-tab="roadmap" data-active="false">3. 实施优先级与跨部门分工边界</button>
+    </nav>
+
+    <!-- TAB 1: Details -->
+    <section id="tab-details" class="stack-4">
+      <div class="card filter-bar no-print">
+        <div class="filter-row">
+          <div class="pill-group">
+            <span class="filter-label">战略方向：</span>
+            <button class="dir-pill filter-pill" data-dir="all" data-active="true">全部 (9)</button>
+            <button class="dir-pill filter-pill" data-dir="good" data-active="false">围绕好电站 (3)</button>
+            <button class="dir-pill filter-pill" data-dir="cost" data-active="false">降本提效 (2)</button>
+            <button class="dir-pill filter-pill" data-dir="front" data-active="false">赋能一线/满意度 (2)</button>
+            <button class="dir-pill filter-pill" data-dir="overseas" data-active="false">海外增长/合规 (2)</button>
+          </div>
+          <input id="task-search" class="search-input" type="text" placeholder="搜索关键词（如 LTC、40万、ECN、T+1）" />
+        </div>
+        <div class="filter-row">
+          <div class="pill-group">
+            <span class="filter-label">流程重点筛选：</span>
+            <button class="focus-pill filter-pill" data-focus="all" data-active="true">全部抓手</button>
+            <button class="focus-pill filter-pill" data-focus="build" data-active="false">① 从无到有搭建</button>
+            <button class="focus-pill filter-pill" data-focus="role" data-active="false">② 理清部门职责</button>
+            <button class="focus-pill filter-pill" data-focus="eff" data-active="false">③ 节点路径提效</button>
+            <button class="focus-pill filter-pill" data-focus="risk" data-active="false">④ 风险管控止损</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-list" class="stack-4"></div>
+    </section>
+
+    <!-- TAB 2: Overview Table -->
+    <section id="tab-overview" class="hidden">
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46px;">序号</th>
+              <th style="width:105px;">战略方向</th>
+              <th style="width:185px;">重点工作任务</th>
+              <th style="width:92px;">优先级</th>
+              <th style="width:200px;">痛点 &amp; 问题点</th>
+              <th style="width:200px;">解决思路</th>
+              <th style="width:165px;">预计收益</th>
+              <th style="min-width:220px;">流程优化重点方向</th>
+            </tr>
+          </thead>
+          <tbody id="overview-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: Roadmap & Boundary -->
+    <section id="tab-roadmap" class="hidden stack-4">
+      <div class="grid-3">
+        <div class="card card-pad stack-3">
+          <div class="badges" style="justify-content:space-between;">
+            <span class="badge badge-sq badge-p0">P0 · 1 月立刻启动</span>
+            <span class="c-muted" style="font-size:12px;">速赢减负 &amp; 组织落地</span>
+          </div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">退货/三方调拨双流合一</strong>：调研区域/接收方审批层级，1 月尽快上线 LTC 合并流、作废 OA。</li>
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">物流交付岗合并文件修订</strong>：同步更新合并后的岗位说明书（JD）及端到端交付 SOP。</li>
+            <li><strong style="color:var(--fg);">小安备件 T+1 发货提速</strong>：将内部考核由 T+2 压至 T+1，平衡快递成本与到货体验。</li>
+          </ul>
+        </div>
+        <div class="card card-pad stack-3">
+          <div class="badges" style="justify-content:space-between;">
+            <span class="badge badge-sq badge-p1">P1 · Q1–Q2 核心攻坚</span>
+            <span class="c-muted" style="font-size:12px;">好电站 &amp; 降本 &amp; 海外</span>
+          </div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">在库+在建资产全链路系统（40万）</strong>：推进系统开发与每月未并网电站盘点确认单落地。</li>
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">代理商周转赋能 &amp; 小安代管仓定时触发</strong>：建帮扶机制、120/150 天前置强制确认回装。</li>
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">海外 S&amp;OP 预测分级审批</strong>：固化盛金/肖光宇→王耀总审批流与非洲滞销库存消化。</li>
+            <li><strong style="color:var(--fg);">产研 ECN 与 BOM 采购层级合规</strong>：联合产研合规专岗堵死口头拆料改单。</li>
+          </ul>
+        </div>
+        <div class="card card-pad stack-3">
+          <div class="badges" style="justify-content:space-between;">
+            <span class="badge badge-sq badge-p2">P2 · 全年协同攻坚</span>
+            <span class="c-muted" style="font-size:12px;">AI 仓网 &amp; 源头协同</span>
+          </div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
+            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">AI 智能仓网规划测算</strong>：引入 AI 测算工具，动态匹配市场部 2027 规划优化仓网布局。</li>
+            <li><strong style="color:var(--fg);">集成供应链源头区域化联动</strong>：推动南部供应商开发、KPI 拉齐、400万+内配运费折价与规范招标。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-pad stack-3">
+        <h3>跨部门职责边界特别提示（访谈中王丽 &amp; 刘勇重点强调）</h3>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div style="font-weight:700;color:var(--error);margin-bottom:4px;">1. 组件自提与新能内配降本（源头在集成供应链）</div>
+            <div class="stat-desc">
+              计划物流部负责<strong style="color:var(--fg);">仓网规划与执行调度</strong>；而南部供应商区域化配置、新能 40% 内配 400 多万跨区运费折入采购价、以及亿闪未招标比价规范，主责在<strong style="color:var(--fg);">集成供应链（赵总侧）</strong>，需双方拉齐 KPI 协同推进。
+            </div>
+          </div>
+          <div class="stat-box">
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">2. BOM 采购层级拆解（源头在产研，非商务口头决定）</div>
+            <div class="stat-desc">
+              海外大系统拆分采购层级属于<strong style="color:var(--fg);">研发 BOM 与 ECN 工程变更范畴</strong>，不能由商务或个别人员口头通知后端重下订单，需由流程部联合产研合规专岗建立刚性变更流程。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      2027 年供应链（计划物流部）重点工作任务规划报告 · 持续更新地址
+    </footer>
+
+  </div>
+
+  <script>
+    const focusMeta = {
+      build: { label: '① 从无到有搭建', cls: 'tag-build' },
+      role:  { label: '② 理清部门职责', cls: 'tag-role'  },
+      eff:   { label: '③ 节点路径提效', cls: 'tag-eff'   },
+      risk:  { label: '④ 风险管控止损', cls: 'tag-risk'  }
+    };
+
+    const tasks = [
+      {
+        id: 1,
+        dir: 'good',
+        dirLabel: '围绕“好电站”',
+        prio: 'P1',
+        timing: '2027 Q1–Q2',
+        title: '代理商仓储与物料周转能力帮扶及超期物料管控',
+        owner: '计划物流部 × 质量部 × 事业部',
+        pains: [
+          '公司 2027 年将“物料周转”正式写入“好电站”定义（卢总在质量会上重点点名），且与超期物料管理紧密挂钩。',
+          '全国几千家代理商无法仅靠中后台几个人管过来；部分代理商内部管理混乱、物料去向不明，甚至自购偷工减料产品建站，直接拖累电站建设质量。'
+        ],
+        solutions: [
+          '配合质量部完成“好电站”定义与物料周转监控指标搭建，将超期物料管理纳入统一体系。',
+          '建立面向代理商的仓储与物料管理赋能帮扶机制及关键控制点卡控，指导代理商提升自身账实一致、清晰仓储与高效周转能力。'
+        ],
+        benefits: [
+          '从源头杜绝物料流失与偷工减料隐患，夯实“好电站”交付质量基础。',
+          '变“后端救火管控”为“前端能力自驱”，显著提升代理商物料周转效率与账实一致性。'
+        ],
+        shortPain: '好电站纳入物料周转；几千家代理商中后台管不过来，管理混乱易致偷工减料与超期积压',
+        shortSol: '联合质量定标准建监控，建立代理商仓储物料赋能帮扶机制与关键点卡控',
+        shortBen: '提升代理商周转与账实一致，从源头保障“好电站”交付质量',
+        focusTags: ['build', 'risk'],
+        processFocus: '从 0 到 1 搭建“好电站”代理商物料周转监控、帮扶赋能与超期物料卡控流程；通过关键节点预警拦截物料去向不明与偷工减料风险，挽回物料流失损失。'
+      },
+      {
+        id: 2,
+        dir: 'good',
+        dirLabel: '围绕“好电站”',
+        prio: 'P1',
+        timing: '2027 Q1–Q2',
+        title: '在库物料及在建工程（未并网电站）资产全链路盘点与合规管控',
+        owner: '计划物流部 × 法务 × 商务 × IT',
+        pains: [
+          '现有实物盘点仅覆盖代理商仓库（在库物料），未覆盖已派工但未完工、未并网电站的在建物料。',
+          '法务涉诉时，法院要求举证“电站上的物料与签收单对齐”，因缺乏链路凭证导致公司诉不赢；同时存在代理商谎称未并网实则已拆站的欺诈风险。'
+        ],
+        solutions: [
+          '投入约 40 万元开展系统开发，建立“在库物料 + 在建工程 BOM 清单 / 条二维码”全链路管控体系。',
+          '由仓储物流统筹落地：要求所有派工后未完工/未并网电站每月除仓库盘点外，必须同步签署在建工程资产盘点确认单（配合商务安装定位器）。'
+        ],
+        benefits: [
+          '补齐法务诉讼举证与合规凭证闭环，防范未并网电站资产流失与败诉风险。',
+          '实现物料从出库、在库到电站安装并网的全生命周期透明可追溯。'
+        ],
+        shortPain: '盘点仅覆仓库未覆未并网在建电站，涉诉无法举证物料与签收单对齐，存在拆站风险',
+        shortSol: '投入40万开发全链路管控系统，推行未并网电站每月在建工程盘点确认单（配合定位器）',
+        shortBen: '补齐法务举证合规闭环，防范未并网电站资产流失与败诉风险',
+        focusTags: ['build', 'risk'],
+        processFocus: '从无到有建立“在库物料 + 未并网在建工程”月度 BOM 盘点确认流程与系统留痕节点，补齐法务举证链路，防范拆站欺诈与诉讼败诉损失。'
+      },
+      {
+        id: 3,
+        dir: 'good',
+        dirLabel: '围绕“好电站”',
+        prio: 'P1',
+        timing: '2027 Q1–Q2',
+        title: '小安资方代管仓“装修待回装”超期监控与定时确认机制',
+        owner: '计划物流部 × 小安运维',
+        pains: [
+          '农户房屋重建/装修拆回的物料存放在小安代管仓（“装修待回装”），公司以 180 天为考核红线，但小安现行流程推进极慢。',
+          '到了 180 天仍未明确是否回装（部分农户已找竞品重装拿初装费），导致计划物流侧不敢动料，物料长期滞留占用仓库与资金。'
+        ],
+        solutions: [
+          '在流程中建立前置定时触发机制，将确认节点由 180 天事后催办提前至 120 天 / 150 天，系统自动触发强制小安与农户核实是否如期回装并推送结论。',
+          '一旦系统反馈确定不回装，计划物流立即启动物料拉回复用（转作备件或重新建站）。'
+        ],
+        benefits: [
+          '大幅缩短代管仓物料滞留周期，盘活呆滞库存实现二次复用。',
+          '提前识别农户流失风险，减少被竞品抢单带来的资产沉没损失。'
+        ],
+        shortPain: '装修待回装180天考核但流程慢，到期仍不明确是否回装，计划物流不敢动料致滞留',
+        shortSol: '建立120/150天前置定时触发机制，强制核实推送结论，不回装立即拉回复用',
+        shortBen: '缩短滞留周期、盘活呆滞物料二次复用、减少竞品抢单损失',
+        focusTags: ['eff', 'risk'],
+        processFocus: '重构代管仓确认节点与触发路径，将 180 天事后催办前移为 120/150 天系统自动定时触发强制确认，加速呆滞料回收复用、止损竞品抢单。'
+      },
+      {
+        id: 4,
+        dir: 'cost',
+        dirLabel: '降本提效',
+        prio: 'P0',
+        timing: '2026.12 – 2027.01',
+        title: '交付计划与物流合并为“物流交付岗”端到端组织变革',
+        owner: '计划物流部 × 流程部',
+        pains: [
+          '原“交付计划组”与“物流组”分属两个部门：交付计划负责前段齐套/替代料/推送，物流负责后段排车/拼车。',
+          '内部交接链路长、人效受限；前端业务部门及代理商查单时需先问交付计划再问物流，两头对接体验差。'
+        ],
+        solutions: [
+          '正式合并两部门为“物流交付组 / 物流交付岗”，由同一岗位端到端（齐套→替代料→排车→拼车→交付）一竿子插到底负责单据交付。',
+          '协同流程部全面修订合并后的岗位说明书（JD）以及原有跨组流转的作业流程与制度文件。'
+        ],
+        benefits: [
+          '直接提升内部人均效能，消除两段式交接等待与内部沟通成本。',
+          '为业务部门和代理商提供单一对接窗口（问一个人即可），显著提升内外客户满意度。'
+        ],
+        shortPain: '交付计划与物流拆分两段，内部人效受限，代理商/业务查单需两头对接',
+        shortSol: '合并为“物流交付岗”端到端一竿子负责到底，全面修订岗位说明书与流程文件',
+        shortBen: '提升内部人效，实现单一窗口对接，提升内外客户交付满意度',
+        focusTags: ['role', 'eff'],
+        processFocus: '同步组织合并重构端到端交付流程与岗位职责（JD），取消交付计划与物流两段交接节点，打通单一窗口工作路径、提升人均效能。'
+      },
+      {
+        id: 5,
+        dir: 'cost',
+        dirLabel: '降本提效',
+        prio: 'P2',
+        timing: '2027 全年',
+        title: '组件自提物流源头协同（区域化/KPI拉齐）+ AI 智能仓网规划',
+        owner: '计划物流部 × 集成供应链 × 市场部',
+        pains: [
+          '组件自提物流在计划物流端可操作空间极小，源头在于集成供应链供应商集中在江浙，而明年业务重心在贵州、重庆、四川等南部，运距过长导致成本难降，且双方 KPI 未拉齐。',
+          '新能内配（今年60%、明年40%）产能集中在江浙发往南北，今年已致 400 多万元物流亏损，且内配物流绑定亿闪未经市场化比价招标（二道报价贵），两头推高物流费。',
+          '现有仓网布局靠人工粗颗粒度测算，难以精准匹配明年市场规划。'
+        ],
+        solutions: [
+          '厘清职责边界：推动集成供应链做好南部供应商源头区域化配置并拉齐双方物流降本 KPI；推动 400 万+ 内配跨区运费由集成供应链与新能谈判折入采购价，并规范内配物流比价招标。',
+          '计划物流部主导引入 AI 辅助测算软件，结合市场部 2027 业务规划动态测算最优仓网布局。'
+        ],
+        benefits: [
+          '从源头压降跨区干线运输成本，避免 400 万+ 内配错配运费硬亏与无招标溢价。',
+          '通过 AI 精细化仓网规划，实现“最优运输成本 + 最优服务体验”双达标。'
+        ],
+        shortPain: '南部需求与江浙产能错配、KPI未拉齐；新能内配年亏400万+且亿闪未招标；仓网人工测算粗',
+        shortSol: '联动供应链做源头区域化配置/KPI拉齐/内配运费折价；引入AI软件动态测算最优仓网',
+        shortBen: '源头压降干线成本、止住400万+内配硬亏、实现仓网成本与体验最优',
+        focusTags: ['role', 'risk'],
+        processFocus: '理清计划物流部（仓网与执行）与集成供应链（源头区域化配置、内配 400 万+ 运费折价及招标规范）职责边界并拉齐 KPI，叠加 AI 仓网测算从源头止损跨区溢价。'
+      },
+      {
+        id: 6,
+        dir: 'front',
+        dirLabel: '赋能一线/满意度',
+        prio: 'P0',
+        timing: '2027 年 1 月上线',
+        title: '客户经理减负——退货与三方调拨“OA + LTC 双流合一”',
+        owner: '计划物流部 × 事业部 × IT × 流程部',
+        pains: [
+          '事业部反馈客户经理职责过杂、精力分散。',
+          '目前代理商发起“三方调拨”和“退货”，必须先由客户经理在 OA 提申请（经区域、物控等审批），批完后代理商再到 LTC 系统重新提单，双系统重复流转极低效。'
+        ],
+        solutions: [
+          '2027 年 1 月尽快推动 IT 改造上线：将原 OA 中的审批节点（区域、物控、接收方防坏账审批）整合嵌入 LTC 系统，直接作废原 OA 流程。',
+          '提前与区域调研精简审批层级（兼顾接收方防坏账风控与流程长度），实现代理商在 LTC 一键提单、审完直接执行。'
+        ],
+        benefits: [
+          '彻底免除客户经理代提 OA 的事务性负担，释放一线精力聚焦业务拓展。',
+          '双流合一大幅压缩退货与三方调拨耗时，同时守住区域接收方防坏账风控底线。'
+        ],
+        shortPain: '退货/三方调拨须客户经理先提OA、代理商再提LTC，双系统重复填报审批耗费一线精力',
+        shortSol: '1月推动IT将审批节点并入LTC并作废OA，调研平衡区域接收方防坏账与审批长度',
+        shortBen: '释放客户经理精力、单流闭环提效、守住区域防坏账风控底线',
+        focusTags: ['eff', 'risk'],
+        processFocus: '合并作废原 OA 审批流，将区域/物控/接收方审批节点精简嵌入 LTC 单流闭环；免除客户经理代提冗余动作提效，同时守住接收方防坏账风控节点。'
+      },
+      {
+        id: 7,
+        dir: 'front',
+        dirLabel: '赋能一线/满意度',
+        prio: 'P0',
+        timing: '2027 Q1',
+        title: '小安运维备件发货时效升级（T+2 → T+1 内部提速）',
+        owner: '计划物流部 × 小安运维',
+        pains: [
+          '明年运维业务与备品备件需求放量，小安提出从当前三四天到货压至 T+2 到货（甚至次日达）。',
+          '若强行用专车压缩在途运输时间，公司物流成本极高，且部分偏远地区专车一日也难送达。'
+        ],
+        solutions: [
+          '合理切分“内部流程流转”与“外部在途运输”，针对小安备件单据将计划物流内部发货考核由今年 T+2 压缩至 T+1 发货。',
+          '前端压缩内部流转 1 天后，继续依托经济型快递/干线保障大部分订单次日或第三天送达（1–2 天送达）。'
+        ],
+        benefits: [
+          '在不显著增加专车运费的前提下，将运维备件到货周期整体提前 1 天。',
+          '显著提升小安运维响应速度与第一曲线终端服务满意度。'
+        ],
+        shortPain: '明年运维备件放量，小安要求次日/T+2到货，但纯靠专车成本极高且偏远地区难实现',
+        shortSol: '压缩内部流转，将小安备件发货考核由T+2压至T+1，以合理成本保障1–2天送达',
+        shortBen: '严控专车成本前提下整体提速1天，提升运维响应与服务满意度',
+        focusTags: ['eff'],
+        processFocus: '聚焦内部订单处理与审单流转工作路径压缩（T+2 压至 T+1），用流程内部提速替代高价专车运输，在控本前提下显著提升交付时效。'
+      },
+      {
+        id: 8,
+        dir: 'overseas',
+        dirLabel: '海外增长/合规',
+        prio: 'P1',
+        timing: '2027 Q1–Q2',
+        title: '海外产销协同（S&OP）细化——预测分级审批与滞销库存消化',
+        owner: '计划物流部 × 海外事业部 × 市场部',
+        pains: [
+          '今年虽初步拉起海外产销协同会议机制，但需求预测提报无审批、极不严谨（基层直接发 Excel 表格），预测准确率低，直接污染采购计划源头。',
+          '非洲小系统等周转较慢的库存重新出现滞销苗头，缺乏落地的消耗方案。'
+        ],
+        solutions: [
+          '比照国内系统化审批机制重构海外预测提报流：基层提报 → 一级审批（盛金总、肖光宇等）→ 终审（海外事业部负责人王耀总）→ 下达计划物流，并强抓预测准确率提升。',
+          '在产销协同会议中细化内容，拉通市场部明确非洲小系统等慢周转/滞销库存的专项消耗方案。'
+        ],
+        benefits: [
+          '把好海外采购计划源头关，显著提升海外需求预测严谨性与准确率。',
+          '加速慢周转/滞销库存去化，降低海外库存资金占用与呆滞减值风险。'
+        ],
+        shortPain: '海外预测基层直发Excel无审批、准确率低；非洲小系统等滞销库存缺消耗方案',
+        shortSol: '建立海外预测分级审批流（盛金/肖光宇→王耀总）并考准确率；拉通市场部定滞销消化方案',
+        shortBen: '把好采购源头关、提升海外预测准确率、加速滞销库存去化降风险',
+        focusTags: ['build', 'risk'],
+        processFocus: '从无到有建立海外需求预测线上分级审批流（盛金/肖光宇→王耀总）替代无序 Excel 提报，并固化滞销库存月度消化机制，从源头管控呆滞减值风险。'
+      },
+      {
+        id: 9,
+        dir: 'overseas',
+        dirLabel: '海外增长/合规',
+        prio: 'P1',
+        timing: '2027 Q1–Q2',
+        title: '产研 BOM 采购层级与 ECN 工程变更合规管控',
+        owner: '产研 × 集成供应链 × 计划物流部 × 流程部',
+        pains: [
+          '产研 ECN 变更与 BOM 采购层级管理极其混乱：如海外大系统降本拆分为非洲当地采电视机+国内采其他料，后期天线出问题又口头通知单独买天线、重下订单。',
+          '全程无 ECN 审批流程，研发还推称“这是商务上的事”，导致后端计划与采购极度混乱、不合规，且明年大系统采购层级预计仍有大量变动。'
+        ],
+        solutions: [
+          '将此项纳入内部合规协同重点，由流程部联合新入职的产研/物料合规专岗同事，建立刚性的 BOM 采购层级定义与 ECN 工程变更流程。',
+          '明令禁止口头拆料或随意改单，任何采购层级变更必须经 ECN 评审与 BOM 生效后方可触发计划与采购执行。'
+        ],
+        benefits: [
+          '彻底消除后端计划重下单、错采漏采与呆滞料风险。',
+          '厘清产研与商务职责边界，建立规范合规的研发—供应链协同机制。'
+        ],
+        shortPain: '海外大系统拆料（电视机/天线）靠口头通知重下单、无ECN流程，产研推给商务致后端混乱',
+        shortSol: '联合产研合规专岗建立刚性BOM采购层级与ECN变更审批流，严禁口头拆料改单',
+        shortBen: '消除错采漏采与重下单风险，建立规范的研发—采购—计划合规协同',
+        focusTags: ['build', 'role', 'risk'],
+        processFocus: '理清产研（BOM/ECN 主责）与商务/采购职责边界，从无到有建立刚性 ECN 工程变更审批流，严禁口头拆料改单，防范错采漏采与呆滞损失。'
+      }
+    ];
+
+    let curDir = 'all';
+    let curFocus = 'all';
+
+    function prioBadge(p) {
+      if (p === 'P0') return 'badge-p0';
+      if (p === 'P1') return 'badge-p1';
+      return 'badge-p2';
+    }
+
+    function renderFocusTags(tags) {
+      return tags.map(k => `<span class="badge badge-sq ${focusMeta[k].cls}" style="font-size:11px;padding:1px 7px;">${focusMeta[k].label}</span>`).join(' ');
+    }
+
+    function renderTasks() {
+      const q = document.getElementById('task-search').value.trim().toLowerCase();
+      const filtered = tasks.filter(t => {
+        const matchD = curDir === 'all' || t.dir === curDir;
+        const matchF = curFocus === 'all' || t.focusTags.includes(curFocus);
+        const hay = (t.dirLabel + t.title + t.owner + t.pains.join('') + t.solutions.join('') + t.benefits.join('') + t.processFocus).toLowerCase();
+        return matchD && matchF && (!q || hay.includes(q));
+      });
+
+      const list = document.getElementById('task-list');
+      if (!filtered.length) {
+        list.innerHTML = '<div class="card empty">未找到匹配的任务，请调整筛选条件。</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => `
+        <article class="card card-pad stack-4">
+          <div class="task-head">
+            <div>
+              <div class="badges">
+                <span class="badge badge-sq ${prioBadge(t.prio)}">${t.prio} · ${t.timing}</span>
+                <span class="badge badge-sq badge-muted">${t.dirLabel}</span>
+              </div>
+              <h2>任务 ${t.id}：${t.title}</h2>
+            </div>
+            <div class="task-owner"><strong>协同方：</strong>${t.owner}</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="dim-box panel-pain">
+              <div class="dim-title c-error">痛点 &amp; 问题点</div>
+              <ul class="c-muted">${t.pains.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="dim-box panel-sol">
+              <div class="dim-title c-primary">解决思路</div>
+              <ul>${t.solutions.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="dim-box panel-ben">
+              <div class="dim-title c-success">预计收益</div>
+              <ul>${t.benefits.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="panel-proc">
+            <div class="proc-tags">
+              <strong class="c-primary">流程优化重点方向：</strong>
+              ${renderFocusTags(t.focusTags)}
+            </div>
+            <div class="proc-text">${t.processFocus}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderOverview() {
+      const tbody = document.getElementById('overview-body');
+      tbody.innerHTML = tasks.map(t => `
+        <tr>
+          <td style="font-weight:700;color:var(--muted);">0${t.id}</td>
+          <td style="color:var(--muted);font-weight:600;">${t.dirLabel}</td>
+          <td style="font-weight:700;">${t.title}</td>
+          <td>
+            <span class="badge badge-sq ${prioBadge(t.prio)}">${t.prio}</span>
+            <div style="color:var(--muted);margin-top:4px;font-size:11.5px;">${t.timing}</div>
+          </td>
+          <td style="color:var(--muted);">${t.shortPain}</td>
+          <td>${t.shortSol}</td>
+          <td style="color:var(--success);font-weight:600;">${t.shortBen}</td>
+          <td>
+            <div class="badges" style="margin-bottom:5px;">${renderFocusTags(t.focusTags)}</div>
+            <div>${t.processFocus}</div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        const target = btn.dataset.tab;
+        ['details', 'overview', 'roadmap'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Filters
+    document.querySelectorAll('.dir-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dir-pill').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        curDir = btn.dataset.dir;
+        renderTasks();
+      });
+    });
+    document.querySelectorAll('.focus-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-pill').forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        curFocus = btn.dataset.focus;
+        renderTasks();
+      });
+    });
+    document.getElementById('task-search').addEventListener('input', renderTasks);
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    renderTasks();
+    renderOverview();
+  </script>
+</body>
+</html>
