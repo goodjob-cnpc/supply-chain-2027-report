@@ -1,457 +1,513 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 年供应链（计划物流部）重点工作任务规划报告</title>
+  <!-- 引入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang SC"',
+              '"Hiragino Sans GB"',
+              '"Microsoft YaHei"',
+              '"Segoe UI"',
+              'Roboto',
+              'sans-serif'
+            ]
+          },
+          colors: {
+            darkbg: '#0b1120',
+            darkcard: '#111827'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --card-border: #edf2f7;
-      --fg: #0f172a;
-      --muted: #475569;
-      --placeholder: #94a3b8;
-      --primary: #2563eb;
-      --primary-fg: #ffffff;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #dc2626;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    html.dark {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
-      --card-border: #1e293b;
-      --fg: #f1f5f9;
-      --muted: #94a3b8;
-      --placeholder: #64748b;
-      --primary: #3b82f6;
-      --primary-fg: #ffffff;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --error: #f87171;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
+    /* 基础平滑过渡与排版细节 */
     body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .container { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
-    .stack-6 > * + * { margin-top: 20px; }
-    .stack-4 > * + * { margin-top: 14px; }
-    .stack-3 > * + * { margin-top: 10px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+
+    /* 自定义极简滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    .card-pad { padding: 20px 22px; }
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+    ::-webkit-scrollbar-track {
+      background: transparent;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.5;
     }
-    .badge-sq { border-radius: 6px; }
-    .badge-p0, .tag-risk {
-      border: 1px solid var(--error);
-      color: var(--error);
-      background: color-mix(in srgb, var(--error) 10%, transparent);
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
     }
-    .badge-p1, .tag-role {
-      border: 1px solid var(--warning);
-      color: var(--warning);
-      background: color-mix(in srgb, var(--warning) 10%, transparent);
-    }
-    .badge-p2, .tag-build {
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 10%, transparent);
-    }
-    .badge-ok, .tag-eff {
-      border: 1px solid var(--success);
-      color: var(--success);
-      background: color-mix(in srgb, var(--success) 10%, transparent);
-    }
-    .badge-muted {
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: color-mix(in srgb, var(--muted) 8%, transparent);
-    }
-    h1 { margin: 8px 0 6px; font-size: 22px; line-height: 1.3; font-weight: 700; }
-    h2 { margin: 4px 0 0; font-size: 16px; line-height: 1.4; font-weight: 700; }
-    h3 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; }
-    .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 960px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .grid-4 { grid-template-columns: 1fr; }
-    }
-    .stat-box {
-      border: 1px solid var(--card-border);
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 13px 14px;
-    }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 17px; font-weight: 700; margin: 4px 0; }
-    .stat-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-    .c-primary { color: var(--primary); }
-    .c-error { color: var(--error); }
-    .c-warning { color: var(--warning); }
-    .c-success { color: var(--success); }
-    .c-muted { color: var(--muted); }
-    .pillars-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: var(--bg);
-      font-size: 12px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tab-btn[data-active="true"],
-    .filter-pill[data-active="true"] {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-    .filter-bar { padding: 14px 18px; }
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .filter-row + .filter-row {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--card-border);
-    }
-    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .filter-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
-    .filter-pill {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 500;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .search-input {
-      width: 260px;
-      max-width: 100%;
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); }
-    .task-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-border);
-    }
-    .task-owner { font-size: 12px; color: var(--muted); }
-    .task-owner strong { color: var(--fg); }
-    .dim-box {
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid var(--card-border);
-      padding: 13px 14px;
-      font-size: 12.5px;
-    }
-    .panel-pain { border-left: 3px solid var(--error); }
-    .panel-sol  { border-left: 3px solid var(--primary); }
-    .panel-ben  { border-left: 3px solid var(--success); }
-    .dim-title { font-weight: 700; margin-bottom: 6px; font-size: 12.5px; }
-    .dim-box ul { margin: 0; padding-left: 16px; }
-    .dim-box li { margin-bottom: 5px; }
-    .dim-box li:last-child { margin-bottom: 0; }
-    .panel-proc {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 8px 12px;
-      border-radius: 9px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
-      border-left: 4px solid var(--primary);
-      background: color-mix(in srgb, var(--primary) 6%, var(--bg));
-    }
-    .proc-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
-    .proc-text { flex: 1; min-width: 240px; color: var(--fg); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
-    th {
-      padding: 11px 12px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 12px;
-      vertical-align: top;
-      border-bottom: 1px solid var(--card-border);
-    }
-    tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, transparent); }
-    .hidden { display: none !important; }
-    .empty { padding: 36px; text-align: center; font-size: 13px; color: var(--muted); }
-    .footer-note { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+
+    /* 打印与导出 PDF 专属优化 */
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card { box-shadow: none; break-inside: avoid; }
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 12px !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .container-wrap {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="container stack-6">
+<body class="bg-slate-50 text-slate-900 dark:bg-darkbg dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-    <!-- Header -->
-    <header class="card card-pad stack-4">
-      <div class="header-top">
-        <div>
-          <div class="badges">
-            <span class="badge badge-p2">2027 供应链重点工作任务</span>
-            <span class="badge badge-ok">基于 12/15 真实调研</span>
-            <span class="badge badge-muted">痛点&amp;问题点 × 解决思路 × 预计收益 × 流程优化重点方向</span>
+  <div class="container-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+
+    <!-- ==================== 顶部 Header 区域 ==================== -->
+    <header class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+      <!-- 标题与操作栏 -->
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-2.5">
+          <!-- 精简双胶囊 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+              2027 年度规划
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              计划物流部 × 流程部
+            </span>
           </div>
-          <h1>2027 年供应链（计划物流部）重点工作任务规划报告</h1>
-          <p class="subtitle">
-            访谈来源：2026年12月15日 上午 09:03（39分24秒）｜ 访谈对象：王丽（计划物流部）、刘勇（物流）｜ 调研人：庞程（流程）
+          <h1 class="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+            2027 年供应链（计划物流部）重点工作任务规划报告
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            调研日期：2026年12月15日 <span class="mx-1.5 text-slate-300 dark:text-slate-700">｜</span>
+            调研人员：王丽、刘勇、侯强德、劳金祥、邹阳（计划物流部） <span class="mx-1.5 text-slate-300 dark:text-slate-700">｜</span>
+            调研整理：庞程（流程部）
           </p>
         </div>
-        <div class="badges no-print">
-          <button id="theme-toggle" class="btn" type="button">切换深/浅色</button>
-          <button onclick="window.print()" class="btn" type="button">打印 / 导出 PDF</button>
+
+        <!-- 右上角轻量操作按钮 -->
+        <div class="flex items-center gap-2.5 shrink-0 no-print">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+            aria-label="切换深浅色模式"
+          >
+            <!-- 太阳图标（深色模式显示） -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- 月亮图标（浅色模式显示） -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span>深/浅色</span>
+          </button>
+
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+            </svg>
+            <span>打印 / 导出 PDF</span>
+          </button>
         </div>
       </div>
 
-      <!-- 4 Strategic Pillars -->
-      <div class="grid-4">
-        <div class="stat-box">
-          <div class="stat-label">方向一 · 围绕“好电站”</div>
-          <div class="stat-val c-primary">资产全链路 + 帮扶</div>
-          <div class="stat-desc">代理商物料周转赋能、40万在建盘点系统、120/150天定时回装确认</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">方向二 · 降本提效</div>
-          <div class="stat-val c-error">400万+ 错配 &amp; AI仓网</div>
-          <div class="stat-desc">交付计划×物流合并、源头区域化KPI拉齐、AI辅助仓网测算</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">方向三 · 赋能前端一线</div>
-          <div class="stat-val c-warning">双流合一 &amp; T+1 发货</div>
-          <div class="stat-desc">退货/三方调拨废OA并入LTC（1月上线）、小安备件T+2→T+1</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">方向四 · 赋能海外增长</div>
-          <div class="stat-val c-success">海外 S&amp;OP 提质</div>
-          <div class="stat-desc">海外需求预测分级审批（盛金/肖光宇→王耀总）与非洲滞销库存消化</div>
-        </div>
+      <!-- 4 大战略方向概览卡（支持点击联动筛选） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button
+          type="button"
+          data-quick-dir="good"
+          class="pillar-card group text-left p-4 rounded-xl bg-slate-50/70 hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800/80 border border-slate-200/70 hover:border-blue-300 dark:border-slate-800 dark:hover:border-blue-500/50 transition-all duration-150 cursor-pointer focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+              方向一 · 围绕“好电站”
+            </span>
+            <span class="text-[11px] text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">3项 →</span>
+          </div>
+          <div class="text-base font-bold text-slate-900 dark:text-white mb-1">资产全链路 + 代理商赋能</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            代理商物料周转帮扶、40万在建盘点系统、120/150天前置回装确认
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-quick-dir="cost"
+          class="pillar-card group text-left p-4 rounded-xl bg-slate-50/70 hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800/80 border border-slate-200/70 hover:border-rose-300 dark:border-slate-800 dark:hover:border-rose-500/50 transition-all duration-150 cursor-pointer focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              方向二 · 降本提效
+            </span>
+            <span class="text-[11px] text-slate-400 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">2项 →</span>
+          </div>
+          <div class="text-base font-bold text-slate-900 dark:text-white mb-1">400万+ 错配止损 &amp; AI 仓网</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            交付计划×物流端到端合并、源头区域化与KPI拉齐、AI辅助仓网测算
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-quick-dir="front"
+          class="pillar-card group text-left p-4 rounded-xl bg-slate-50/70 hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800/80 border border-slate-200/70 hover:border-amber-300 dark:border-slate-800 dark:hover:border-amber-500/50 transition-all duration-150 cursor-pointer focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              方向三 · 赋能前端一线
+            </span>
+            <span class="text-[11px] text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">2项 →</span>
+          </div>
+          <div class="text-base font-bold text-slate-900 dark:text-white mb-1">双流合一 &amp; T+1 发货提速</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            退货/三方调拨废OA并入LTC（1月上线）、小安备件内部时效T+2→T+1
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-quick-dir="overseas"
+          class="pillar-card group text-left p-4 rounded-xl bg-slate-50/70 hover:bg-white dark:bg-slate-800/40 dark:hover:bg-slate-800/80 border border-slate-200/70 hover:border-emerald-300 dark:border-slate-800 dark:hover:border-emerald-500/50 transition-all duration-150 cursor-pointer focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              方向四 · 赋能海外增长
+            </span>
+            <span class="text-[11px] text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">1项 →</span>
+          </div>
+          <div class="text-base font-bold text-slate-900 dark:text-white mb-1">海外 S&amp;OP 提质去滞</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            海外需求预测分级审批（盛金/肖光宇→王耀总）、非洲滞销库存专项消化
+          </p>
+        </button>
       </div>
 
-      <!-- Flow Dept 4 Core Value Pillars -->
-      <div class="pillars-bar">
-        <strong>流程部四大核心抓手：</strong>
-        <span class="badge badge-sq tag-build">① 从无到有流程搭建</span>
-        <span class="badge badge-sq tag-role">② 理清部门职责边界</span>
-        <span class="badge badge-sq tag-eff">③ 节点路径优化提效</span>
-        <span class="badge badge-sq tag-risk">④ 风险管控与止损挽回</span>
+      <!-- 流程部四大核心抓手（一行浅灰优雅横条，支持点击筛选） -->
+      <div class="flex flex-wrap items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
+        <span class="font-semibold text-slate-600 dark:text-slate-300 mr-1">流程部四大核心抓手：</span>
+        <button type="button" data-quick-focus="build" class="quick-focus-btn inline-flex items-center px-2.5 py-1 rounded-lg font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:hover:bg-blue-500/25 transition-colors cursor-pointer">
+          ① 从无到有搭建
+        </button>
+        <button type="button" data-quick-focus="role" class="quick-focus-btn inline-flex items-center px-2.5 py-1 rounded-lg font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 transition-colors cursor-pointer">
+          ② 理清部门职责
+        </button>
+        <button type="button" data-quick-focus="eff" class="quick-focus-btn inline-flex items-center px-2.5 py-1 rounded-lg font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25 transition-colors cursor-pointer">
+          ③ 节点路径提效
+        </button>
+        <button type="button" data-quick-focus="risk" class="quick-focus-btn inline-flex items-center px-2.5 py-1 rounded-lg font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 transition-colors cursor-pointer">
+          ④ 风险管控止损
+        </button>
       </div>
     </header>
 
-    <!-- Tabs -->
-    <nav class="tabs no-print">
-      <button class="tab-btn" data-tab="details" data-active="true">1. 8 大重点任务详述（含流程优化重点方向）</button>
-      <button class="tab-btn" data-tab="overview" data-active="false">2. 一页纸全景总览表</button>
-      <button class="tab-btn" data-tab="roadmap" data-active="false">3. 实施优先级与跨部门分工边界</button>
+    <!-- ==================== 现代分段式导航栏 (Segmented Control) ==================== -->
+    <nav class="no-print flex justify-start" aria-label="报告视图切换">
+      <div class="inline-flex flex-wrap sm:flex-nowrap p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 gap-1 w-full sm:w-auto">
+        <button
+          type="button"
+          data-tab="details"
+          class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white"
+        >
+          重点任务详述（8项）
+        </button>
+        <button
+          type="button"
+          data-tab="overview"
+          class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        >
+          一页纸全景总览
+        </button>
+        <button
+          type="button"
+          data-tab="roadmap"
+          class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        >
+          实施路线图与职责边界
+        </button>
+      </div>
     </nav>
 
-    <!-- TAB 1: Details -->
-    <section id="tab-details" class="stack-4">
-      <div class="card filter-bar no-print">
-        <div class="filter-row">
-          <div class="pill-group">
-            <span class="filter-label">战略方向：</span>
-            <button class="dir-pill filter-pill" data-dir="all" data-active="true">全部 (8)</button>
-            <button class="dir-pill filter-pill" data-dir="good" data-active="false">围绕好电站 (3)</button>
-            <button class="dir-pill filter-pill" data-dir="cost" data-active="false">降本提效 (2)</button>
-            <button class="dir-pill filter-pill" data-dir="front" data-active="false">赋能一线/满意度 (2)</button>
-            <button class="dir-pill filter-pill" data-dir="overseas" data-active="false">赋能海外增长 (1)</button>
+    <!-- ==================== TAB 1: 重点任务详述 ==================== -->
+    <section id="tab-details" class="space-y-5">
+      <!-- 清爽紧凑的白色筛选工具条 -->
+      <div class="no-print bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <!-- 战略方向筛选 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">战略方向</span>
+            <button type="button" data-dir="all" class="dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">全部</button>
+            <button type="button" data-dir="good" class="dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">围绕“好电站”</button>
+            <button type="button" data-dir="cost" class="dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">降本提效</button>
+            <button type="button" data-dir="front" class="dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">赋能前端一线</button>
+            <button type="button" data-dir="overseas" class="dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">赋能海外增长</button>
           </div>
-          <input id="task-search" class="search-input" type="text" placeholder="搜索关键词（如 LTC、40万、S&OP、T+1）" />
+
+          <!-- 搜索框与统计/重置 -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 sm:flex-none">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                id="task-search"
+                type="text"
+                placeholder="搜索关键词或责任人（如 邹阳、LTC、40万）"
+                class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 transition-colors"
+              />
+            </div>
+            <span id="match-count" class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">显示 8 / 8 项</span>
+            <button
+              id="reset-filters"
+              type="button"
+              class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10 transition-colors cursor-pointer"
+            >
+              重置筛选
+            </button>
+          </div>
         </div>
-        <div class="filter-row">
-          <div class="pill-group">
-            <span class="filter-label">流程重点筛选：</span>
-            <button class="focus-pill filter-pill" data-focus="all" data-active="true">全部抓手</button>
-            <button class="focus-pill filter-pill" data-focus="build" data-active="false">① 从无到有搭建</button>
-            <button class="focus-pill filter-pill" data-focus="role" data-active="false">② 理清部门职责</button>
-            <button class="focus-pill filter-pill" data-focus="eff" data-active="false">③ 节点路径提效</button>
-            <button class="focus-pill filter-pill" data-focus="risk" data-active="false">④ 风险管控止损</button>
+
+        <!-- 流程抓手 & 责任人筛选 -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">流程抓手</span>
+            <button type="button" data-focus="all" class="focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">全部抓手</button>
+            <button type="button" data-focus="build" class="focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">① 从无到有搭建</button>
+            <button type="button" data-focus="role" class="focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">② 理清部门职责</button>
+            <button type="button" data-focus="eff" class="focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">③ 节点路径提效</button>
+            <button type="button" data-focus="risk" class="focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">④ 风险管控止损</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">责任人</span>
+            <button type="button" data-assignee="all" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">全部</button>
+            <button type="button" data-assignee="王丽" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">王丽</button>
+            <button type="button" data-assignee="刘勇" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">刘勇</button>
+            <button type="button" data-assignee="侯强德" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">侯强德</button>
+            <button type="button" data-assignee="劳金祥" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">劳金祥</button>
+            <button type="button" data-assignee="邹阳" class="assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer">邹阳</button>
           </div>
         </div>
       </div>
 
-      <div id="task-list" class="stack-4"></div>
+      <!-- 任务卡片列表容器 -->
+      <div id="task-list" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 2: Overview Table -->
+    <!-- ==================== TAB 2: 一页纸全景总览 ==================== -->
     <section id="tab-overview" class="hidden">
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:46px;">序号</th>
-              <th style="width:105px;">战略方向</th>
-              <th style="width:185px;">重点工作任务</th>
-              <th style="width:92px;">优先级</th>
-              <th style="width:200px;">痛点 &amp; 问题点</th>
-              <th style="width:200px;">解决思路</th>
-              <th style="width:165px;">预计收益</th>
-              <th style="min-width:220px;">流程优化重点方向</th>
-            </tr>
-          </thead>
-          <tbody id="overview-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 3: Roadmap & Boundary -->
-    <section id="tab-roadmap" class="hidden stack-4">
-      <div class="grid-3">
-        <div class="card card-pad stack-3">
-          <div class="badges" style="justify-content:space-between;">
-            <span class="badge badge-sq badge-p0">P0 · 1 月立刻启动</span>
-            <span class="c-muted" style="font-size:12px;">速赢减负 &amp; 组织落地</span>
-          </div>
-          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
-            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">退货/三方调拨双流合一</strong>：调研区域/接收方审批层级，1 月尽快上线 LTC 合并流、作废 OA。</li>
-            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">物流交付岗合并文件修订</strong>：同步更新合并后的岗位说明书（JD）及端到端交付 SOP。</li>
-            <li><strong style="color:var(--fg);">小安备件 T+1 发货提速</strong>：将内部考核由 T+2 压至 T+1，平衡快递成本与到货体验。</li>
-          </ul>
-        </div>
-        <div class="card card-pad stack-3">
-          <div class="badges" style="justify-content:space-between;">
-            <span class="badge badge-sq badge-p1">P1 · Q1–Q2 核心攻坚</span>
-            <span class="c-muted" style="font-size:12px;">好电站 &amp; 降本 &amp; 海外</span>
-          </div>
-          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
-            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">在库+在建资产全链路系统（40万）</strong>：推进系统开发与每月未并网电站盘点确认单落地。</li>
-            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">代理商周转赋能 &amp; 小安代管仓定时触发</strong>：建帮扶机制、120/150 天前置强制确认回装。</li>
-            <li><strong style="color:var(--fg);">海外 S&amp;OP 预测分级审批</strong>：固化盛金/肖光宇→王耀总审批流与非洲滞销库存消化。</li>
-          </ul>
-        </div>
-        <div class="card card-pad stack-3">
-          <div class="badges" style="justify-content:space-between;">
-            <span class="badge badge-sq badge-p2">P2 · 全年协同攻坚</span>
-            <span class="c-muted" style="font-size:12px;">AI 仓网 &amp; 源头协同</span>
-          </div>
-          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);">
-            <li style="margin-bottom:6px;"><strong style="color:var(--fg);">AI 智能仓网规划测算</strong>：引入 AI 测算工具，动态匹配市场部 2027 规划优化仓网布局。</li>
-            <li><strong style="color:var(--fg);">集成供应链源头区域化联动</strong>：推动南部供应商开发、KPI 拉齐、400万+内配运费折价与规范招标。</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card card-pad stack-3">
-        <h3>跨部门职责边界特别提示（访谈中王丽 &amp; 刘勇重点强调）</h3>
-        <div class="stat-box">
-          <div style="font-weight:700;color:var(--error);margin-bottom:4px;">组件自提与新能内配降本（源头在集成供应链）</div>
-          <div class="stat-desc">
-            计划物流部负责<strong style="color:var(--fg);">仓网规划与执行调度</strong>；而南部供应商区域化配置、新能 40% 内配 400 多万跨区运费折入采购价、以及亿闪未招标比价规范，主责在<strong style="color:var(--fg);">集成供应链（赵总侧）</strong>，需双方拉齐 KPI 协同推进。
-          </div>
+      <div class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap w-14">序号</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap w-28">战略方向</th>
+                <th class="py-3.5 px-4 font-semibold min-w-[175px]">重点工作任务</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap w-28">责任人</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap w-28">优先级与周期</th>
+                <th class="py-3.5 px-4 font-semibold min-w-[190px]">核心痛点</th>
+                <th class="py-3.5 px-4 font-semibold min-w-[190px]">解决思路</th>
+                <th class="py-3.5 px-4 font-semibold min-w-[170px]">预计收益</th>
+                <th class="py-3.5 px-4 font-semibold min-w-[210px]">流程优化重点方向</th>
+              </tr>
+            </thead>
+            <tbody id="overview-body" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <footer class="footer-note">
-      2027 年供应链（计划物流部）重点工作任务规划报告 · 持续更新地址
+    <!-- ==================== TAB 3: 实施路线图与跨部门边界 ==================== -->
+    <section id="tab-roadmap" class="hidden space-y-5">
+      <!-- 3列阶段推进卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- P0 -->
+        <div class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+                P0 · 1 月立刻启动
+              </span>
+              <span class="text-xs font-medium text-slate-400 dark:text-slate-500">速赢减负 &amp; 组织落地</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">退货/三方调拨双流合一（邹阳 / 刘勇）：</strong>
+                  调研区域及接收方审批层级，1 月尽快上线 LTC 合并流并作废原 OA。
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">物流交付岗整合文件修订（王丽 / 刘勇）：</strong>
+                  同步更新整合后的岗位说明书（JD）及端到端交付 SOP。
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">小安备件 T+1 发货提速（刘勇 / 王丽）：</strong>
+                  将内部发货考核由 T+2 压至 T+1，兼顾快递成本与到货体验。
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- P1 -->
+        <div class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                P1 · Q1–Q2 核心攻坚
+              </span>
+              <span class="text-xs font-medium text-slate-400 dark:text-slate-500">好电站 &amp; 合规 &amp; 海外</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">在库+在建资产全链路系统（刘勇 / 王丽）：</strong>
+                  推进 40 万系统开发与月度未并网电站盘点确认单落地。
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">代理商周转赋能 &amp; 代管仓前置触发（劳金祥 / 侯强德）：</strong>
+                  搭建超期与周转帮扶卡控机制，落地 120/150 天前置强制回装确认。
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">海外 S&amp;OP 预测分级审批（王丽）：</strong>
+                  固化盛金/肖光宇→王耀总审批流，推进非洲滞销库存专项消化。
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                P2 · 全年协同攻坚
+              </span>
+              <span class="text-xs font-medium text-slate-400 dark:text-slate-500">AI 仓网 &amp; 源头协同</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">AI 智能仓网规划测算（刘勇 / 王丽）：</strong>
+                  引入 AI 辅助测算工具，动态匹配市场部 2027 规划优化仓网布局。
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                <div>
+                  <strong class="text-slate-900 dark:text-white font-semibold">集成供应链源头区域化联动（王丽 / 集成供应链）：</strong>
+                  推动西南/南部供应商开发、KPI 拉齐、400万+内配运费折价与规范招标。
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 跨部门职责边界特别提示 -->
+      <div class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+            跨部门职责边界特别提示
+          </h3>
+          <span class="text-xs text-slate-400 dark:text-slate-500">（访谈中王丽 &amp; 刘勇重点强调）</span>
+        </div>
+
+        <div class="rounded-xl bg-rose-50/60 dark:bg-rose-950/25 border border-rose-100 dark:border-rose-900/40 p-5 space-y-2.5">
+          <div class="text-sm font-bold text-rose-700 dark:text-rose-300">
+            组件自提与新能内配降本（源头在集成供应链）
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-slate-900 dark:text-white">计划物流部</strong>负责仓网规划与执行调度；
+            而西南/南部供应商区域化配置、新能 40% 内配 400 余万元跨区运费折入采购价，以及亿闪未招标比价规范，主责在
+            <strong class="text-slate-900 dark:text-white">集成供应链（赵总侧）</strong>，需双方拉齐 KPI 协同推进。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-4 pb-6">
+      2027 年供应链（计划物流部）重点工作任务规划报告 · 内部汇报版
     </footer>
 
   </div>
 
+  <!-- ==================== 交互与渲染脚本 ==================== -->
   <script>
+    // 流程部四大核心抓手元数据（柔和无硬边框胶囊样式）
     const focusMeta = {
-      build: { label: '① 从无到有搭建', cls: 'tag-build' },
-      role:  { label: '② 理清部门职责', cls: 'tag-role'  },
-      eff:   { label: '③ 节点路径提效', cls: 'tag-eff'   },
-      risk:  { label: '④ 风险管控止损', cls: 'tag-risk'  }
+      build: {
+        label: '① 从无到有搭建',
+        cls: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
+      },
+      role: {
+        label: '② 理清部门职责',
+        cls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+      },
+      eff: {
+        label: '③ 节点路径提效',
+        cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+      },
+      risk: {
+        label: '④ 风险管控止损',
+        cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
+      }
     };
 
+    // 8 项重点任务完整数据（已补充对应业务责任人字段）
     const tasks = [
       {
         id: 1,
@@ -459,25 +515,26 @@
         dirLabel: '围绕“好电站”',
         prio: 'P1',
         timing: '2027 Q1–Q2',
-        title: '代理商仓储与物料周转能力帮扶及超期物料管控',
+        title: '代理商仓储与物料周转赋能及超期管控',
+        assignee: '劳金祥 / 王丽',
         owner: '计划物流部 × 质量部 × 事业部',
         pains: [
-          '公司 2027 年将“物料周转”正式写入“好电站”定义（卢总在质量会上重点点名），且与超期物料管理紧密挂钩。',
-          '全国几千家代理商无法仅靠中后台几个人管过来；部分代理商内部管理混乱、物料去向不明，甚至自购偷工减料产品建站，直接拖累电站建设质量。'
+          '公司 2027 年已将“物料周转”正式纳入“好电站”标准定义（卢总在质量会上重点部署），并与超期物料管控紧密挂钩。',
+          '全国数千家代理商分布广泛，仅靠中后台有限人力难以实现全覆盖管控；部分代理商内部账实混乱、物料去向不明，甚至私自采购劣质物料建站，直接影响电站交付质量。'
         ],
         solutions: [
-          '配合质量部完成“好电站”定义与物料周转监控指标搭建，将超期物料管理纳入统一体系。',
-          '建立面向代理商的仓储与物料管理赋能帮扶机制及关键控制点卡控，指导代理商提升自身账实一致、清晰仓储与高效周转能力。'
+          '协同质量部完善“好电站”定义与物料周转监控指标，将超期物料管理纳入统一监控体系。',
+          '建立面向代理商的仓储与物料管理赋能帮扶机制，设置关键控制点卡控，指导代理商提升账实一致性、规范仓储管理与高效周转能力。'
         ],
         benefits: [
-          '从源头杜绝物料流失与偷工减料隐患，夯实“好电站”交付质量基础。',
-          '变“后端救火管控”为“前端能力自驱”，显著提升代理商物料周转效率与账实一致性。'
+          '从源头杜绝物料流失与私采劣质料隐患，夯实“好电站”交付质量底线。',
+          '变“后端被动救火”为“前端能力自驱”，显著提升代理商物料周转效率与账实准确率。'
         ],
-        shortPain: '好电站纳入物料周转；几千家代理商中后台管不过来，管理混乱易致偷工减料与超期积压',
-        shortSol: '联合质量定标准建监控，建立代理商仓储物料赋能帮扶机制与关键点卡控',
-        shortBen: '提升代理商周转与账实一致，从源头保障“好电站”交付质量',
+        shortPain: '好电站纳入物料周转；代理商基数大、中后台难全覆盖，管理混乱易致超期积压与私采劣质料',
+        shortSol: '联合质量部定标准建监控，搭建代理商仓储赋能帮扶机制与关键点卡控',
+        shortBen: '提升周转率与账实一致性，从源头守住“好电站”交付质量',
         focusTags: ['build', 'risk'],
-        processFocus: '从 0 到 1 搭建“好电站”代理商物料周转监控、帮扶赋能与超期物料卡控流程；通过关键节点预警拦截物料去向不明与偷工减料风险，挽回物料流失损失。'
+        processFocus: '从 0 到 1 搭建“好电站”代理商物料周转监控、帮扶赋能及超期卡控流程；通过关键节点预警拦截物料去向不明与私采劣质料风险，防范物料流失损失。'
       },
       {
         id: 2,
@@ -485,22 +542,23 @@
         dirLabel: '围绕“好电站”',
         prio: 'P1',
         timing: '2027 Q1–Q2',
-        title: '在库物料及在建工程（未并网电站）资产全链路盘点与合规管控',
+        title: '在库及在建工程（未并网电站）资产全链路盘点与合规管控',
+        assignee: '刘勇 / 王丽',
         owner: '计划物流部 × 法务 × 商务 × IT',
         pains: [
-          '现有实物盘点仅覆盖代理商仓库（在库物料），未覆盖已派工但未完工、未并网电站的在建物料。',
-          '法务涉诉时，法院要求举证“电站上的物料与签收单对齐”，因缺乏链路凭证导致公司诉不赢；同时存在代理商谎称未并网实则已拆站的欺诈风险。'
+          '现有实物盘点仅覆盖代理商仓库（在库物料），尚未延伸至已派工但未完工、未并网电站的在建物料。',
+          '涉诉时法院要求举证“电站实物物料与签收单一致”，因缺乏全链路凭证导致公司面临举证不足与败诉风险；同时存在代理商谎称未并网、实则已拆站的欺诈隐患。'
         ],
         solutions: [
-          '投入约 40 万元开展系统开发，建立“在库物料 + 在建工程 BOM 清单 / 条二维码”全链路管控体系。',
-          '由仓储物流统筹落地：要求所有派工后未完工/未并网电站每月除仓库盘点外，必须同步签署在建工程资产盘点确认单（配合商务安装定位器）。'
+          '投入约 40 万元开展系统开发，构建“在库物料 + 在建工程 BOM 清单 / 条码二维码”全链路管控体系。',
+          '由仓储物流统筹落地：所有派工后未完工/未并网电站除月度仓库盘点外，同步签署《在建工程资产盘点确认单》，并配合商务部署定位器。'
         ],
         benefits: [
-          '补齐法务诉讼举证与合规凭证闭环，防范未并网电站资产流失与败诉风险。',
+          '补齐法务诉讼举证与合规凭证闭环，有效防范未并网电站资产流失与败诉风险。',
           '实现物料从出库、在库到电站安装并网的全生命周期透明可追溯。'
         ],
-        shortPain: '盘点仅覆仓库未覆未并网在建电站，涉诉无法举证物料与签收单对齐，存在拆站风险',
-        shortSol: '投入40万开发全链路管控系统，推行未并网电站每月在建工程盘点确认单（配合定位器）',
+        shortPain: '盘点仅覆仓库未覆未并网在建电站，涉诉难以举证物单一致，存在拆站欺诈隐患',
+        shortSol: '投入40万建设全链路系统，推行未并网电站月度在建资产盘点确认单（配合定位器）',
         shortBen: '补齐法务举证合规闭环，防范未并网电站资产流失与败诉风险',
         focusTags: ['build', 'risk'],
         processFocus: '从无到有建立“在库物料 + 未并网在建工程”月度 BOM 盘点确认流程与系统留痕节点，补齐法务举证链路，防范拆站欺诈与诉讼败诉损失。'
@@ -511,22 +569,23 @@
         dirLabel: '围绕“好电站”',
         prio: 'P1',
         timing: '2027 Q1–Q2',
-        title: '小安资方代管仓“装修待回装”超期监控与定时确认机制',
+        title: '小安资方代管仓“装修待回装”超期监控与前置确认机制',
+        assignee: '侯强德',
         owner: '计划物流部 × 小安运维',
         pains: [
-          '农户房屋重建/装修拆回的物料存放在小安代管仓（“装修待回装”），公司以 180 天为考核红线，但小安现行流程推进极慢。',
-          '到了 180 天仍未明确是否回装（部分农户已找竞品重装拿初装费），导致计划物流侧不敢动料，物料长期滞留占用仓库与资金。'
+          '农户房屋重建或装修拆回的物料暂存于小安代管仓（“装修待回装”），公司考核红线为 180 天，但小安现行跟进流程推进缓慢。',
+          '临近或超过 180 天仍未明确回装意向（部分农户已转向竞品重装获取初装费），导致计划物流侧无法及时处置，物料长期滞留占用库容与资金。'
         ],
         solutions: [
-          '在流程中建立前置定时触发机制，将确认节点由 180 天事后催办提前至 120 天 / 150 天，系统自动触发强制小安与农户核实是否如期回装并推送结论。',
-          '一旦系统反馈确定不回装，计划物流立即启动物料拉回复用（转作备件或重新建站）。'
+          '在流程中增设前置定时触发机制，将确认节点由 180 天事后催办前移至 120 天 / 150 天，由系统自动触发小安与农户强制核实回装意向并推送结论。',
+          '一旦系统反馈确认不再回装，计划物流立即启动物料拉回复用（转作备件或重新用于建站）。'
         ],
         benefits: [
-          '大幅缩短代管仓物料滞留周期，盘活呆滞库存实现二次复用。',
-          '提前识别农户流失风险，减少被竞品抢单带来的资产沉没损失。'
+          '大幅压缩代管仓物料滞留周期，盘活呆滞库存实现二次复用。',
+          '提前识别农户流失动向，降低被竞品抢单造成的资产沉没损失。'
         ],
-        shortPain: '装修待回装180天考核但流程慢，到期仍不明确是否回装，计划物流不敢动料致滞留',
-        shortSol: '建立120/150天前置定时触发机制，强制核实推送结论，不回装立即拉回复用',
+        shortPain: '装修待回装180天考核但推进慢，到期仍无明确结论，计划物流无法处置致长期滞留',
+        shortSol: '建立120/150天前置定时触发机制，强制核实回装结论，不回装即刻拉回复用',
         shortBen: '缩短滞留周期、盘活呆滞物料二次复用、减少竞品抢单损失',
         focusTags: ['eff', 'risk'],
         processFocus: '重构代管仓确认节点与触发路径，将 180 天事后催办前移为 120/150 天系统自动定时触发强制确认，加速呆滞料回收复用、止损竞品抢单。'
@@ -537,25 +596,26 @@
         dirLabel: '降本提效',
         prio: 'P0',
         timing: '2026.12 – 2027.01',
-        title: '交付计划与物流合并为“物流交付岗”端到端组织变革',
+        title: '交付计划与物流整合为“物流交付岗”端到端组织变革',
+        assignee: '王丽 / 刘勇',
         owner: '计划物流部 × 流程部',
         pains: [
-          '原“交付计划组”与“物流组”分属两个部门：交付计划负责前段齐套/替代料/推送，物流负责后段排车/拼车。',
-          '内部交接链路长、人效受限；前端业务部门及代理商查单时需先问交付计划再问物流，两头对接体验差。'
+          '原“交付计划组”与“物流组”分属两个团队：前者负责前段齐套、替代料与推送，后者负责后段排车与拼车。',
+          '内部交接链路冗长、人均效能受限；前端业务部门及代理商查单时需多头对接（先问交付计划再问物流），服务体验欠佳。'
         ],
         solutions: [
-          '正式合并两部门为“物流交付组 / 物流交付岗”，由同一岗位端到端（齐套→替代料→排车→拼车→交付）一竿子插到底负责单据交付。',
-          '协同流程部全面修订合并后的岗位说明书（JD）以及原有跨组流转的作业流程与制度文件。'
+          '正式整合两团队为“物流交付组 / 物流交付岗”，由同一岗位端到端全权负责（齐套 → 替代料 → 排车 → 拼车 → 交付）单据闭环。',
+          '协同流程部全面修订整合后的岗位说明书（JD）以及原有跨组流转的作业 SOP 与制度文件。'
         ],
         benefits: [
-          '直接提升内部人均效能，消除两段式交接等待与内部沟通成本。',
-          '为业务部门和代理商提供单一对接窗口（问一个人即可），显著提升内外客户满意度。'
+          '消除两段式交接等待与内部沟通内耗，直接提升团队人均效能。',
+          '为业务部门和代理商提供单一对接窗口，一站式响应查单需求，显著提升内外客户满意度。'
         ],
-        shortPain: '交付计划与物流拆分两段，内部人效受限，代理商/业务查单需两头对接',
-        shortSol: '合并为“物流交付岗”端到端一竿子负责到底，全面修订岗位说明书与流程文件',
-        shortBen: '提升内部人效，实现单一窗口对接，提升内外客户交付满意度',
+        shortPain: '交付计划与物流分段作业，内部人效受限，业务及代理商查单需两头对接',
+        shortSol: '整合为“物流交付岗”端到端全权负责，同步修订岗位说明书与作业 SOP',
+        shortBen: '消除交接内耗、提升人均效能，实现单一窗口对接与满意度跃升',
         focusTags: ['role', 'eff'],
-        processFocus: '同步组织合并重构端到端交付流程与岗位职责（JD），取消交付计划与物流两段交接节点，打通单一窗口工作路径、提升人均效能。'
+        processFocus: '同步组织整合重构端到端交付流程与岗位职责（JD），取消交付计划与物流两段交接节点，打通单一窗口工作路径、提升人均效能。'
       },
       {
         id: 5,
@@ -564,48 +624,50 @@
         prio: 'P2',
         timing: '2027 全年',
         title: '组件自提物流源头协同（区域化/KPI拉齐）+ AI 智能仓网规划',
+        assignee: '刘勇 / 王丽',
         owner: '计划物流部 × 集成供应链 × 市场部',
         pains: [
-          '组件自提物流在计划物流端可操作空间极小，源头在于集成供应链供应商集中在江浙，而明年业务重心在贵州、重庆、四川等南部，运距过长导致成本难降，且双方 KPI 未拉齐。',
-          '新能内配（今年60%、明年40%）产能集中在江浙发往南北，今年已致 400 多万元物流亏损，且内配物流绑定亿闪未经市场化比价招标（二道报价贵），两头推高物流费。',
-          '现有仓网布局靠人工粗颗粒度测算，难以精准匹配明年市场规划。'
+          '组件自提物流在执行端压降空间有限，根源在于集成供应链供应商集中在江浙，而 2027 年业务重心转向贵州、重庆、四川等西南区域，运距过长且双方降本 KPI 尚未拉齐。',
+          '新能内配（今年占 60%、明年占 40%）产能集中于江浙发往南北，今年已造成 400 余万元物流亏损；且内配物流绑定亿闪、未经市场化比价招标，存在中间加价问题，双重推高物流成本。',
+          '现有仓网布局依赖人工粗颗粒度测算，难以精准匹配 2027 年市场业务规划。'
         ],
         solutions: [
-          '厘清职责边界：推动集成供应链做好南部供应商源头区域化配置并拉齐双方物流降本 KPI；推动 400 万+ 内配跨区运费由集成供应链与新能谈判折入采购价，并规范内配物流比价招标。',
-          '计划物流部主导引入 AI 辅助测算软件，结合市场部 2027 业务规划动态测算最优仓网布局。'
+          '厘清职责边界：推动集成供应链做好西南/南部供应商源头区域化配置并拉齐双方物流降本 KPI；推动 400 万+ 内配跨区运费由集成供应链与新能谈判折入采购价，并规范内配物流市场化比价招标。',
+          '计划物流部主导引入 AI 辅助测算工具，结合市场部 2027 年业务规划动态测算最优仓网布局。'
         ],
         benefits: [
-          '从源头压降跨区干线运输成本，避免 400 万+ 内配错配运费硬亏与无招标溢价。',
-          '通过 AI 精细化仓网规划，实现“最优运输成本 + 最优服务体验”双达标。'
+          '从源头压降跨区干线运输成本，止住 400 万+ 内配错配刚性亏损，消除无招标溢价。',
+          '借助 AI 精细化仓网规划，实现“最优运输成本 + 最优履约体验”双达标。'
         ],
-        shortPain: '南部需求与江浙产能错配、KPI未拉齐；新能内配年亏400万+且亿闪未招标；仓网人工测算粗',
-        shortSol: '联动供应链做源头区域化配置/KPI拉齐/内配运费折价；引入AI软件动态测算最优仓网',
-        shortBen: '源头压降干线成本、止住400万+内配硬亏、实现仓网成本与体验最优',
+        shortPain: '西南需求与江浙产能错配、KPI未拉齐；新能内配年亏400万+且亿闪未招标；仓网人工测算粗',
+        shortSol: '联动供应链推区域化配置/KPI拉齐/内配运费折价及招标规范；引入AI工具动态测算最优仓网',
+        shortBen: '源头压降干线成本、止住400万+刚性亏损、实现仓网成本与体验双优',
         focusTags: ['role', 'risk'],
         processFocus: '理清计划物流部（仓网与执行）与集成供应链（源头区域化配置、内配 400 万+ 运费折价及招标规范）职责边界并拉齐 KPI，叠加 AI 仓网测算从源头止损跨区溢价。'
       },
       {
         id: 6,
         dir: 'front',
-        dirLabel: '赋能一线/满意度',
+        dirLabel: '赋能前端一线',
         prio: 'P0',
         timing: '2027 年 1 月上线',
         title: '客户经理减负——退货与三方调拨“OA + LTC 双流合一”',
+        assignee: '邹阳 / 刘勇',
         owner: '计划物流部 × 事业部 × IT × 流程部',
         pains: [
-          '事业部反馈客户经理职责过杂、精力分散。',
-          '目前代理商发起“三方调拨”和“退货”，必须先由客户经理在 OA 提申请（经区域、物控等审批），批完后代理商再到 LTC 系统重新提单，双系统重复流转极低效。'
+          '事业部反馈一线客户经理事务性工作繁杂、核心拓客精力分散。',
+          '当前代理商发起“三方调拨”和“退货”，须先由客户经理在 OA 代提申请（经区域、物控等审批），通过后代理商再到 LTC 系统重复提单，双系统流转效率低下。'
         ],
         solutions: [
-          '2027 年 1 月尽快推动 IT 改造上线：将原 OA 中的审批节点（区域、物控、接收方防坏账审批）整合嵌入 LTC 系统，直接作废原 OA 流程。',
-          '提前与区域调研精简审批层级（兼顾接收方防坏账风控与流程长度），实现代理商在 LTC 一键提单、审完直接执行。'
+          '2027 年 1 月推动 IT 改造尽快上线：将原 OA 中的审批节点（区域、物控、接收方防坏账审批）整体嵌入 LTC 系统，同步作废原 OA 流程。',
+          '提前调研区域审批诉求，精简审批层级（兼顾接收方防坏账风控与流转效率），实现代理商在 LTC 一键提单、审毕直接执行。'
         ],
         benefits: [
           '彻底免除客户经理代提 OA 的事务性负担，释放一线精力聚焦业务拓展。',
-          '双流合一大幅压缩退货与三方调拨耗时，同时守住区域接收方防坏账风控底线。'
+          '双流合一大幅压缩退货与三方调拨周期，同时牢牢守住区域接收方防坏账风控底线。'
         ],
-        shortPain: '退货/三方调拨须客户经理先提OA、代理商再提LTC，双系统重复填报审批耗费一线精力',
-        shortSol: '1月推动IT将审批节点并入LTC并作废OA，调研平衡区域接收方防坏账与审批长度',
+        shortPain: '退货/三方调拨须客户经理先提OA、代理商再提LTC，双系统重复填报耗费一线精力',
+        shortSol: '1月推动IT将审批节点并入LTC并作废OA，调研平衡区域防坏账风控与审批长度',
         shortBen: '释放客户经理精力、单流闭环提效、守住区域防坏账风控底线',
         focusTags: ['eff', 'risk'],
         processFocus: '合并作废原 OA 审批流，将区域/物控/接收方审批节点精简嵌入 LTC 单流闭环；免除客户经理代提冗余动作提效，同时守住接收方防坏账风控节点。'
@@ -613,28 +675,29 @@
       {
         id: 7,
         dir: 'front',
-        dirLabel: '赋能一线/满意度',
+        dirLabel: '赋能前端一线',
         prio: 'P0',
         timing: '2027 Q1',
-        title: '小安运维备件发货时效升级（T+2 → T+1 内部提速）',
+        title: '小安运维备件发货时效升级（内部考核 T+2 → T+1）',
+        assignee: '刘勇 / 王丽',
         owner: '计划物流部 × 小安运维',
         pains: [
-          '明年运维业务与备品备件需求放量，小安提出从当前三四天到货压至 T+2 到货（甚至次日达）。',
-          '若强行用专车压缩在途运输时间，公司物流成本极高，且部分偏远地区专车一日也难送达。'
+          '2027 年运维业务及备品备件需求放量，小安提出将到货周期由当前 3–4 天压缩至 T+2（甚至次日达）。',
+          '若单纯依赖专车压缩在途时长，物流成本极高，且部分偏远区域即便专车也难以次日送达。'
         ],
         solutions: [
-          '合理切分“内部流程流转”与“外部在途运输”，针对小安备件单据将计划物流内部发货考核由今年 T+2 压缩至 T+1 发货。',
-          '前端压缩内部流转 1 天后，继续依托经济型快递/干线保障大部分订单次日或第三天送达（1–2 天送达）。'
+          '合理切分“内部流转时效”与“外部在途运输”，针对小安备件订单，将计划物流内部发货考核由 T+2 压缩至 T+1。',
+          '通过内部流转提速 1 天，继续依托高性价比经济型快递/干线，保障绝大多数订单在 1–2 天内（次日或第三天）送达。'
         ],
         benefits: [
-          '在不显著增加专车运费的前提下，将运维备件到货周期整体提前 1 天。',
+          '在不显著增加专车运费的前提下，将运维备件整体到货周期提前 1 天。',
           '显著提升小安运维响应速度与第一曲线终端服务满意度。'
         ],
-        shortPain: '明年运维备件放量，小安要求次日/T+2到货，但纯靠专车成本极高且偏远地区难实现',
-        shortSol: '压缩内部流转，将小安备件发货考核由T+2压至T+1，以合理成本保障1–2天送达',
-        shortBen: '严控专车成本前提下整体提速1天，提升运维响应与服务满意度',
+        shortPain: '明年运维备件放量，小安要求T+2/次日达，纯靠专车成本极高且偏远地区难达',
+        shortSol: '压缩内部流转，将小安备件内部发货考核由T+2压至T+1，以合理成本保障1–2天送达',
+        shortBen: '严控专车成本前提下整体提速1天，提升运维响应与终端满意度',
         focusTags: ['eff'],
-        processFocus: '聚焦内部订单处理与审单流转工作路径压缩（T+2 压至 T+1），用流程内部提速替代高价专车运输，在控本前提下显著提升交付时效。'
+        processFocus: '聚焦内部审单与出库流转路径压缩（T+2 压至 T+1），以流程内部提速替代高价专车运输，在控本前提下显著提升交付时效。'
       },
       {
         id: 8,
@@ -642,153 +705,306 @@
         dirLabel: '赋能海外增长',
         prio: 'P1',
         timing: '2027 Q1–Q2',
-        title: '海外产销协同（S&OP）细化——预测分级审批与滞销库存消化',
+        title: '海外产销协同（S&OP）深化——预测分级审批与滞销库存消化',
+        assignee: '王丽',
         owner: '计划物流部 × 海外事业部 × 市场部',
         pains: [
-          '今年虽初步拉起海外产销协同会议机制，但需求预测提报无审批、极不严谨（基层直接发 Excel 表格），预测准确率低，直接污染采购计划源头。',
-          '非洲小系统等周转较慢的库存重新出现滞销苗头，缺乏落地的消耗方案。'
+          '今年虽已初步建立海外产销协同会议机制，但需求预测提报缺乏审批管控（基层直接通过 Excel 提报），严谨性与准确率偏低，直接影响采购计划源头质量。',
+          '非洲小系统等慢周转库存重现滞销苗头，亟需可落地的专项消化方案。'
         ],
         solutions: [
-          '比照国内系统化审批机制重构海外预测提报流：基层提报 → 一级审批（盛金总、肖光宇等）→ 终审（海外事业部负责人王耀总）→ 下达计划物流，并强抓预测准确率提升。',
-          '在产销协同会议中细化内容，拉通市场部明确非洲小系统等慢周转/滞销库存的专项消耗方案。'
+          '对标国内系统化管控标准，重构海外需求预测线上审批流：基层提报 → 一级审批（盛金总、肖光宇等）→ 终审（海外事业部负责人王耀总）→ 下达计划物流，并强化预测准确率考核。',
+          '细化产销协同会议议题，协同市场部明确非洲小系统等慢周转/滞销库存的专项去化方案与月度跟踪机制。'
         ],
         benefits: [
-          '把好海外采购计划源头关，显著提升海外需求预测严谨性与准确率。',
-          '加速慢周转/滞销库存去化，降低海外库存资金占用与呆滞减值风险。'
+          '严把海外采购计划源头关，显著提升海外需求预测的严谨性与准确率。',
+          '加速慢周转及滞销库存去化，降低海外库存资金占用与呆滞减值风险。'
         ],
-        shortPain: '海外预测基层直发Excel无审批、准确率低；非洲小系统等滞销库存缺消耗方案',
-        shortSol: '建立海外预测分级审批流（盛金/肖光宇→王耀总）并考准确率；拉通市场部定滞销消化方案',
-        shortBen: '把好采购源头关、提升海外预测准确率、加速滞销库存去化降风险',
+        shortPain: '海外预测基层直发Excel无审批、准确率低；非洲小系统等滞销库存缺专项去化方案',
+        shortSol: '建立海外预测分级审批流（盛金/肖光宇→王耀总）并考准确率；协同市场部定滞销消化方案',
+        shortBen: '严把采购源头关、提升海外预测准确率、加速滞销库存去化降风险',
         focusTags: ['build', 'risk'],
         processFocus: '从无到有建立海外需求预测线上分级审批流（盛金/肖光宇→王耀总）替代无序 Excel 提报，并固化滞销库存月度消化机制，从源头管控呆滞减值风险。'
       }
     ];
 
+    // 状态变量
+    let curTab = 'details';
     let curDir = 'all';
     let curFocus = 'all';
+    let curAssignee = 'all';
 
-    function prioBadge(p) {
-      if (p === 'P0') return 'badge-p0';
-      if (p === 'P1') return 'badge-p1';
-      return 'badge-p2';
+    // 优先级柔和胶囊样式
+    function getPrioBadgeClass(prio) {
+      if (prio === 'P0') return 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300';
+      if (prio === 'P1') return 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300';
+      return 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300';
     }
 
+    // 渲染流程抓手标签
     function renderFocusTags(tags) {
-      return tags.map(k => `<span class="badge badge-sq ${focusMeta[k].cls}" style="font-size:11px;padding:1px 7px;">${focusMeta[k].label}</span>`).join(' ');
+      return tags
+        .map(k => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium ${focusMeta[k].cls}">${focusMeta[k].label}</span>`)
+        .join('');
     }
 
+    // 切换 Tab 视图
+    function switchTab(targetTab) {
+      curTab = targetTab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === targetTab;
+        if (isActive) {
+          btn.className = 'tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white';
+        } else {
+          btn.className = 'tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
+        }
+      });
+
+      ['details', 'overview', 'roadmap'].forEach(id => {
+        const el = document.getElementById('tab-' + id);
+        if (el) el.classList.toggle('hidden', id !== targetTab);
+      });
+    }
+
+    // 更新筛选按钮激活态
+    function updateFilterPills() {
+      document.querySelectorAll('.dir-pill').forEach(btn => {
+        const active = btn.dataset.dir === curDir;
+        btn.className = active
+          ? 'dir-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-blue-600 text-white shadow-sm'
+          : 'dir-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+      });
+
+      document.querySelectorAll('.focus-pill').forEach(btn => {
+        const active = btn.dataset.focus === curFocus;
+        btn.className = active
+          ? 'focus-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-blue-600 text-white shadow-sm'
+          : 'focus-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+      });
+
+      document.querySelectorAll('.assignee-pill').forEach(btn => {
+        const active = btn.dataset.assignee === curAssignee;
+        btn.className = active
+          ? 'assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-indigo-600 text-white shadow-sm'
+          : 'assignee-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+      });
+
+      const q = document.getElementById('task-search').value.trim();
+      const hasFilter = curDir !== 'all' || curFocus !== 'all' || curAssignee !== 'all' || q.length > 0;
+      document.getElementById('reset-filters').classList.toggle('hidden', !hasFilter);
+    }
+
+    // 渲染 Tab 1 任务详述卡片
     function renderTasks() {
+      updateFilterPills();
       const q = document.getElementById('task-search').value.trim().toLowerCase();
       const filtered = tasks.filter(t => {
         const matchD = curDir === 'all' || t.dir === curDir;
         const matchF = curFocus === 'all' || t.focusTags.includes(curFocus);
-        const hay = (t.dirLabel + t.title + t.owner + t.pains.join('') + t.solutions.join('') + t.benefits.join('') + t.processFocus).toLowerCase();
-        return matchD && matchF && (!q || hay.includes(q));
+        const matchA = curAssignee === 'all' || t.assignee.includes(curAssignee);
+        const hay = (
+          t.dirLabel + t.title + t.assignee + t.owner +
+          t.pains.join('') + t.solutions.join('') + t.benefits.join('') + t.processFocus
+        ).toLowerCase();
+        return matchD && matchF && matchA && (!q || hay.includes(q));
       });
+
+      document.getElementById('match-count').textContent = `显示 ${filtered.length} / ${tasks.length} 项`;
 
       const list = document.getElementById('task-list');
       if (!filtered.length) {
-        list.innerHTML = '<div class="card empty">未找到匹配的任务，请调整筛选条件。</div>';
+        list.innerHTML = `
+          <div class="bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl p-12 text-center space-y-2">
+            <div class="text-sm font-medium text-slate-600 dark:text-slate-300">未找到匹配的工作任务</div>
+            <p class="text-xs text-slate-400">请尝试调整战略方向、流程抓手、责任人或搜索关键词</p>
+          </div>
+        `;
         return;
       }
 
-      list.innerHTML = filtered.map(t => `
-        <article class="card card-pad stack-4">
-          <div class="task-head">
-            <div>
-              <div class="badges">
-                <span class="badge badge-sq ${prioBadge(t.prio)}">${t.prio} · ${t.timing}</span>
-                <span class="badge badge-sq badge-muted">${t.dirLabel}</span>
+      list.innerHTML = filtered.map(t => {
+        const numStr = String(t.id).padStart(2, '0');
+        return `
+          <article class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden transition-shadow hover:shadow-md">
+            <!-- 卡片头部 -->
+            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <span class="text-2xl font-bold text-slate-200 dark:text-slate-700 leading-none select-none pt-0.5">${numStr}</span>
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ${getPrioBadgeClass(t.prio)}">
+                      ${t.prio} · ${t.timing}
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      ${t.dirLabel}
+                    </span>
+                  </div>
+                  <h2 class="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white leading-snug">
+                    ${t.title}
+                  </h2>
+                </div>
               </div>
-              <h2>任务 ${t.id}：${t.title}</h2>
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-1.5 shrink-0 pl-9 lg:pl-0">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-xs">
+                  <span class="text-indigo-500 dark:text-indigo-300 font-medium">责任人：</span>
+                  <span class="font-bold text-indigo-700 dark:text-indigo-200">${t.assignee}</span>
+                </div>
+                <div class="text-xs">
+                  <span class="text-slate-400 dark:text-slate-500">协同方：</span>
+                  <span class="font-medium text-slate-600 dark:text-slate-300">${t.owner}</span>
+                </div>
+              </div>
             </div>
-            <div class="task-owner"><strong>协同方：</strong>${t.owner}</div>
-          </div>
 
-          <div class="grid-3">
-            <div class="dim-box panel-pain">
-              <div class="dim-title c-error">痛点 &amp; 问题点</div>
-              <ul class="c-muted">${t.pains.map(x => `<li>${x}</li>`).join('')}</ul>
-            </div>
-            <div class="dim-box panel-sol">
-              <div class="dim-title c-primary">解决思路</div>
-              <ul>${t.solutions.map(x => `<li>${x}</li>`).join('')}</ul>
-            </div>
-            <div class="dim-box panel-ben">
-              <div class="dim-title c-success">预计收益</div>
-              <ul>${t.benefits.map(x => `<li>${x}</li>`).join('')}</ul>
-            </div>
-          </div>
+            <!-- 卡片中部：3列纯白分栏（柔和浅灰细分隔线） -->
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800/80">
+              <!-- 核心痛点 -->
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span>核心痛点</span>
+                </div>
+                <ul class="space-y-2 text-[13px] text-slate-600 dark:text-slate-400 list-disc pl-4 marker:text-slate-300 dark:marker:text-slate-600">
+                  ${t.pains.map(x => `<li>${x}</li>`).join('')}
+                </ul>
+              </div>
 
-          <div class="panel-proc">
-            <div class="proc-tags">
-              <strong class="c-primary">流程优化重点方向：</strong>
-              ${renderFocusTags(t.focusTags)}
+              <!-- 解决思路 -->
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                  <span>解决思路</span>
+                </div>
+                <ul class="space-y-2 text-[13px] text-slate-700 dark:text-slate-300 list-disc pl-4 marker:text-blue-300 dark:marker:text-blue-700">
+                  ${t.solutions.map(x => `<li>${x}</li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- 预计收益 -->
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>预计收益</span>
+                </div>
+                <ul class="space-y-2 text-[13px] text-slate-700 dark:text-slate-300 list-disc pl-4 marker:text-emerald-300 dark:marker:text-emerald-700">
+                  ${t.benefits.map(x => `<li>${x}</li>`).join('')}
+                </ul>
+              </div>
             </div>
-            <div class="proc-text">${t.processFocus}</div>
-          </div>
-        </article>
-      `).join('');
+
+            <!-- 卡片底部：流程优化重点方向（柔和浅蓝底条） -->
+            <div class="px-6 py-3.5 bg-blue-50/55 dark:bg-blue-950/25 border-t border-blue-100/70 dark:border-blue-900/30 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 text-[13px]">
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0 pt-0.5">
+                <span class="text-xs font-bold text-blue-700 dark:text-blue-300">流程优化重点方向</span>
+                ${renderFocusTags(t.focusTags)}
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed flex-1">
+                ${t.processFocus}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
+    // 渲染 Tab 2 一页纸全景总览表
     function renderOverview() {
       const tbody = document.getElementById('overview-body');
-      tbody.innerHTML = tasks.map(t => `
-        <tr>
-          <td style="font-weight:700;color:var(--muted);">0${t.id}</td>
-          <td style="color:var(--muted);font-weight:600;">${t.dirLabel}</td>
-          <td style="font-weight:700;">${t.title}</td>
-          <td>
-            <span class="badge badge-sq ${prioBadge(t.prio)}">${t.prio}</span>
-            <div style="color:var(--muted);margin-top:4px;font-size:11.5px;">${t.timing}</div>
-          </td>
-          <td style="color:var(--muted);">${t.shortPain}</td>
-          <td>${t.shortSol}</td>
-          <td style="color:var(--success);font-weight:600;">${t.shortBen}</td>
-          <td>
-            <div class="badges" style="margin-bottom:5px;">${renderFocusTags(t.focusTags)}</div>
-            <div>${t.processFocus}</div>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = tasks.map(t => {
+        const numStr = String(t.id).padStart(2, '0');
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-4 px-4 font-bold text-slate-400 dark:text-slate-500 align-top">${numStr}</td>
+            <td class="py-4 px-4 font-medium text-slate-600 dark:text-slate-300 align-top whitespace-nowrap">${t.dirLabel}</td>
+            <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top leading-snug">${t.title}</td>
+            <td class="py-4 px-4 align-top whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-200">${t.assignee}</span>
+            </td>
+            <td class="py-4 px-4 align-top whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold ${getPrioBadgeClass(t.prio)}">${t.prio}</span>
+              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">${t.timing}</div>
+            </td>
+            <td class="py-4 px-4 text-slate-600 dark:text-slate-400 align-top leading-relaxed">${t.shortPain}</td>
+            <td class="py-4 px-4 text-slate-700 dark:text-slate-300 align-top leading-relaxed">${t.shortSol}</td>
+            <td class="py-4 px-4 text-emerald-700 dark:text-emerald-400 font-medium align-top leading-relaxed">${t.shortBen}</td>
+            <td class="py-4 px-4 align-top leading-relaxed">
+              <div class="flex flex-wrap gap-1 mb-1.5">${renderFocusTags(t.focusTags)}</div>
+              <div class="text-slate-700 dark:text-slate-300">${t.processFocus}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    // Tabs
+    // ==================== 事件绑定 ====================
+
+    // 1. 导航 Tab 切换
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = 'false');
-        btn.dataset.active = 'true';
-        const target = btn.dataset.tab;
-        ['details', 'overview', 'roadmap'].forEach(id => {
-          document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
-        });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // 2. 顶部 4 大战略方向卡片点击联动筛选
+    document.querySelectorAll('[data-quick-dir]').forEach(card => {
+      card.addEventListener('click', () => {
+        curDir = card.dataset.quickDir;
+        curFocus = 'all';
+        curAssignee = 'all';
+        switchTab('details');
+        renderTasks();
+        document.getElementById('tab-details').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
-    // Filters
+    // 3. 顶部流程部四大抓手点击联动筛选
+    document.querySelectorAll('[data-quick-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curFocus = btn.dataset.quickFocus;
+        curDir = 'all';
+        curAssignee = 'all';
+        switchTab('details');
+        renderTasks();
+        document.getElementById('tab-details').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // 4. 筛选栏战略方向 & 流程抓手 & 责任人 & 搜索 & 重置
     document.querySelectorAll('.dir-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.dir-pill').forEach(b => b.dataset.active = 'false');
-        btn.dataset.active = 'true';
         curDir = btn.dataset.dir;
         renderTasks();
       });
     });
+
     document.querySelectorAll('.focus-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.focus-pill').forEach(b => b.dataset.active = 'false');
-        btn.dataset.active = 'true';
         curFocus = btn.dataset.focus;
         renderTasks();
       });
     });
+
+    document.querySelectorAll('.assignee-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curAssignee = btn.dataset.assignee;
+        renderTasks();
+      });
+    });
+
     document.getElementById('task-search').addEventListener('input', renderTasks);
 
-    // Theme toggle
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      curDir = 'all';
+      curFocus = 'all';
+      curAssignee = 'all';
+      document.getElementById('task-search').value = '';
+      renderTasks();
+    });
+
+    // 5. 深/浅色模式切换
     document.getElementById('theme-toggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
     });
 
+    // 初始化渲染
     renderTasks();
     renderOverview();
   </script>
