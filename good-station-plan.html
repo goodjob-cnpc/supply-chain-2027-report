@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年“好电站”专项流程后期工作计划</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang SC"',
+              '"Hiragino Sans GB"',
+              '"Microsoft YaHei"',
+              '"Segoe UI"',
+              'Roboto',
+              'sans-serif'
+            ]
+          },
+          colors: {
+            darkbg: '#0b1120',
+            darkcard: '#111827'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 12px !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; break-inside: avoid; page-break-inside: avoid; }
+      .container-wrap { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkbg dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <div class="container-wrap max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+
+    <!-- ==================== 顶部 Header ==================== -->
+    <header class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+              2027 专项流程规划
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              计划物流部 × 流程部
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+            2027 年“好电站”专项流程后期工作计划
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 no-print">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            <span>深/浅色</span>
+          </button>
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            <span>打印 / 导出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 通栏元信息 -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <span class="whitespace-nowrap">规划定位：前期工作计划（方向已明确，后续按调研持续细化）</span>
+        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+        <span class="whitespace-nowrap">核心对接：王丽、刘勇/刘金、邹阳、侯强德</span>
+        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+        <span class="whitespace-nowrap">流程整理：庞程（流程部）</span>
+      </div>
+
+      <!-- 3 个极简核心指标卡 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+        <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-1">
+          <div class="text-xs text-slate-500 dark:text-slate-400">核心主线</div>
+          <div class="text-base font-bold text-slate-900 dark:text-white">5 大端到端流程节点</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">发运在库 → 在建盘点 → 超期卡控 → 代管仓回装 → 核销归档</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-1">
+          <div class="text-xs text-slate-500 dark:text-slate-400">聚焦范围</div>
+          <div class="text-base font-bold text-slate-900 dark:text-white">3 大“好电站”专项</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">代理商周转赋能、在库/在建全链路盘点、小安代管仓前置确认</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-1">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Q1 阶段目标（含 2 月春节）</div>
+          <div class="text-base font-bold text-blue-600 dark:text-blue-400">深度调研 + 流程方案定稿</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">先拉通业务规则与职责界面，系统开发及全面固化顺延衔接</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 一、端到端流程图（旁注：存在问题 × 流程怎么做） ==================== -->
+    <section class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            一、“好电站”物料与资产端到端流程图
+          </h2>
+        </div>
+        <span class="text-xs text-slate-400 dark:text-slate-500">左：业务主干流转节点 ｜ 右：现存问题与流程介入方案</span>
+      </div>
+
+      <div class="space-y-3">
+        <!-- 节点 01 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-4">
+            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">01</span>
+              <div class="space-y-1">
+                <div class="text-[13px] font-bold text-slate-900 dark:text-white">发运出库 → 代理商在库管理</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">对接：王丽、刘勇/刘金（仓储）、邹阳（周转）</div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
+          <div class="lg:col-span-7 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 dark:text-white">【优化 01】代理商仓储规范与周转赋能</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">从无到有搭建 · 风险管控</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>全国数千代理商中后台有限人力难以全覆盖，部分代理商仓储账实混乱、物料去向不明，甚至私采劣质料建站。
+            </div>
+            <div class="text-slate-700 dark:text-slate-300">
+              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>对齐质量部“好电站”周转口径，建立代理商仓储标准化管理指引、分层帮扶赋能机制及在库周转监控基线，推动账实一致。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        </div>
+
+        <!-- 节点 02 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-4">
+            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">02</span>
+              <div class="space-y-1">
+                <div class="text-[13px] font-bold text-slate-900 dark:text-white">派工领料 → 未并网在建电站管控</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">对接：王丽、刘勇 × 工程质量 × 法务</div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
+          <div class="lg:col-span-7 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 dark:text-white">【优化 02】在建月度盘点 + 工程质量现场核验</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">从无到有搭建 · 理清职责 · 风险管控</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>现行盘点仅覆盖仓库、未覆盖未并网在建电站，涉诉难以举证物单一致；仓储现场仅 5 人难以全覆盖，存在物料丢失与虚假派工隐患。
+            </div>
+            <div class="text-slate-700 dark:text-slate-300">
+              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>建立“在库 + 未并网在建”月度盘点流程与《在建工程资产盘点确认单》；打通<strong>全国工程质量团队</strong>在电站验收时同步核验仓库实物及在建安装情况的协同节点与职责边界。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        </div>
+
+        <!-- 节点 03 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-4">
+            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">03</span>
+              <div class="space-y-1">
+                <div class="text-[13px] font-bold text-slate-900 dark:text-white">超期监控 → 异常拦截与整改闭环</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">对接：王丽、邹阳 × 质量部 × 事业部</div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
+          <div class="lg:col-span-7 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 dark:text-white">【优化 03】超期物料 KCP 卡控与分级预警</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">节点路径提效 · 风险管控</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>缺乏过程超期预警与硬性卡控节点，往往等到物料长期超期、已完工未并网积压后才事后追责。
+            </div>
+            <div class="text-slate-700 dark:text-slate-300">
+              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>设定超期物料预警阈值与红黄绿关键控制点（KCP），明确触发预警、限发及帮扶整改的流转路径，实现过程拦截。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        </div>
+
+        <!-- 节点 04 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-4">
+            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">04</span>
+              <div class="space-y-1">
+                <div class="text-[13px] font-bold text-slate-900 dark:text-white">装修拆回 → 小安代管仓“装修待回装”</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">对接：王丽、侯强德 × 小安运维</div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
+          <div class="lg:col-span-7 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 dark:text-white">【优化 04】120/150 天前置定时确认与回收闭环</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">节点路径提效 · 风险管控</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>180 天考核红线但小安跟进缓慢，到期仍无明确回装结论，计划物流不敢动料，易造成长期滞留及农户被竞品抢单。
+            </div>
+            <div class="text-slate-700 dark:text-slate-300">
+              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>重构确认路径，将事后催办前移为 <strong>120 天预警 + 150 天强制确认</strong>定时触发节点，明确小安反馈 SLA 及“确认不回装即刻拉回复用”的自动闭环。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        </div>
+
+        <!-- 节点 05 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+          <div class="lg:col-span-4">
+            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">05</span>
+              <div class="space-y-1">
+                <div class="text-[13px] font-bold text-slate-900 dark:text-white">并网核销 / 物料复用 / 法务合规归档</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">对接：计划物流部 × 法务 × 质量部</div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
+          <div class="lg:col-span-7 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 dark:text-white">【优化 05】全链路留痕闭环与资产盘活</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">风险管控止损</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>前端发运、中间在建与后端并网/回收单据割裂，法务涉诉缺乏完整证据链，滞留物料难以二次盘活。
+            </div>
+            <div class="text-slate-700 dark:text-slate-300">
+              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>贯通“签收单 — 月度在建盘点确认单 — 工程质量现场核验 — 并网/拉回核销”归档规则，实现资产可追溯、呆滞料可复用、涉诉可举证。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 二、后期工作推进计划（Q1 前期计划 + 后续衔接） ==================== -->
+    <section class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-6 py-5 sm:px-8 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-slate-700 dark:bg-slate-300"></span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            二、“好电站”专项后期推进计划（2027 Q1 前期节奏）
+          </h2>
+        </div>
+        <span class="text-xs text-slate-400 dark:text-slate-500">已考虑 2 月春节假期；聚焦流程调研与方案定稿，系统开发及固化顺延衔接</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+          <thead>
+            <tr class="bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+              <th class="py-3.5 px-5 font-semibold min-w-[200px]">专项与责任人</th>
+              <th class="py-3.5 px-4 font-semibold min-w-[190px]">1 月 · 深度调研摸底（节前）</th>
+              <th class="py-3.5 px-4 font-semibold min-w-[190px]">2 月 · 方案起草预审（含春节）</th>
+              <th class="py-3.5 px-4 font-semibold min-w-[190px]">3 月 · 终审定稿与衔接</th>
+              <th class="py-3.5 px-4 font-semibold min-w-[170px]">Q1 流程交付物</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <!-- 专项 1 -->
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+              <td class="py-4 px-5 align-top space-y-2">
+                <div class="font-bold text-slate-900 dark:text-white leading-snug">
+                  专项一：代理商仓储与物料周转赋能及超期管控
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">刘勇/刘金（仓储）</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">邹阳（周转）</span>
+                </div>
+                <div class="text-[11px] text-slate-400 dark:text-slate-500">协同：质量部 × 事业部 × 流程部</div>
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                节前完成质量部“好电站”周转口径对齐，深度调研代理商仓储与超期物料管理痛点，梳理现行断点与职责清单。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                结合春节节奏，起草代理商周转监控、超期预警及分层帮扶赋能流程草案，完成计划物流内部预审与意见回收。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                组织跨部门（质量/事业部/计划物流）正式方案评审并定稿发布；明确试点范围与后续固化节奏。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+                ① 现状调研与痛点清单<br/>
+                ② 周转管控及帮扶流程方案（定稿）
+              </td>
+            </tr>
+
+            <!-- 专项 2 -->
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+              <td class="py-4 px-5 align-top space-y-2">
+                <div class="font-bold text-slate-900 dark:text-white leading-snug">
+                  专项二：在库及未并网在建工程资产全链路盘点与合规管控
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">刘勇</span>
+                </div>
+                <div class="text-[11px] text-slate-400 dark:text-slate-500">协同：质量部（工程质量）× 法务 × IT × 流程部</div>
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                节前拉通法务（涉诉举证要求）、质量部（工程质量现场核验协同）与仓储团队深度调研，厘清“在库—派工—未并网在建”各环节盘点边界、职责分工与管控口径。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                结合春节假期，重点起草《在库及在建工程全链路盘点流程方案》与月度确认单模板，明确异常核查与法务留痕节点并完成业务预审。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                组织跨部门完成核心流程方案终审定稿与发布，固化盘点执行与权责闭环，支撑后续业务与系统开发及落地。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+                ① 盘点现状调研与权责边界清单<br/>
+                ② 在库及在建工程全链路盘点流程方案与确认单（定稿）
+              </td>
+            </tr>
+
+            <!-- 专项 3 -->
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+              <td class="py-4 px-5 align-top space-y-2">
+                <div class="font-bold text-slate-900 dark:text-white leading-snug">
+                  专项三：小安资方代管仓“装修待回装”120/150天前置确认机制
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">侯强德</span>
+                </div>
+                <div class="text-[11px] text-slate-400 dark:text-slate-500">协同：小安运维 × IT × 流程部</div>
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                节前调研小安代管仓“装修待回装”现行卡点与 180 天超期底数，对齐计划物流与小安的协同职责边界。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                结合春节节奏，拟定 120 天预警、150 天强制确认及不回装即拉回的流程草案与处理 SLA，进行内部预沟通。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-600 dark:text-slate-300 leading-relaxed">
+                拉通小安与计划物流完成方案终审定稿与发布，明确前置触发规则与后续落地排期。
+              </td>
+              <td class="py-4 px-4 align-top text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+                ① 代管仓超期调研与协同职责清单<br/>
+                ② 代管仓前置确认与回收流程方案（定稿）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 后续阶段简略说明 -->
+      <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        <strong class="text-slate-700 dark:text-slate-200">Q2 及后续衔接（简略）：</strong>
+        基于 Q1 定稿的 3 套核心流程方案，后续按业务节奏协同 IT 与各业务方推进系统开发及落地、重点区域试点复盘及常态化考核固化。
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-2 pb-6">
+      2027 年“好电站”专项流程后期工作计划 · 计划物流部 × 流程部
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
