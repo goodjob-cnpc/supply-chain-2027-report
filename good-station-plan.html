@@ -22,10 +22,6 @@
               'Roboto',
               'sans-serif'
             ]
-          },
-          colors: {
-            darkbg: '#0b1120',
-            darkcard: '#111827'
           }
         }
       }
@@ -33,202 +29,222 @@
   </script>
   <style>
     body {
-      line-height: 1.65;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #0f172a !important; font-size: 12px !important; }
-      .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; break-inside: avoid; page-break-inside: avoid; }
+      body { background: #ffffff !important; color: #0a0a0a !important; font-size: 12px !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #d4d4d4 !important; break-inside: avoid; page-break-inside: avoid; }
       .container-wrap { max-width: 100% !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-darkbg dark:text-slate-100 transition-colors duration-200 min-h-screen">
+<body class="bg-[#fafafa] text-neutral-950 dark:bg-[#0a0a0a] dark:text-neutral-100 transition-colors duration-200 min-h-screen">
 
-  <div class="container-wrap max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+  <div class="container-wrap max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-11 space-y-7">
 
     <!-- ==================== 顶部 Header ==================== -->
-    <header class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+    <header class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-t-[3px] border-t-neutral-950 dark:border-t-neutral-100 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6">
       <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-              BPA2.0 架构映射 · L4 端到端
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md font-medium bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">
+              BPA 2.0 架构映射
             </span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span class="text-neutral-300 dark:text-neutral-700">·</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
               计划物流部 × 流程部
             </span>
           </div>
-          <h1 class="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+          <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white leading-snug">
             2027 年“好电站”专项流程后期工作计划
           </h1>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400 pt-0.5">
+            <span>规划定位：前期工作计划（基于公司 BPA2.0 架构与 L4 流程清单梳理）</span>
+            <span class="text-neutral-300 dark:text-neutral-700">·</span>
+            <span>核心对接：王丽、刘勇/刘金、邹阳、侯强德</span>
+            <span class="text-neutral-300 dark:text-neutral-700">·</span>
+            <span>流程整理：庞程（流程部）</span>
+          </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 no-print">
           <button
             id="theme-toggle"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:text-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer"
           >
             <span>深/浅色</span>
           </button>
           <button
             onclick="window.print()"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer"
           >
             <span>打印 / 导出 PDF</span>
           </button>
         </div>
       </div>
 
-      <!-- 通栏元信息 -->
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-        <span class="whitespace-nowrap">规划定位：前期工作计划（基于公司 BPA2.0 架构与 L4 流程清单梳理）</span>
-        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
-        <span class="whitespace-nowrap">核心对接：王丽、刘勇/刘金、邹阳、侯强德</span>
-        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
-        <span class="whitespace-nowrap">流程整理：庞程（流程部）</span>
-      </div>
-
       <!-- L2 计划·仓储·物流 整体流程架构视图 -->
-      <div class="p-5 rounded-xl bg-slate-50/80 dark:bg-slate-800/35 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+      <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
         <!-- 图表顶栏 -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div class="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-1">
+          <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
             计划 · 仓储 · 物流 L2 整体流程架构视图（7.0 ISC 核心履约链路）
           </div>
-          <div class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-            <span>蓝色高亮 = 本次“好电站”专项重点介入模块</span>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+            <span class="w-2 h-2 rounded-full bg-blue-700 dark:bg-blue-400"></span>
+            <span>蓝色标记 = 本次“好电站”专项重点介入模块</span>
           </div>
         </div>
 
         <!-- Tier 1: 统筹计划层（7.1 计划管理） -->
-        <div class="rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-900 dark:text-white">7.1 计划管理（L2 · 王丽）</span>
-            <span class="text-[11px] text-slate-400 dark:text-slate-500">统筹拉通产销需求、主计划、物料控制与交付调度</span>
+        <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 border-t-2 border-t-neutral-900 dark:border-t-neutral-200 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="text-xs font-bold text-neutral-950 dark:text-white">7.1 计划管理（L2 · 王丽）</span>
+            <span class="text-[11px] text-neutral-500 dark:text-neutral-400">统筹拉通产销需求、主计划、物料控制与交付调度</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-            <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2.5">
-              <div class="font-semibold text-slate-800 dark:text-slate-200">产销平衡管理</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">需求计划 / 供应匹配</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5">
+              <div class="font-semibold text-neutral-900 dark:text-neutral-100">产销平衡管理</div>
+              <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">需求计划 / 供应匹配</div>
             </div>
-            <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2.5">
-              <div class="font-semibold text-slate-800 dark:text-slate-200">主计划管理</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">物料采购 / 请购 / 切换</div>
+            <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5">
+              <div class="font-semibold text-neutral-900 dark:text-neutral-100">主计划管理</div>
+              <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">物料采购 / 请购 / 切换</div>
             </div>
-            <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2.5">
-              <div class="font-semibold text-blue-800 dark:text-blue-200">物料计划管理</div>
-              <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90 mt-0.5">月周日需求 / 呆滞 / <strong>超期物料回购</strong></div>
+            <div class="rounded-lg bg-blue-50/35 dark:bg-blue-950/20 border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-blue-700 dark:border-l-blue-400 px-3.5 py-2.5">
+              <div class="font-semibold text-neutral-950 dark:text-white">物料计划管理</div>
+              <div class="text-[11px] text-neutral-600 dark:text-neutral-300 mt-0.5">
+                月周日需求 / 呆滞 / <strong class="text-blue-700 dark:text-blue-400 font-semibold">超期物料回购</strong>
+              </div>
             </div>
-            <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2.5">
-              <div class="font-semibold text-blue-800 dark:text-blue-200">交付计划管理</div>
-              <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90 mt-0.5"><strong>齐套调度 / 仓发 / 直发计划</strong></div>
+            <div class="rounded-lg bg-blue-50/35 dark:bg-blue-950/20 border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-blue-700 dark:border-l-blue-400 px-3.5 py-2.5">
+              <div class="font-semibold text-neutral-950 dark:text-white">交付计划管理</div>
+              <div class="text-[11px] text-neutral-600 dark:text-neutral-300 mt-0.5">
+                <strong class="text-blue-700 dark:text-blue-400 font-semibold">齐套调度</strong> / 仓发 / 直发计划
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Connector 1 -->
-        <div class="flex justify-center text-[11px] font-medium text-slate-400 dark:text-slate-500 select-none">
-          ▼ 计划驱动发运与仓配执行
+        <div class="flex flex-col items-center justify-center py-0.5 select-none">
+          <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+          <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+            <path d="M6 2v7.5M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">计划驱动发运与仓配执行</span>
         </div>
 
         <!-- Tier 2: 仓配执行主干层 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
           <!-- 上游供应输入 -->
-          <div class="lg:col-span-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 p-4 flex flex-col justify-between space-y-2">
-            <div class="space-y-1">
-              <div class="text-xs font-bold text-slate-800 dark:text-slate-200">7.2 采购 / 7.3 供应商</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          <div class="lg:col-span-3 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 p-4 flex flex-col justify-between space-y-2.5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-neutral-950 dark:text-white">7.2 采购 / 7.3 供应商</div>
+              <div class="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 上游供应输入：采购执行、供应商直发与送货协同
               </div>
             </div>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 pt-1">
-              供应入库 / 直发联动 →
+            <div class="flex items-center gap-1.5 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+              <span>供应入库 / 直发联动</span>
+              <svg class="w-3.5 h-3.5 text-neutral-400" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h9.5M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
           </div>
 
           <!-- 7.4 仓储管理 -->
-          <div class="lg:col-span-5 rounded-xl bg-white dark:bg-darkcard border-2 border-blue-200 dark:border-blue-800/70 p-4 space-y-2.5">
+          <div class="lg:col-span-5 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 border-t-2 border-t-neutral-900 dark:border-t-neutral-200 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-blue-700 dark:text-blue-300">7.4 仓储管理（L2 · 刘勇/刘金）</span>
-              <span class="text-[11px] text-slate-400 dark:text-slate-500">核心介入域</span>
+              <span class="text-xs font-bold text-neutral-950 dark:text-white">7.4 仓储管理（L2 · 刘勇/刘金）</span>
+              <span class="text-[11px] font-semibold text-blue-700 dark:text-blue-400">核心介入域</span>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
-                <div class="font-semibold text-slate-800 dark:text-slate-200">安能仓库管理</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">收货入库 / 备料出库 / 盘点</div>
+              <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3 py-2">
+                <div class="font-semibold text-neutral-900 dark:text-neutral-100">安能仓库管理</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400">收货入库 / 备料出库 / 盘点</div>
               </div>
-              <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2">
-                <div class="font-semibold text-blue-800 dark:text-blue-200">代理商仓库管理</div>
-                <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90">签收入库 / <strong>在库盘点 / 在建延伸 / 调拨退料</strong></div>
+              <div class="rounded-lg bg-blue-50/35 dark:bg-blue-950/20 border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-blue-700 dark:border-l-blue-400 px-3 py-2">
+                <div class="font-semibold text-neutral-950 dark:text-white">代理商仓库管理</div>
+                <div class="text-[11px] text-neutral-600 dark:text-neutral-300">
+                  签收入库 / <strong class="text-blue-700 dark:text-blue-400 font-semibold">在库盘点 / 在建延伸 / 调拨退料</strong>
+                </div>
               </div>
-              <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2">
-                <div class="font-semibold text-blue-800 dark:text-blue-200">运维商仓库管理</div>
-                <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90"><strong>小安代管仓盘点 / 核销 / 回装调拨</strong></div>
+              <div class="rounded-lg bg-blue-50/35 dark:bg-blue-950/20 border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-blue-700 dark:border-l-blue-400 px-3 py-2">
+                <div class="font-semibold text-neutral-950 dark:text-white">运维商仓库管理</div>
+                <div class="text-[11px] text-neutral-600 dark:text-neutral-300">
+                  <strong class="text-blue-700 dark:text-blue-400 font-semibold">小安代管仓盘点 / 核销 / 回装调拨</strong>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- 7.5 物流管理 -->
-          <div class="lg:col-span-4 rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+          <div class="lg:col-span-4 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 border-t-2 border-t-neutral-900 dark:border-t-neutral-200 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">7.5 物流管理（L2 · 刘勇）</span>
-              <span class="text-[11px] text-slate-400 dark:text-slate-500">发运与配送</span>
+              <span class="text-xs font-bold text-neutral-950 dark:text-white">7.5 物流管理（L2 · 刘勇）</span>
+              <span class="text-[11px] text-neutral-500 dark:text-neutral-400">发运与配送</span>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
-                <div class="font-semibold text-slate-800 dark:text-slate-200">供应商发货物流</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">安能自提 / 含运直发</div>
+              <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3 py-2">
+                <div class="font-semibold text-neutral-900 dark:text-neutral-100">供应商发货物流</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400">安能自提 / 含运直发</div>
               </div>
-              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
-                <div class="font-semibold text-slate-800 dark:text-slate-200">仓到代配送物流</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">含运拼车配送</div>
+              <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3 py-2">
+                <div class="font-semibold text-neutral-900 dark:text-neutral-100">仓到代配送物流</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400">含运拼车配送</div>
               </div>
-              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
-                <div class="font-semibold text-slate-800 dark:text-slate-200">零星用车 / 快递快运 &amp; 物流执行管理</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">货损索赔 / 对账结算</div>
+              <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-3 py-2">
+                <div class="font-semibold text-neutral-900 dark:text-neutral-100">零星用车 / 快递快运 &amp; 物流执行管理</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400">货损索赔 / 对账结算</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Connector 2 -->
-        <div class="flex justify-center text-[11px] font-medium text-slate-400 dark:text-slate-500 select-none">
-          ▼ 物料流向电站建设交付与运维资产闭环
+        <div class="flex flex-col items-center justify-center py-0.5 select-none">
+          <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+          <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+            <path d="M6 2v7.5M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">物料流向电站建设交付与运维资产闭环</span>
         </div>
 
         <!-- Tier 3: 下游交付/运维闭环与支撑域 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
-          <div class="lg:col-span-8 rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="lg:col-span-8 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div class="space-y-1 flex-1">
-              <div class="font-bold text-slate-900 dark:text-white">15.0 管理建设交付（CSD）</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                备货 → <strong class="text-blue-700 dark:text-blue-300">派工/领料/在建</strong> → 并网/终验/结算
+              <div class="font-bold text-neutral-950 dark:text-white">15.0 管理建设交付（CSD）</div>
+              <div class="text-[11px] text-neutral-600 dark:text-neutral-400">
+                备货 → <strong class="text-blue-700 dark:text-blue-400 font-semibold">派工/领料/在建</strong> → 并网/终验/结算
               </div>
             </div>
-            <div class="text-slate-300 dark:text-slate-600 font-bold hidden sm:block">──▶</div>
+            <svg class="w-5 h-5 text-neutral-300 dark:text-neutral-600 shrink-0 hidden sm:block" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h11M11.5 6.5L15 10l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <div class="space-y-1 flex-1">
-              <div class="font-bold text-slate-900 dark:text-white">16.0 管理运维服务（SOM）</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                资产台账 / <strong class="text-blue-700 dark:text-blue-300">电站拆除装修与入库</strong>
+              <div class="font-bold text-neutral-950 dark:text-white">16.0 管理运维服务（SOM）</div>
+              <div class="text-[11px] text-neutral-600 dark:text-neutral-400">
+                资产台账 / <strong class="text-blue-700 dark:text-blue-400 font-semibold">电站拆除装修与入库</strong>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/60 p-4 space-y-1 text-xs">
-            <div class="font-bold text-blue-800 dark:text-blue-200">跨领域支撑保障</div>
-            <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-              <strong>11.0 质量与EHS</strong>（工程质量验收同步现场核验）<br/>
-              <strong>12.0 企业风险与合规</strong>（法务涉诉举证合规闭环）
+          <div class="lg:col-span-4 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-700 border-l-2 border-l-blue-700 dark:border-l-blue-400 p-4 space-y-1 text-xs">
+            <div class="font-bold text-neutral-950 dark:text-white">跨领域支撑保障</div>
+            <div class="text-[11px] text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              <strong class="text-neutral-900 dark:text-neutral-100">11.0 质量与EHS</strong>（工程质量验收同步现场核验）<br/>
+              <strong class="text-neutral-900 dark:text-neutral-100">12.0 企业风险与合规</strong>（法务涉诉举证合规闭环）
             </div>
           </div>
         </div>
@@ -236,15 +252,15 @@
     </header>
 
     <!-- ==================== 一、端到端主干流程图（BPA2.0 + L4 映射） ==================== -->
-    <section class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+    <section class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
         <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <span class="w-1.5 h-4 rounded-full bg-neutral-950 dark:bg-neutral-100"></span>
+          <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">
             一、“好电站”物料与资产端到端主干流程图（基于 BPA2.0 &amp; L4 清单）
           </h2>
         </div>
-        <span class="text-xs text-slate-400 dark:text-slate-500">左：完整主干阶段与对应 L3/L4 流程 ｜ 右：现存问题与流程怎么做</span>
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">左：完整主干阶段与对应 L3/L4 流程 ｜ 右：现存问题与流程怎么做</span>
       </div>
 
       <div class="space-y-3">
@@ -252,226 +268,304 @@
         <!-- 节点 01：计划备货与发运前齐套 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/70 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">01</span>
+                <span class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 font-bold text-xs flex items-center justify-center shrink-0">01</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">备货齐套与发运计划</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：15.4.2 电站备货 × 7.1 交付计划管理</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">备货齐套与发运计划</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：15.4.2 电站备货 × 7.1 交付计划管理</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 齐套管理</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 合作开发/租赁/光伏贷备货</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 区域仓库发货计划</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 供应商直发计划</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 齐套管理</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 合作开发/租赁/光伏贷备货</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 区域仓库发货计划</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 供应商直发计划</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-slate-400 dark:border-l-slate-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-neutral-300 dark:bg-neutral-700"></div>
+              <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-neutral-300 dark:border-l-neutral-700 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-800 dark:text-slate-200">【源头准入】发货前置校验与红黄绿联动</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">前置卡控衔接</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">【源头准入】发货前置校验与红黄绿联动</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">前置卡控衔接</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>后端超期物料严重或盘点异常的高风险代理商，前端备货与发运计划缺少自动限发联动。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>后端超期物料严重或盘点异常的高风险代理商，前端备货与发运计划缺少自动限发联动。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>将下游“超期物料/盘点异常”预警结果反向嵌入“15.4.2 电站备货”与“7.1 交付计划管理”校验节点，作为高风险代理商限发或管控的前置依据。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-800 dark:text-neutral-200">
+              <strong class="text-neutral-950 dark:text-white">流程怎么做：</strong>将下游“超期物料/盘点异常”预警结果反向嵌入“15.4.2 电站备货”与“7.1 交付计划管理”校验节点，作为高风险代理商限发或管控的前置依据。
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        <!-- 垂直连接线 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 select-none">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+            <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- 节点 02：仓配出库、物流运输与代理商签收入库 -->
+        <!-- 节点 02：安能仓出库、物流配送与代理商签收入库 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/70 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">02</span>
+                <span class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 font-bold text-xs flex items-center justify-center shrink-0">02</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">仓配出库、物流运输与代理商签收入库</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：7.4 安能仓/代理商仓 × 7.5 物流管理</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">仓配出库、物流运输与代理商签收入库</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：7.4 安能仓/代理商仓 × 7.5 物流管理</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 国内安能仓备料发货出库</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 供应商发货 / 仓到代配送物流</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 销售发货、签收-国内</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 代理商收货入库</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 国内安能仓备料发货出库</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 供应商发货 / 仓到代配送物流</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 销售发货、签收-国内</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 代理商收货入库</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-slate-400 dark:border-l-slate-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-neutral-300 dark:bg-neutral-700"></div>
+              <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-neutral-300 dark:border-l-neutral-700 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-800 dark:text-slate-200">【源头留痕】签收单与物料条码强绑定</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">证据链起点</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">【源头留痕】签收单与物料条码强绑定</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">证据链起点</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>“销售发货、签收-国内”与下游代理商入库、派工在建电站脱节，涉诉时难以证明“电站物料对应哪一张签收单”。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>“销售发货、签收-国内”与下游代理商入库、派工在建电站脱节，涉诉时难以证明“电站物料对应哪一张签收单”。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>规范发运签收单据与 BOM/条码信息归档要求，确保每一批入库物料可作为法务举证与全链路追溯的源头凭证。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-800 dark:text-neutral-200">
+              <strong class="text-neutral-950 dark:text-white">流程怎么做：</strong>规范发运签收单据与 BOM/条码信息归档要求，确保每一批入库物料可作为法务举证与全链路追溯的源头凭证。
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        <!-- 垂直连接线 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 select-none">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+            <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- 节点 03：代理商在库管理、周转监控与超期处置（核心优化点 A） -->
+        <!-- 节点 03：代理商在库管理、盘点与超期管控（核心优化点 A） -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/90 dark:border-blue-800/70 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/90 dark:bg-neutral-900/70 border border-neutral-300 dark:border-neutral-700 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">03</span>
+                <span class="w-7 h-7 rounded-lg bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 font-bold text-xs flex items-center justify-center shrink-0">03</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">代理商在库管理、周转监控与超期处置</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：7.4 代理商仓库管理 × 7.1 物料计划管理 × 11.1 质量策划</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">代理商在库管理、周转监控与超期处置</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：7.4 代理商仓库管理 × 7.1 物料计划管理 × 11.1 质量策划</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 代理商库存管理</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 国内代理商仓库存盘点</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 代理商调拨 / 退料</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 代理商超期物料回购</span>
-                <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300 font-semibold">+ 补齐：周转赋能与超期 KCP</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 代理商库存管理</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 国内代理商仓库存盘点</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 代理商调拨 / 退料</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 代理商超期物料回购</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold">+ 补齐：周转赋能与超期 KCP</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-blue-400 dark:text-blue-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-blue-700/50 dark:bg-blue-400/50"></div>
+              <svg class="w-3 h-3 text-blue-700 dark:text-blue-400 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-[3px] border-l-blue-700 dark:border-l-blue-400 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-900 dark:text-white">【重点优化 A】代理商仓储周转赋能 &amp; 超期过程卡控</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽 / 刘勇(刘金) / 邹阳</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">
+                <span class="text-blue-700 dark:text-blue-400">【重点优化 A】</span>代理商仓储周转赋能 &amp; 超期过程卡控
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">王丽 / 刘勇(刘金) / 邹阳</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>全国数千代理商中后台难全覆盖；现有 L4 偏重事后“代理商超期物料回购”，缺少前端仓储管理赋能与过程预警，部分代理商账实混乱、物料去向不明甚至私采劣质料。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>全国数千代理商中后台难全覆盖；现有 L4 偏重事后“代理商超期物料回购”，缺少前端仓储管理赋能与过程预警，部分代理商账实混乱、物料去向不明甚至私采劣质料。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>① 对齐质量部《代理商质量管理办法》与“好电站”周转口径，从 0 搭建<strong>代理商仓储标准指引与分层帮扶流程</strong>；② 在“代理商库存管理”至“超期物料回购”间增设超期预警阈值与红黄绿 KCP 拦截节点。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-900 dark:text-neutral-100">
+              <strong class="text-blue-700 dark:text-blue-400">流程怎么做：</strong>① 对齐质量部《代理商质量管理办法》与“好电站”周转口径，从 0 搭建<strong>代理商仓储标准指引与分层帮扶流程</strong>；② 在“代理商库存管理”至“超期物料回购”间增设超期预警阈值与红黄绿 KCP 拦截节点。
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        <!-- 垂直连接线 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 select-none">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+            <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- 节点 04：派工领料、电站建设与未并网在建管控（核心优化点 B） -->
+        <!-- 节点 04：电站派工领料、在建施工与在建盘点（核心优化点 B） -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/90 dark:border-blue-800/70 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/90 dark:bg-neutral-900/70 border border-neutral-300 dark:border-neutral-700 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">04</span>
+                <span class="w-7 h-7 rounded-lg bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 font-bold text-xs flex items-center justify-center shrink-0">04</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">派工领料、电站建设与未并网在建管控</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：15.4.3 电站建设 × 7.4 仓储管理 × 11.2 过程质量管理</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">派工领料、电站建设与未并网在建管控</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：15.4.3 电站建设 × 7.4 仓储管理 × 11.2 过程质量管理</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 派工管理 / 领料管理</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 代理商领料出库</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 开工管理 / 完工管理</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 电站质量抽查 / 户用验收标准</span>
-                <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300 font-semibold">+ 新增 L4：未并网在建盘点 &amp; 工程质量协同核验</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 派工管理 / 领料管理</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 代理商领料出库</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 开工管理 / 完工管理</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 电站质量抽查 / 户用验收标准</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold">+ 新增 L4：未并网在建盘点 &amp; 工程质量协同核验</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-blue-400 dark:text-blue-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-blue-700/50 dark:bg-blue-400/50"></div>
+              <svg class="w-3 h-3 text-blue-700 dark:text-blue-400 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-[3px] border-l-blue-700 dark:border-l-blue-400 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-900 dark:text-white">【重点优化 B】在建资产月度盘点 + 工程质量现场协同核验</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽 / 刘勇 × 工程质量 × 法务</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">
+                <span class="text-blue-700 dark:text-blue-400">【重点优化 B】</span>在建资产月度盘点 + 工程质量现场协同核验
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">王丽 / 刘勇 × 工程质量 × 法务</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>物料经“派工管理 → 领料管理”离开代理商仓后形成管理盲区，未完工/未并网电站无盘点凭证致法务涉诉难举证；仓储仅 5 人难下沉现场，存在物料丢失与虚假派工隐患。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>物料经“派工管理 → 领料管理”离开代理商仓后形成管理盲区，未完工/未并网电站无盘点凭证致法务涉诉难举证；仓储仅 5 人难下沉现场，存在物料丢失与虚假派工隐患。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>① 新增 L4《在库及未并网在建工程月度盘点流程》与确认单，补齐法务举证链路；② 贯通“7.4 仓储”与“11.2 过程质量 / 15.4.8 质量抽查”，明确全国<strong>工程质量团队</strong>验收时同步核验代理商仓实物及在建安装实况的职责界面。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-900 dark:text-neutral-100">
+              <strong class="text-blue-700 dark:text-blue-400">流程怎么做：</strong>① 新增 L4《在库及未并网在建工程月度盘点流程》与确认单，补齐法务举证链路；② 贯通“7.4 仓储”与“11.2 过程质量 / 15.4.8 质量抽查”，明确全国<strong>工程质量团队</strong>验收时同步核验代理商仓实物及在建安装实况的职责界面。
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        <!-- 垂直连接线 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 select-none">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+            <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- 节点 05：并网交付、异常变更与核销结算移交 -->
+        <!-- 节点 05：电站并网交付、异常变更与结算移交 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/70 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center shrink-0">05</span>
+                <span class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 font-bold text-xs flex items-center justify-center shrink-0">05</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">并网交付、异常变更与核销结算移交</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：15.4.4 电站交付 × 15.4.5 变更 × 15.4.6 结算 → 15.3 交付移交</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">并网交付、异常变更与核销结算移交</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：15.4.4 电站交付 × 15.4.5 变更 × 15.4.6 结算 → 15.3 交付移交</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 并网登记与审核 / 并网复核</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 电站终验验收</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 电站迁移 / 电站终止</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 完工/并网/终验结算 &amp; 交付移交</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 并网登记与审核 / 并网复核</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 电站终验验收</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 电站迁移 / 电站终止</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 完工/并网/终验结算 &amp; 交付移交</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-slate-300 dark:text-slate-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-slate-400 dark:border-l-slate-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-neutral-300 dark:bg-neutral-700"></div>
+              <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-neutral-300 dark:border-l-neutral-700 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-800 dark:text-slate-200">【交付核销】并网核销校验与异常退料账实闭环</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">核销与移交闭环</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">【交付核销】并网核销校验与异常退料账实闭环</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">核销与移交闭环</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>已完工未并网积压导致在建物料长期挂账；并网前发生“电站终止/迁移”时，物料退回与账实核销易出现断层。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>已完工未并网积压导致在建物料长期挂账；并网前发生“电站终止/迁移”时，物料退回与账实核销易出现断层。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>将“在建盘点确认 &amp; 物料账实一致”衔接至“并网复核 / 电站终验”及“代理商结算流程”校验规则，并贯通终止退料核销与“15.3 交付移交”（割接至 SOM）。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-800 dark:text-neutral-200">
+              <strong class="text-neutral-950 dark:text-white">流程怎么做：</strong>将“在建盘点确认 &amp; 物料账实一致”衔接至“并网复核 / 电站终验”及“代理商结算流程”校验规则，并贯通终止退料核销与“15.3 交付移交”（割接至 SOM）。
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 flex justify-center text-slate-300 dark:text-slate-600 text-xs leading-none select-none">▼</div>
+        <!-- 垂直连接线 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 select-none">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-px h-3 bg-neutral-300 dark:bg-neutral-700"></div>
+            <svg class="w-3 h-3 text-neutral-400 dark:text-neutral-500 -mt-1" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
         <!-- 节点 06：运维期资产处置、小安代管仓回装与回收复用（核心优化点 C） -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div class="lg:col-span-5">
-            <div class="w-full h-full rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/90 dark:border-blue-800/70 p-4 space-y-2.5">
+            <div class="w-full h-full rounded-xl bg-neutral-50/90 dark:bg-neutral-900/70 border border-neutral-300 dark:border-neutral-700 p-4 space-y-2.5">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">06</span>
+                <span class="w-7 h-7 rounded-lg bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 font-bold text-xs flex items-center justify-center shrink-0">06</span>
                 <div class="space-y-0.5">
-                  <div class="text-[13px] font-bold text-slate-900 dark:text-white">运维期资产处置、小安代管仓回装与回收复用</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">架构域：16.0 SOM 资产处置管理 × 7.4 运维商仓库管理 × 7.1 物料计划</div>
+                  <div class="text-[13px] font-bold text-neutral-950 dark:text-white">运维期资产处置、小安代管仓回装与回收复用</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">架构域：16.0 SOM 资产处置管理 × 7.4 运维商仓库管理 × 7.1 物料计划</div>
                 </div>
               </div>
               <div class="pl-10 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 电站拆除装修流程</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 电站拆除及入库流程</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 管理产品回收 / 闲置物料调拨</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">L4 运维商盘点 / 运维物料核销</span>
-                <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300 font-semibold">+ 优化节点：120/150天前置定时确认</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 电站拆除装修流程</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 电站拆除及入库流程</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 管理产品回收 / 闲置物料调拨</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300">L4 运维商盘点 / 运维物料核销</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold">+ 优化节点：120/150天前置定时确认</span>
               </div>
             </div>
           </div>
-          <div class="hidden lg:flex lg:col-span-1 items-center justify-center text-blue-400 dark:text-blue-600 text-sm select-none">──▶</div>
-          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-blue-600 p-4 text-xs leading-relaxed space-y-2">
+          <div class="hidden lg:flex lg:col-span-1 items-center justify-center select-none">
+            <div class="flex items-center w-full justify-center">
+              <div class="w-5 h-px bg-blue-700/50 dark:bg-blue-400/50"></div>
+              <svg class="w-3 h-3 text-blue-700 dark:text-blue-400 -ml-1" viewBox="0 0 12 12" fill="none">
+                <path d="M4 2.5L8 6 4 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-l-[3px] border-l-blue-700 dark:border-l-blue-400 p-4 text-xs leading-relaxed space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-900 dark:text-white">【重点优化 C】小安代管仓“装修待回装”前置确认与拉回复用</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">王丽 / 侯强德 × 小安运维</span>
+              <span class="font-bold text-neutral-950 dark:text-white text-[13px]">
+                <span class="text-blue-700 dark:text-blue-400">【重点优化 C】</span>小安代管仓“装修待回装”前置确认与拉回复用
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">王丽 / 侯强德 × 小安运维</span>
             </div>
-            <div class="text-slate-500 dark:text-slate-400">
-              <strong class="text-slate-700 dark:text-slate-200">存在问题：</strong>“电站拆除装修流程”与“电站拆除及入库流程”中，代管仓物料虽以 180 天考核但小安跟进缓慢，到期仍无明确回装结论，计划物流不敢动料，造成呆滞滞留及竞品抢单流失。
+            <div class="text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">存在问题：</strong>“电站拆除装修流程”与“电站拆除及入库流程”中，代管仓物料虽以 180 天考核但小安跟进缓慢，到期仍无明确回装结论，计划物流不敢动料，造成呆滞滞留及竞品抢单流失。
             </div>
-            <div class="text-slate-700 dark:text-slate-300">
-              <strong class="text-blue-700 dark:text-blue-300">流程怎么做：</strong>在 SOM（小安）与 ISC（计划物流）衔接处增设<strong>120 天预警 + 150 天强制确认</strong>前置定时触发节点，明确反馈 SLA；确认不回装即刻触发“闲置物料调拨管理”拉回复用（转备件或建新站）。
+            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-neutral-900 dark:text-neutral-100">
+              <strong class="text-blue-700 dark:text-blue-400">流程怎么做：</strong>在 SOM（小安）与 ISC（计划物流）衔接处增设<strong>120 天预警 + 150 天强制确认</strong>前置定时触发节点，明确反馈 SLA；确认不回装即刻触发“闲置物料调拨管理”拉回复用（转备件或建新站）。
             </div>
           </div>
         </div>
@@ -480,137 +574,140 @@
     </section>
 
     <!-- ==================== 二、“好电站”专项整体推进计划 ==================== -->
-    <section class="print-card bg-white dark:bg-darkcard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+    <section class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
         <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-slate-700 dark:bg-slate-300"></span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <span class="w-1.5 h-4 rounded-full bg-neutral-950 dark:bg-neutral-100"></span>
+          <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">
             二、“好电站”专项整体推进计划（端到端统筹实施）
           </h2>
         </div>
-        <span class="text-xs text-slate-400 dark:text-slate-500">将三大优化方向打包为统一专项，按“调研 → 分析 → 讨论 → 定稿 → 落地”五阶段推进（已兼顾 2 月春节）</span>
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">将三大优化方向打包为统一专项，按“调研 → 分析 → 讨论 → 定稿 → 落地”五阶段推进（已兼顾 2 月春节）</span>
       </div>
 
       <!-- 专项统筹信息条 -->
-      <div class="rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 p-4 space-y-2 text-xs leading-relaxed">
+      <div class="rounded-xl bg-neutral-50/90 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 border-l-[3px] border-l-neutral-950 dark:border-l-neutral-100 p-4 space-y-2 text-xs leading-relaxed">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-bold text-slate-900 dark:text-white">统一专项名称：</span>
-          <span class="font-semibold text-blue-700 dark:text-blue-300">“好电站”物料与资产全链路闭环管控专项</span>
-          <span class="text-slate-500 dark:text-slate-400">（统筹覆盖：代理商仓储周转赋能与超期管控、在库/未并网在建盘点及工程质量现场核验、小安代管仓前置确认与复用）</span>
+          <span class="font-bold text-neutral-950 dark:text-white">统一专项名称：</span>
+          <span class="font-bold text-blue-700 dark:text-blue-400">“好电站”物料与资产全链路闭环管控专项</span>
+          <span class="text-neutral-600 dark:text-neutral-400">（统筹覆盖：代理商仓储周转赋能与超期管控、在库/未并网在建盘点及工程质量现场核验、小安代管仓前置确认与复用）</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-600 dark:text-slate-300">
-          <span><strong class="text-slate-800 dark:text-slate-200">牵头：</strong>王丽</span>
-          <span><strong class="text-slate-800 dark:text-slate-200">业务对接：</strong>刘勇/刘金、邹阳、侯强德</span>
-          <span><strong class="text-slate-800 dark:text-slate-200">流程推进：</strong>庞程（流程部）</span>
-          <span><strong class="text-slate-800 dark:text-slate-200">协同部门：</strong>质量部（工程质量）、法务、事业部、小安运维、IT</span>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-neutral-700 dark:text-neutral-300">
+          <span><strong class="text-neutral-950 dark:text-white">牵头：</strong>王丽</span>
+          <span><strong class="text-neutral-950 dark:text-white">业务对接：</strong>刘勇/刘金、邹阳、侯强德</span>
+          <span><strong class="text-neutral-950 dark:text-white">流程推进：</strong>庞程（流程部）</span>
+          <span><strong class="text-neutral-950 dark:text-white">协同部门：</strong>质量部（工程质量）、法务、事业部、小安运维、IT</span>
         </div>
       </div>
 
-      <!-- 5 阶段推进卡片网格 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <!-- 阶段 01 -->
-        <div class="rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold">01</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Q1 流程主责</span>
+      <!-- 5 阶段推进卡片网格（含桌面端顶部连接轨道） -->
+      <div class="relative">
+        <div class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-px bg-neutral-200 dark:bg-neutral-800 z-0"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 relative z-10">
+          <!-- 阶段 01 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold">01</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">Q1 流程主责</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-neutral-950 dark:text-white">需求调研</h3>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01（节前）</div>
+              </div>
+              <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                拉通计划物流、质量、法务、事业部及小安，围绕端到端 6 大节点开展一线与跨部门现状调研。
+              </p>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">需求调研</h3>
-              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">2027.01（节前）</div>
+            <div class="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400">
+              输出：现状调研纪要
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              拉通计划物流、质量、法务、事业部及小安，围绕端到端 6 大节点开展一线与跨部门现状调研。
-            </p>
           </div>
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400">
-            输出：现状调研纪要
-          </div>
-        </div>
 
-        <!-- 阶段 02 -->
-        <div class="rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold">02</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Q1 流程主责</span>
+          <!-- 阶段 02 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold">02</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">Q1 流程主责</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-neutral-950 dark:text-white">问题分析</h3>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01 – 02</div>
+              </div>
+              <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                汇总梳理全链路管理断点、职责模糊界面与资产流失风险点，形成问题与权责清单。
+              </p>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">问题分析</h3>
-              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">2027.01 – 02</div>
+            <div class="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400">
+              输出：问题与权责清单
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              汇总梳理全链路管理断点、职责模糊界面与资产流失风险点，形成问题与权责清单。
-            </p>
           </div>
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400">
-            输出：问题与权责清单
-          </div>
-        </div>
 
-        <!-- 阶段 03 -->
-        <div class="rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold">03</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Q1 流程主责</span>
+          <!-- 阶段 03 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold">03</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">Q1 流程主责</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-neutral-950 dark:text-white">解决方案讨论</h3>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.02（含春节）</div>
+              </div>
+              <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                结合春节节奏，围绕仓储周转、在建盘点+工程质量核验、代管仓前置确认开展多轮方案共创与内部预审。
+              </p>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">解决方案讨论</h3>
-              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">2027.02（含春节）</div>
+            <div class="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400">
+              输出：流程方案草案
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              结合春节节奏，围绕仓储周转、在建盘点+工程质量核验、代管仓前置确认开展多轮方案共创与内部预审。
-            </p>
           </div>
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400">
-            输出：流程方案草案
-          </div>
-        </div>
 
-        <!-- 阶段 04 -->
-        <div class="rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold">04</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Q1 流程主责</span>
+          <!-- 阶段 04（核心里程碑高亮） -->
+          <div class="rounded-xl bg-blue-50/35 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 border-t-2 border-t-blue-700 dark:border-t-blue-400 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-700 dark:bg-blue-500 text-white text-xs font-bold">04</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">Q1 核心里程碑</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-neutral-950 dark:text-white">方案定稿</h3>
+                <div class="text-[11px] text-blue-700 dark:text-blue-400 font-medium mt-0.5">2027.03（节后）</div>
+              </div>
+              <p class="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                组织跨部门正式评审，完成《“好电站”物料与资产全链路管控流程方案》定稿与发布。
+              </p>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">方案定稿</h3>
-              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">2027.03（节后）</div>
+            <div class="pt-2.5 border-t border-blue-200/70 dark:border-blue-800/60 text-[11px] font-bold text-blue-700 dark:text-blue-400">
+              输出：流程方案（定稿）
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              组织跨部门正式评审，完成《“好电站”物料与资产全链路管控流程方案》定稿与发布。
-            </p>
           </div>
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] font-medium text-blue-700 dark:text-blue-300">
-            输出：流程方案（定稿）
-          </div>
-        </div>
 
-        <!-- 阶段 05 -->
-        <div class="rounded-xl bg-slate-50/40 dark:bg-slate-800/20 border border-slate-200/70 dark:border-slate-800 p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-700 dark:bg-slate-300 text-white dark:text-slate-900 text-xs font-bold">05</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Q2+ 业务/IT 衔接</span>
+          <!-- 阶段 05 -->
+          <div class="rounded-xl bg-neutral-50/70 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-bold">05</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">Q2+ 业务/IT 衔接</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-neutral-950 dark:text-white">系统落地</h3>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027 Q2 及后续</div>
+              </div>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                基于定稿流程方案，协同 IT 与业务方推进系统开发及落地、区域试点复盘与常态化固化。
+              </p>
             </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">系统落地</h3>
-              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">2027 Q2 及后续</div>
+            <div class="pt-2.5 border-t border-neutral-200/60 dark:border-neutral-800 text-[11px] text-neutral-500 dark:text-neutral-400">
+              输出：系统上线与常态固化
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              基于定稿流程方案，协同 IT 与业务方推进系统开发及落地、区域试点复盘与常态化固化。
-            </p>
-          </div>
-          <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400">
-            输出：系统上线与常态固化
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-2 pb-6">
+    <footer class="text-center text-xs text-neutral-400 dark:text-neutral-600 pt-1 pb-6">
       2027 年“好电站”专项流程后期工作计划 · 基于正泰安能 BPA2.0 架构与 L4 流程清单
     </footer>
 
