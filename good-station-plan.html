@@ -97,27 +97,140 @@
         <span class="whitespace-nowrap">流程整理：庞程（流程部）</span>
       </div>
 
-      <!-- BPA2.0 跨领域架构贯通全景条 -->
-      <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
-        <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
-          涉及公司 BPA2.0 流程域贯通全景：
+      <!-- L2 计划·仓储·物流 整体流程架构视图 -->
+      <div class="p-5 rounded-xl bg-slate-50/80 dark:bg-slate-800/35 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+        <!-- 图表顶栏 -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100">
+            计划 · 仓储 · 物流 L2 整体流程架构视图（7.0 ISC 核心履约链路）
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            <span>蓝色高亮 = 本次“好电站”专项重点介入模块</span>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200">
-            7.0 集成供应链（ISC）<span class="font-normal text-slate-400 ml-1">7.1计划 / 7.4仓储 / 7.5物流</span>
-          </span>
-          <span class="text-slate-400">→</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200">
-            15.0 管理建设交付（CSD）<span class="font-normal text-slate-400 ml-1">15.4.2备货 / 15.4.3建设 / 15.4.4交付 / 15.4.6结算</span>
-          </span>
-          <span class="text-slate-400">→</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200">
-            16.0 管理运维服务（SOM）<span class="font-normal text-slate-400 ml-1">资产台账 / 电站拆除装修与入库</span>
-          </span>
-          <span class="text-slate-400">+</span>
-          <span class="px-2.5 py-1 rounded-lg bg-blue-50/70 dark:bg-blue-500/10 border border-blue-200/70 dark:border-blue-800/60 font-medium text-blue-700 dark:text-blue-300">
-            支撑域：11.0 质量与EHS（过程质量验收） · 12.0 企业风险与合规（法务举证）
-          </span>
+
+        <!-- Tier 1: 统筹计划层（7.1 计划管理） -->
+        <div class="rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-900 dark:text-white">7.1 计划管理（L2 · 王丽）</span>
+            <span class="text-[11px] text-slate-400 dark:text-slate-500">统筹拉通产销需求、主计划、物料控制与交付调度</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2.5">
+              <div class="font-semibold text-slate-800 dark:text-slate-200">产销平衡管理</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">需求计划 / 供应匹配</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2.5">
+              <div class="font-semibold text-slate-800 dark:text-slate-200">主计划管理</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">物料采购 / 请购 / 切换</div>
+            </div>
+            <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2.5">
+              <div class="font-semibold text-blue-800 dark:text-blue-200">物料计划管理</div>
+              <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90 mt-0.5">月周日需求 / 呆滞 / <strong>超期物料回购</strong></div>
+            </div>
+            <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2.5">
+              <div class="font-semibold text-blue-800 dark:text-blue-200">交付计划管理</div>
+              <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90 mt-0.5"><strong>齐套调度 / 仓发 / 直发计划</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector 1 -->
+        <div class="flex justify-center text-[11px] font-medium text-slate-400 dark:text-slate-500 select-none">
+          ▼ 计划驱动发运与仓配执行
+        </div>
+
+        <!-- Tier 2: 仓配执行主干层 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <!-- 上游供应输入 -->
+          <div class="lg:col-span-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 p-4 flex flex-col justify-between space-y-2">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-200">7.2 采购 / 7.3 供应商</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                上游供应输入：采购执行、供应商直发与送货协同
+              </div>
+            </div>
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 pt-1">
+              供应入库 / 直发联动 →
+            </div>
+          </div>
+
+          <!-- 7.4 仓储管理 -->
+          <div class="lg:col-span-5 rounded-xl bg-white dark:bg-darkcard border-2 border-blue-200 dark:border-blue-800/70 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-blue-700 dark:text-blue-300">7.4 仓储管理（L2 · 刘勇/刘金）</span>
+              <span class="text-[11px] text-slate-400 dark:text-slate-500">核心介入域</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
+                <div class="font-semibold text-slate-800 dark:text-slate-200">安能仓库管理</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">收货入库 / 备料出库 / 盘点</div>
+              </div>
+              <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2">
+                <div class="font-semibold text-blue-800 dark:text-blue-200">代理商仓库管理</div>
+                <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90">签收入库 / <strong>在库盘点 / 在建延伸 / 调拨退料</strong></div>
+              </div>
+              <div class="rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 px-3 py-2">
+                <div class="font-semibold text-blue-800 dark:text-blue-200">运维商仓库管理</div>
+                <div class="text-[11px] text-blue-700/90 dark:text-blue-300/90"><strong>小安代管仓盘点 / 核销 / 回装调拨</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7.5 物流管理 -->
+          <div class="lg:col-span-4 rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900 dark:text-white">7.5 物流管理（L2 · 刘勇）</span>
+              <span class="text-[11px] text-slate-400 dark:text-slate-500">发运与配送</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
+                <div class="font-semibold text-slate-800 dark:text-slate-200">供应商发货物流</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">安能自提 / 含运直发</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
+                <div class="font-semibold text-slate-800 dark:text-slate-200">仓到代配送物流</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">含运拼车配送</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 px-3 py-2">
+                <div class="font-semibold text-slate-800 dark:text-slate-200">零星用车 / 快递快运 &amp; 物流执行管理</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">货损索赔 / 对账结算</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector 2 -->
+        <div class="flex justify-center text-[11px] font-medium text-slate-400 dark:text-slate-500 select-none">
+          ▼ 物料流向电站建设交付与运维资产闭环
+        </div>
+
+        <!-- Tier 3: 下游交付/运维闭环与支撑域 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <div class="lg:col-span-8 rounded-xl bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1 flex-1">
+              <div class="font-bold text-slate-900 dark:text-white">15.0 管理建设交付（CSD）</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                备货 → <strong class="text-blue-700 dark:text-blue-300">派工/领料/在建</strong> → 并网/终验/结算
+              </div>
+            </div>
+            <div class="text-slate-300 dark:text-slate-600 font-bold hidden sm:block">──▶</div>
+            <div class="space-y-1 flex-1">
+              <div class="font-bold text-slate-900 dark:text-white">16.0 管理运维服务（SOM）</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                资产台账 / <strong class="text-blue-700 dark:text-blue-300">电站拆除装修与入库</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/60 p-4 space-y-1 text-xs">
+            <div class="font-bold text-blue-800 dark:text-blue-200">跨领域支撑保障</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>11.0 质量与EHS</strong>（工程质量验收同步现场核验）<br/>
+              <strong>12.0 企业风险与合规</strong>（法务涉诉举证合规闭环）
+            </div>
+          </div>
         </div>
       </div>
     </header>
