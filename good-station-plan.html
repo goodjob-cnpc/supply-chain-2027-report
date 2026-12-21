@@ -90,6 +90,140 @@
         </div>
       </div>
 
+      <!-- ==================== 核心名词与口径定义（判定规则与制度来源） ==================== -->
+      <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
+            核心名词与口径定义（判定规则与制度来源）
+          </div>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">统一业务口径 · 依据现行制度与一线调研整理</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212]">
+          <table id="glossary-table" class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
+                <th class="py-2.5 px-3.5 font-bold whitespace-nowrap">名词术语</th>
+                <th class="py-2.5 px-3.5 font-bold">口径定义与判定规则</th>
+                <th class="py-2.5 px-3.5 font-bold">现行处置 / 管控规则</th>
+                <th class="py-2.5 px-3.5 font-bold whitespace-nowrap">来源依据</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 text-[11.5px] leading-relaxed">
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  安能仓呆滞库存
+                  <div class="text-[10.5px] font-normal text-neutral-500 dark:text-neutral-400">呆滞物料</div>
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  安能材料仓常规超过 <strong class="font-semibold text-neutral-950 dark:text-white">90 天</strong>无出入库记录的物料；或因设计变更导致淘汰的物料（提前归入呆滞）。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  月底导出并召开月度呆滞会，按<strong class="font-semibold text-neutral-950 dark:text-white">替换、改制、报废、代理商特价购买、供应商回购、让步使用</strong> 6 类方案消耗；不满 90 天提前预警并优先调拨/替代。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《计划物控管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20704-2024 第 5.3.3 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  代理商停滞/超期物料
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  按代理商仓停滞库龄分 <strong class="font-semibold text-neutral-950 dark:text-white">0–30 天</strong>、<strong class="font-semibold text-neutral-950 dark:text-white">30–60 天</strong>、<strong class="font-semibold text-neutral-950 dark:text-white">60–90 天</strong>及 <strong class="font-semibold text-neutral-950 dark:text-white">90 天以上</strong> 4 个区间（超 90 天进入超期处置）。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  超 30 天提醒消耗；超 60 天排查原因并推动<strong class="font-semibold text-neutral-950 dark:text-white">三方调拨</strong>或 OA 审批<strong class="font-semibold text-neutral-950 dark:text-white">退回安能仓</strong>；超 90 天督促购买/限发（不配合发法务函 <strong class="font-semibold text-neutral-950 dark:text-white">3 日后强制回购</strong>）。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《计划物控管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20704-2024 第 5.3.6 e)、h) 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  代理商库存限额 &amp; 储备料
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  ① <strong class="font-semibold text-neutral-950 dark:text-white">金额限额</strong>：每两周更新，按近 <strong class="font-semibold text-neutral-950 dark:text-white">2 个月</strong>日均安装户数 × 户均容量测算，达限额 <strong class="font-semibold text-neutral-950 dark:text-white">80%</strong> 消息预警；② <strong class="font-semibold text-neutral-950 dark:text-white">储备料</strong>：一般不超过平均<strong class="font-semibold text-neutral-950 dark:text-white">半个月</strong>业务量需求。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  超限额自动管控备货单支付（特殊需求须代理商盖章并走 OA 审批临时解锁、承诺降额日期）；物控审核储备料备货合理性。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《计划物控管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20704-2024 第 5.3.6 b)–d) 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  运维超期物料
+                  <div class="text-[10.5px] font-normal text-neutral-500 dark:text-neutral-400">维修物料</div>
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  按品类划分超期库龄：<strong class="font-semibold text-neutral-950 dark:text-white">逆变器 &gt;30 天</strong>；<strong class="font-semibold text-neutral-950 dark:text-white">组件、支架、电表箱 &gt;90 天</strong>；<strong class="font-semibold text-neutral-950 dark:text-white">采集器、元器件、辅料及其他 &gt;180 天</strong>（超期前 <strong class="font-semibold text-neutral-950 dark:text-white">10 天</strong>预警）。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  合作运维商不限正常发货，超期金额按季度通过<strong class="font-semibold text-neutral-950 dark:text-white">运维费、备件押金或关联公司款项</strong>滚动回购/暂扣；停合作运维商清账退货，拒不配合强制回购。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《运维物料管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20713-2026 第 5.1.2、5.1.3 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  装修物料
+                  <div class="text-[10.5px] font-normal text-neutral-500 dark:text-neutral-400">装修待回装</div>
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  业主房屋装修、重建等原因拆除电站并入库代管仓的物料；<strong class="font-semibold text-neutral-950 dark:text-white">非房屋重建情况下回装日期不得超过 180 天</strong>。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  小安资产管理部跟进回装进度与工单考核；入库后物控可按维修需求调配使用，超 180 天按公司要求处置（专项拟补齐 120/150 天前置确认与弃装权责）。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《运维物料管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20713-2026 第 3 章、第 5.3 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  拆迁物料
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  运维电站拆迁入库的库存物料，按年限区分 <strong class="font-semibold text-neutral-950 dark:text-white">2 年内</strong>与 <strong class="font-semibold text-neutral-950 dark:text-white">2 年外</strong>拆迁。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  自持拆迁入库单生成后 <strong class="font-semibold text-neutral-950 dark:text-white">10 天发运、15 天闭环</strong>（资方置换后 1 月内签单、7 天分仓）；<strong class="font-semibold text-neutral-950 dark:text-white">2 年内</strong>入原代理商或指定代理商仓消纳，<strong class="font-semibold text-neutral-950 dark:text-white">2 年外</strong>分类审核处置。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  《运维物料管理标准》<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">Q/ANN G20713-2026 第 3 章、第 5.2 条</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">
+                  未并网在建物料
+                  <div class="text-[10.5px] font-normal text-neutral-500 dark:text-neutral-400">在建盲区</div>
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  已从代理商仓领料/派工发往农户施工现场，但尚未完工或尚未完成并网核销的在建物料。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">
+                  现行制度缺少强制在建盘点留痕，易出现实际安装与系统派工/终止状态错位；本次专项拟以<strong class="font-semibold text-neutral-950 dark:text-white">前置水印照 + 理论 BOM 逐户清单 + 工程质量核验</strong>补齐闭环。
+                </td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap align-top">
+                  一线业务调研<br/>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">计划物流部 / 仓储物流</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- ==================== 视图一：供应链端到端核心业务流转泳道图 ==================== -->
       <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3.5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
