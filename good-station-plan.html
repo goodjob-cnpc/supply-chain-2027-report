@@ -42,6 +42,7 @@
       body { background: #ffffff !important; color: #0a0a0a !important; font-size: 12px !important; }
       .print-card { box-shadow: none !important; border: 1px solid #d4d4d4 !important; break-inside: avoid; page-break-inside: avoid; }
       .container-wrap { max-width: 100% !important; padding: 0 !important; }
+      #roles-table tbody tr { display: table-row !important; }
     }
   </style>
 </head>
@@ -557,99 +558,116 @@
       <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
-            流程角色职责说明（对照上方泳道图 · 公司标准格式）
+            流程角色职责说明（对照上方泳道图 · 按部门归类）
           </div>
-          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">参照《产品开发流程》角色职责规范及《公司组织架构图及职能定位》编写</span>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">同部门及相近岗位归并展示，点击下方标签可按部门筛选</span>
+        </div>
+        <div id="role-dept-filters" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" data-filter="all" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-neutral-950 text-white border-neutral-950 dark:bg-neutral-100 dark:text-neutral-950 dark:border-neutral-100">全部 (16)</button>
+          <button type="button" data-filter="运营服务中心" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">运营服务中心 (10)</button>
+          <button type="button" data-filter="户用光伏事业部" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">户用光伏事业部 (1)</button>
+          <button type="button" data-filter="集成供应链中心" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">集成供应链中心 (1)</button>
+          <button type="button" data-filter="质量与安全中心" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">质量与安全中心 (1)</button>
+          <button type="button" data-filter="小安到家运维事业部" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">小安到家运维事业部 (1)</button>
+          <button type="button" data-filter="财法数智流程支撑" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">财法数智流程支撑 (2)</button>
         </div>
         <div class="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212]">
-          <table id="roles-table" class="w-full text-left border-collapse text-xs">
+          <table id="roles-table" class="w-full min-w-[820px] text-left border-collapse text-xs">
             <thead>
               <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
-                <th class="py-3 px-4 font-bold whitespace-nowrap">角色名称</th>
-                <th class="py-3 px-4 font-bold">职责</th>
-                <th class="py-3 px-4 font-bold w-64">对应部门</th>
+                <th class="py-3 px-3.5 font-bold text-center border-r border-neutral-200 dark:border-neutral-800 w-40">所属部门</th>
+                <th class="py-3 px-3.5 font-bold whitespace-nowrap w-36">角色名称</th>
+                <th class="py-3 px-3.5 font-bold">职责</th>
+                <th class="py-3 px-3.5 font-bold w-64">对应二级/三级模块</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 text-[11.5px] leading-relaxed">
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">区域业务代表</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责收集并提报辖区代理商月度组件提货计划与市场需求预测；协同开展代理商仓储与交付能力帮扶，推进滞留物料三方调拨、退货及超额备货临时解锁 OA 申请，督促代理商加快派工消耗与异常电站终止闭环。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">业务部门（安能户用光伏事业部、光伏星户用光伏事业部、绿电家户用光伏事业部各区域公司及办事处）</td>
+              <tr data-dept="运营服务中心">
+                <td rowspan="10" class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">运营服务中心</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">需求计划</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责定期线上发布销售预测任务，汇总并分析区域与代理商提报预测，结合历史发货、上单趋势与方案变更评估需求合理性并编制需求计划；组织月度区域产销协同会议并监控每日上单趋势。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-主计划组（需求计划组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">需求计划</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责定期线上发布销售预测任务，汇总并分析区域与代理商提报预测，结合历史发货、上单趋势与方案变更评估需求合理性并编制需求计划；组织月度区域产销协同会议并监控每日上单趋势。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-计划物控部-主计划组（需求计划组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">主计划</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责依据月度提货计划、历史发货、已审未备货电站、安能仓现有库存及在途订单，制定《月度采购计划》与《物料请购计划(PR)》；统筹新老物料切换与中心仓安全库存策略，协调消化中心仓呆滞及不良品库存；探索在账实治理后引入代理商真实存量反哺前端测算。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-主计划组（物料计划组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">主计划</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责依据月度提货计划、历史发货、已审未备货电站、安能仓现有库存及在途订单，制定《月度采购计划》与《物料请购计划(PR)》；统筹新老物料切换与中心仓安全库存策略，协调消化中心仓呆滞及不良品库存；探索在账实治理后引入代理商真实存量反哺前端测算。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-计划物控部-主计划组（物料计划组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">交付计划</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责核查代理商及运维商备货单物料齐套性，通过 LTC 发货沙盘编制每日发运计划与优先消耗替代料；执行物控通报的呆滞/超期不达标代理商暂缓发货管控，把牢“安能仓→代理商仓”最后一道发运闸口。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-交付计划组</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">采购执行</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责依据签批后的请购计划下达采购订单(PO)，跟进供应商排产、到货交付进度及例外异常处理；负责供应商来料发票核对、应付对账与货款申请支付，保障安能仓及直发物资及时供给。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-采购仓储物流部-采购组</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物控管理</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责安能仓呆滞(&gt;90天)月度消化统筹，及代理商与运维商库存健康管控；负责每两周测算代理商库存金额限额(80%预警)、监控 0-30/30-60/60-90/90+ 天停滞分级与储备料合理性，牵头异常清账、超期物料正常/强制回购及运维拆迁/装修滞留物料调配复用。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-物控组（代理商库存管理组、运维物控组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">供应链寻源</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责组件、逆变器、支架、电表箱及物流/仓储供应商的市场行情研判、寻源招标、准入导入、定商定价与全生命周期绩效管理；主导签订物资采购及第三方物流/仓储服务合同。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">集成供应链中心（供应链管理一/二/三部、物流管理部）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">采购执行</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责依据签批后的请购计划下达采购订单(PO)，跟进供应商排产、到货交付进度及例外异常处理；负责供应商来料发票核对、应付对账与货款申请支付，保障安能仓及直发物资及时供给。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-采购组</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">交付计划</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责核查代理商及运维商备货单物料齐套性，通过 LTC 发货沙盘编制每日发运计划与优先消耗替代料；执行物控通报的呆滞/超期不达标代理商暂缓发货管控，把牢“安能仓→代理商仓”最后一道发运闸口。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-计划物控部-交付计划组</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">仓储管理</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责安能自有仓、代理商仓及运维商仓的统筹管理与 WMS 系统优化，监督自有仓当日记账、齐套 4H 装车及月度自盘；负责代理商仓监控在线、账物一致性与物资安全；牵头推进回单管理模块、在建月度盘点水印留痕规范与代理商仓管赋能培训。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-仓储组（自有仓储组、代理商仓储组、运维仓储组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">仓储管理</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责安能自有仓、代理商仓及运维商仓的统筹管理与 WMS 系统优化，监督自有仓当日记账、齐套 4H 装车及月度自盘；负责代理商仓监控在线、账物一致性与物资安全；牵头推进回单管理模块、在建月度盘点水印留痕规范与代理商仓管赋能培训。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-采购仓储物流部-仓储组（自有仓储组、代理商仓储组、运维仓储组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物流调度</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责供应商自提、安能配送、快运及零星用车调度，通过 ROS 排线与 TMS 跟踪管理在途时效与货差货损异常；负责监督整车回单上传、纸质原件留存抽查及第三方物流月度 KPI 考核与运费结算。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-物流组（供应商自提物流组、仓配物流组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物流调度</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责供应商自提、安能配送、快运及零星用车调度，通过 ROS 排线与 TMS 跟踪管理在途时效与货差货损异常；负责监督整车回单上传、纸质原件留存抽查及第三方物流月度 KPI 考核与运费结算。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-采购仓储物流部-物流组（供应商自提物流组、仓配物流组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">业务结算</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责代理商销售退货与三方抵扣协议评审、安装开发费与材料款结算提交及档案归档；负责按跨区域整体维度执行退货不良品、超期未并网及盘点未闭环等异常结算抵扣与冻结。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">业务结算部（结算组、档案组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物控管理</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责安能仓呆滞(&gt;90天)月度消化统筹，及代理商与运维商库存健康管控；负责每两周测算代理商库存金额限额(80%预警)、监控 0-30/30-60/60-90/90+ 天停滞分级与储备料合理性，牵头异常清账、超期物料正常/强制回购及运维拆迁/装修滞留物料调配复用。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-计划物控部-物控组（代理商库存管理组、运维物控组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">商务与交易交付</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责制定业务管控策略以减少超期电站产生、改善并网周期，归口处理商务工单及资方退单整改；组织区域并网推进双周会预警并网风险，管理合同与建站有效期并定时清理长期停滞电站。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">商务服务部（一/二组）、电站交易服务部（电站交付计划组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">业务结算</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责代理商销售退货与三方抵扣协议评审、安装开发费与材料款结算提交及档案归档；负责按跨区域整体维度执行退货不良品、超期未并网及盘点未闭环等异常结算抵扣与冻结。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-业务结算部（结算组、档案组）</td>
+              <tr data-dept="运营服务中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">审单审核</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责电站从建档、完工至并网发电前的线上商务与技术资料审核及变更审核，把关建档、完工、并网及终止节点系统状态准确性，支撑账实核销闭环。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">审单中心（建档审核部、完工并网审核部）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">商务与交易交付</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责制定业务管控策略以减少超期电站产生、改善并网周期，归口处理商务工单及资方退单整改；组织区域并网推进双周会预警并网风险，管理合同与建站有效期并定时清理长期停滞电站。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-商务服务部（商务服务一/二组）、电站交易服务部（电站交付计划组）</td>
+              <tr data-dept="户用光伏事业部">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">户用光伏事业部</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">区域业务代表</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责收集并提报辖区代理商月度组件提货计划与市场需求预测；协同开展代理商仓储与交付能力帮扶，推进滞留物料三方调拨、退货及超额备货临时解锁 OA 申请，督促代理商加快派工消耗与异常电站终止闭环。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">安能 / 光伏星 / 绿电家户用光伏事业部各区域公司及办事处</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">审单审核</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责电站从建档、完工至并网发电前的线上商务与技术资料审核及变更审核，把关建档、完工、并网及终止节点系统状态准确性，支撑账实核销闭环。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">运营服务中心-审单中心（建档审核部、完工并网审核部）</td>
+              <tr data-dept="集成供应链中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">集成供应链中心</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">供应链寻源</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责组件、逆变器、支架、电表箱及物流/仓储供应商的市场行情研判、寻源招标、准入导入、定商定价与全生命周期绩效管理；主导签订物资采购及第三方物流/仓储服务合同。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">供应链管理一/二/三部、物流管理部</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">质量与工程核验</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责供应商到货及代理商退货的进料质量检验与判定，主导代理商退货流程梳理与标准化；负责渠道代理商现场飞检稽查与实物质量闭环验证，本次专项协同在定期抽验及常规电站验收时顺带核验代理商仓实物及未并网在建安装实况。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">质量与安全中心-供方质量管控部（原材料检验组）、电站质量管控部（电站质量管理组、电站工程管理一至十组）</td>
+              <tr data-dept="质量与安全中心">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">质量与安全中心</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">质量与工程核验</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责供应商到货及代理商退货的进料质量检验与判定，主导代理商退货流程梳理与标准化；负责渠道代理商现场飞检稽查与实物质量闭环验证，本次专项协同在定期抽验及常规电站验收时顺带核验代理商仓实物及未并网在建安装实况。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">供方质量管控部（原材料检验组）、电站质量管控部（质量管理组、工程管理一至十组）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">小安运维与资产</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责运维商准入退出、工单逾期率及特殊运维费管理；负责所辖区域拆迁、置换、装修回装跟进与物料管控，确保账实一致；统筹非重建装修 ≤180 天回装考核、电站拆建流程闭环及运维超期/盘亏扣款执行，配合落地 120/150 天前置确认与跨部门共担 SLA。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">小安到家运维事业部（国内区域运维办事处/问题专家组、资产管理部、电站运营部）</td>
+              <tr data-dept="小安到家运维事业部">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">小安到家运维事业部</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">小安运维与资产</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责运维商准入退出、工单逾期率及特殊运维费管理；负责所辖区域拆迁、置换、装修回装跟进与物料管控，确保账实一致；统筹非重建装修 ≤180 天回装考核、电站拆建流程闭环及运维超期/盘亏扣款执行，配合落地 120/150 天前置确认与跨部门共担 SLA。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">国内区域运维办事处/问题专家组、资产管理部、电站运营部</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">财务税务与法务</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责存货核算、结算付款审核及不定期仓库抽盘监督；主导全链路税务合规与财税档案管理，提出发货签收回单系统留存合规要求；负责合同风控、强制回购发函、涉诉举证标准审核（含电子回单+水印照强制签收）及农户装修弃装权责界定。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">财务中心（成本核算部、税务管理部）、合规法务部（综合法务部）</td>
+              <tr data-dept="财法数智流程支撑">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">财务中心 / 合规法务部</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">财务税务与法务</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责存货核算、结算付款审核及不定期仓库抽盘监督；主导全链路税务合规与财税档案管理，提出发货签收回单系统留存合规要求；负责合同风控、强制回购发函、涉诉举证标准审核（含电子回单+水印照强制签收）及农户装修弃装权责界定。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">财务中心（成本核算部、税务管理部）、合规法务部（综合法务部）</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">数智研发与流程推进</td>
-                <td class="py-3 px-4 text-neutral-700 dark:text-neutral-300 align-top">负责回单管理模块、强制签收、理论库存与在建 BOM 逐户清单、终止账目回滚等数字化功能的产品规划与研发落地；负责端到端流程诊断、跨部门权责边界厘清、制度与流程方案定稿及 PDCA 持续改善。</td>
-                <td class="py-3 px-4 text-neutral-600 dark:text-neutral-400 align-top">数智能源研发中心（平台产品部、平台研发部）、战略与运营管控中心（流程与变革管理部）</td>
+              <tr data-dept="财法数智流程支撑">
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">数智能源研发中心 / 战略与运营管控中心</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">数智研发与流程推进</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责回单管理模块、强制签收、理论库存与在建 BOM 逐户清单、终止账目回滚等数字化功能的产品规划与研发落地；负责端到端流程诊断、跨部门权责边界厘清、制度与流程方案定稿及 PDCA 持续改善。</td>
+                <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">数智能源研发中心（平台产品/研发部）、战略与运营管控中心（流程与变革管理部）</td>
               </tr>
             </tbody>
           </table>
@@ -1420,6 +1438,26 @@
   <script>
     document.getElementById('theme-toggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
+    });
+
+    const roleFilterBtns = document.querySelectorAll('#role-dept-filters .role-filter-btn');
+    const roleRows = document.querySelectorAll('#roles-table tbody tr[data-dept]');
+    const activeClasses = ['bg-neutral-950', 'text-white', 'border-neutral-950', 'dark:bg-neutral-100', 'dark:text-neutral-950', 'dark:border-neutral-100'];
+    const inactiveClasses = ['bg-white', 'text-neutral-700', 'border-neutral-200', 'hover:bg-neutral-100', 'dark:bg-neutral-900', 'dark:text-neutral-300', 'dark:border-neutral-700', 'dark:hover:bg-neutral-800'];
+
+    roleFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        roleFilterBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.remove(...(isCurrent ? inactiveClasses : activeClasses));
+          b.classList.add(...(isCurrent ? activeClasses : inactiveClasses));
+        });
+        roleRows.forEach((row) => {
+          const match = filter === 'all' || row.getAttribute('data-dept') === filter;
+          row.style.display = match ? '' : 'none';
+        });
+      });
     });
   </script>
 </body>
