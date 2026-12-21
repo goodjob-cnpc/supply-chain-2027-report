@@ -257,6 +257,111 @@
         </div>
       </div>
 
+      <!-- ==================== 当前政策执行规则速览（判定标准 · 分品类阈值 · 执行与考核闭环） ==================== -->
+      <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
+            当前政策执行规则速览（判定标准 · 分品类阈值 · 执行与考核闭环）
+          </div>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">紧接名词定义 · 细化现行“怎么判断、怎么执行”与分品类规则</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <!-- 规则卡片 01 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-100 dark:border-neutral-800">
+              <span class="font-bold text-neutral-950 dark:text-white">01 代理商库存限额、停滞分级与强制回购</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">计划物控标准 5.3.6</span>
+            </div>
+            <div class="space-y-1.5 text-[11.5px] text-neutral-700 dark:text-neutral-300">
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">金额限额怎么判/执：</strong>每两周按近 <strong class="font-semibold text-neutral-950 dark:text-white">2 个月</strong>日均安装户数 × 户均容量测算；达 <strong class="font-semibold text-neutral-950 dark:text-white">80%</strong> 消息预警，超限额自动锁备货单支付（特殊开拓需代理商盖章 + 区域服商 OA 审批临时解锁并承诺降额日）；储备料不超平均<strong class="font-semibold text-neutral-950 dark:text-white">半个月</strong>用量。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">库龄停滞分级执行：</strong><strong class="font-semibold text-neutral-950 dark:text-white">0–30 天</strong>正常；<strong class="font-semibold text-neutral-950 dark:text-white">超 30 天</strong>提醒消耗；<strong class="font-semibold text-neutral-950 dark:text-white">超 60 天</strong>排查并推动三方调拨或 OA 退安能仓；<strong class="font-semibold text-neutral-950 dark:text-white">超 90 天</strong>督促购买/限发（未签收超 <strong class="font-semibold text-neutral-950 dark:text-white">15 天</strong>同步限制下次备货）。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">超期回购执行：</strong>正常回购走小金库/结算款/保证金充抵；不配合则联合法务寄发《强制回购函》，<strong class="font-semibold text-neutral-950 dark:text-white">签收 3 日后</strong>系统直接下达商务销售单强制回购。
+              </p>
+            </div>
+          </div>
+
+          <!-- 规则卡片 02 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-100 dark:border-neutral-800">
+              <span class="font-bold text-neutral-950 dark:text-white">02 运维物料“分品类超期”及拆迁/装修/核销执行</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">运维物料标准 5.1–5.4</span>
+            </div>
+            <div class="space-y-2 text-[11.5px] text-neutral-700 dark:text-neutral-300">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <strong class="font-semibold text-neutral-950 dark:text-white">维修物料分品类超期判定</strong>
+                  <span class="text-[10.5px] text-neutral-500 dark:text-neutral-400">超期前 10 天预警</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                  <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-2 py-1.5">
+                    <div class="text-neutral-500 dark:text-neutral-400 text-[10.5px]">逆变器</div>
+                    <div class="font-bold text-neutral-950 dark:text-white mt-0.5">库龄 &gt;30 天</div>
+                  </div>
+                  <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-2 py-1.5">
+                    <div class="text-neutral-500 dark:text-neutral-400 text-[10.5px]">组件 / 支架 / 电表箱</div>
+                    <div class="font-bold text-neutral-950 dark:text-white mt-0.5">库龄 &gt;90 天</div>
+                  </div>
+                  <div class="rounded-lg bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 px-2 py-1.5">
+                    <div class="text-neutral-500 dark:text-neutral-400 text-[10.5px]">采集器 / 元器件 / 辅料等</div>
+                    <div class="font-bold text-neutral-950 dark:text-white mt-0.5">库龄 &gt;180 天</div>
+                  </div>
+                </div>
+              </div>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">超期扣款执行：</strong>合作运维商<strong class="font-semibold text-neutral-950 dark:text-white">不限正常发货</strong>，超期金额每季度末确认后由小安资产管理部从<strong class="font-semibold text-neutral-950 dark:text-white">运维费、备件押金或关联公司款项</strong>滚动回购/暂扣；停合作拒不配合发函强制回购。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">拆迁 / 装修 / 核销时限执行：</strong>自持拆迁 <strong class="font-semibold text-neutral-950 dark:text-white">10 天发运、15 天闭环</strong>（资方置换 1 月签单、7 天分仓），<strong class="font-semibold text-neutral-950 dark:text-white">2 年内</strong>回原/指定代理商仓消纳；非重建装修回装 <strong class="font-semibold text-neutral-950 dark:text-white">≤180 天</strong>；核销须工单闭环 <strong class="font-semibold text-neutral-950 dark:text-white">30 天内发起、45 天内闭环</strong>（未闭环<strong class="font-semibold text-neutral-950 dark:text-white">停付对应特殊运维费</strong>，运维商原因致损须打款赔偿）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 规则卡片 03 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-100 dark:border-neutral-800">
+              <span class="font-bold text-neutral-950 dark:text-white">03 超期电站判定与管控执行（并网周期 × 结算冻结）</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">商务 / 交易 / 结算协同</span>
+            </div>
+            <div class="space-y-1.5 text-[11.5px] text-neutral-700 dark:text-neutral-300">
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">怎么判断（现行协同维度）：</strong>① <strong class="font-semibold text-neutral-950 dark:text-white">物料侧</strong>：系统监控代理商未完工材料总金额、材料至完工周转及停滞天数；② <strong class="font-semibold text-neutral-950 dark:text-white">电站周期侧</strong>：跟踪建档、派工、完工至并网全周期及合同/建站有效期，识别长期未开展业务或超期未并网电站。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">怎么执行（多部门联动）：</strong><strong class="font-semibold text-neutral-950 dark:text-white">商务服务部</strong>制定业务管控策略减少超期电站、跟进资方退单/竞价驳回整改；<strong class="font-semibold text-neutral-950 dark:text-white">电站交付计划组</strong>与区域召开<strong class="font-semibold text-neutral-950 dark:text-white">并网推进双周会</strong>预警风险并定时清理长期停滞合同/电站；<strong class="font-semibold text-neutral-950 dark:text-white">业务结算部</strong>对<strong class="font-semibold text-neutral-950 dark:text-white">超期未并网</strong>等异常执行<strong class="font-semibold text-neutral-950 dark:text-white">结算抵扣与冻结</strong>。
+              </p>
+              <p class="pt-1.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-blue-700 dark:text-blue-400">
+                注：现行“超期电站”在各业务模式下的具体超期天数阈值，及“好电站”新考核标准，已列入 Q1 调研首批对齐项（避免口径猜估）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 规则卡片 04 -->
+          <div class="rounded-xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-100 dark:border-neutral-800">
+              <span class="font-bold text-neutral-950 dark:text-white">04 安能自有仓呆滞处置（6 类路径）与物流回单考核</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-medium bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">自有仓 / 物流标准</span>
+            </div>
+            <div class="space-y-1.5 text-[11.5px] text-neutral-700 dark:text-neutral-300">
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">安能仓呆滞判定与 6 类消化：</strong>常规超 <strong class="font-semibold text-neutral-950 dark:text-white">90 天</strong>无出入库或设计变更淘汰即归呆滞（仓库须标识、隔离）；月底召开月度呆滞会，按<strong class="font-semibold text-neutral-950 dark:text-white">替换消耗、物料改制（仅限租赁电站优先用）、报废转卖、代理商特价购买、供应商回购、让步使用</strong> 6 类方案消化。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">自有仓盘点与破损执行：</strong>三大件+支架须 <strong class="font-semibold text-neutral-950 dark:text-white">100% 相符</strong>（辅料 &lt;3000 元免考）；大件盘亏由服务方承担且<strong class="font-semibold text-neutral-950 dark:text-white">跨仓/跨组不可互抵</strong>；组件破损免赔率 <strong class="font-semibold text-neutral-950 dark:text-white">0.0034%</strong>，超额扣赔。
+              </p>
+              <p>
+                <strong class="font-semibold text-neutral-950 dark:text-white">物流分单与回单考核：</strong>达直发标准拆<strong class="font-semibold text-neutral-950 dark:text-white">供应商直发</strong>，其余走<strong class="font-semibold text-neutral-950 dark:text-white">安能发货</strong>（LTC 沙盘 → ROS 排线 → TMS 跟踪）；整车电子回单传 TMS 作结算凭证且<strong class="font-semibold text-neutral-950 dark:text-white">纸质原件留存 ≥3 年</strong>；每月 <strong class="font-semibold text-neutral-950 dark:text-white">5 日前</strong>发起对账、<strong class="font-semibold text-neutral-950 dark:text-white">10 日前</strong>确认含<strong class="font-semibold text-neutral-950 dark:text-white">回单及时率</strong>的 KPI，按“运费 − KPI 扣款 − 异常扣款”结算。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ==================== 视图一：供应链端到端核心业务流转泳道图 ==================== -->
       <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3.5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
