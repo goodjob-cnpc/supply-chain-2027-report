@@ -38,9 +38,9 @@
     ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; }
     html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
     .swimlane-link { cursor: pointer; }
-    .swimlane-link rect:first-of-type { transition: filter 0.15s ease, stroke-width 0.15s ease; }
-    .swimlane-link:hover rect:first-of-type { filter: brightness(0.96); stroke-width: 2; }
-    html.dark .swimlane-link:hover rect:first-of-type { filter: brightness(1.18); stroke-width: 2; }
+    .swimlane-link rect:first-of-type, .swimlane-link polygon:first-of-type { transition: filter 0.15s ease, stroke-width 0.15s ease; }
+    .swimlane-link:hover rect:first-of-type, .swimlane-link:hover polygon:first-of-type { filter: brightness(0.93); stroke-width: 2.2; }
+    html.dark .swimlane-link:hover rect:first-of-type, html.dark .swimlane-link:hover polygon:first-of-type { filter: brightness(1.18); stroke-width: 2.2; }
     #process-steps-table tbody tr { scroll-margin-top: 24px; transition: background-color 0.25s ease; }
     #process-steps-table tbody tr:target { outline: 2px solid #1d4ed8; outline-offset: -2px; background-color: rgba(29, 78, 216, 0.09); }
     html.dark #process-steps-table tbody tr:target { outline-color: #60a5fa; background-color: rgba(59, 130, 246, 0.18); }
@@ -370,298 +370,338 @@
         </div>
       </div>
 
-      <!-- ==================== 视图一：供应链端到端核心业务流转泳道图 ==================== -->
+      <!-- ==================== 视图一：端到端核心业务流程图 ==================== -->
       <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3.5">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
           <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
-            供应链端到端核心业务流转泳道图（18 步活动明细 · 一一对应下方步骤说明）
+            端到端核心业务流程图（18 步活动明细 · 005–090 编码一一对应下方活动描述）
           </div>
           <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-neutral-600 dark:text-neutral-400">
             <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block w-4 h-px bg-neutral-500"></span>
-              <span>实线 = 业务主干流转</span>
+              <span class="w-3 h-2.5 rounded-[2px] bg-[#4a76cf]"></span>
+              <span>标准活动</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-2.5 rounded-[2px] bg-[#1d4ed8]"></span>
+              <span>专项优化活动</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rotate-45 bg-[#4a76cf] inline-block mx-0.5"></span>
+              <span>判定 / 闸口</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-flex items-center justify-center w-3.5 h-3 text-[8px] font-bold border border-[#5b7ec4] text-[#5b7ec4] dark:text-blue-400 dark:border-blue-400 rounded-[1px]">+</span>
+              <span>跨部门支撑子流程</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-4 h-px bg-slate-500"></span>
+              <span>实线 = 业务主干与分支</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="inline-block w-4 border-t border-dashed border-blue-700 dark:border-blue-400"></span>
               <span>蓝虚线 = 周转传导与核验联动</span>
             </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-sm border border-blue-700 bg-blue-50/60 dark:border-blue-400 dark:bg-blue-950/40"></span>
-              <span>蓝框 = 专项优化活动</span>
-            </span>
           </div>
         </div>
         <div class="text-[11px] text-neutral-500 dark:text-neutral-400 no-print">
-          点击图中任意编号节点（1–18）可直达并高亮下方“二、端到端流程步骤说明”中的对应活动行；画布支持左右滑动查看完整链路。
+          点击图中任意编号节点（005–090）可直达并高亮下方“二、流程说明（活动描述明细）”对应行；画布支持左右滑动查看完整链路。
         </div>
 
         <div class="overflow-x-auto pb-1">
-          <svg viewBox="0 0 1894 576" class="w-full min-w-[1440px] h-auto block select-none" role="img" aria-label="供应链端到端核心业务流转泳道图">
+          <svg viewBox="0 0 2016 600" class="w-full min-w-[1520px] h-auto block select-none" role="img" aria-label="供应链端到端核心业务流转泳道图">
             <defs>
               <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                <path d="M 1 2 L 8 5 L 1 8 z" class="fill-neutral-400 dark:fill-neutral-500" />
+                <path d="M 1 2 L 8 5 L 1 8 z" class="fill-slate-600 dark:fill-neutral-400" />
               </marker>
               <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                 <path d="M 1 2 L 8 5 L 1 8 z" class="fill-blue-700 dark:fill-blue-400" />
               </marker>
             </defs>
 
-            <!-- 顶部 6 大业务阶段表头 -->
-            <rect x="8" y="8" width="132" height="34" rx="6" class="fill-neutral-200/70 dark:fill-neutral-800" />
-            <text x="74" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-neutral-800 dark:fill-neutral-200">业务职能 / 阶段</text>
-            <rect x="150" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="288" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">01 需求与主计划(买)</text>
-            <rect x="442" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="580" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">02 采购与入安能仓</text>
-            <rect x="734" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="872" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">03 安能仓发运(闸口)</text>
-            <rect x="1026" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="1164" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">04 代理商在库与周转</text>
-            <rect x="1318" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="1456" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">05 派工在建与并网/终止</text>
-            <rect x="1610" y="8" width="276" height="34" rx="6" class="fill-neutral-900 dark:fill-neutral-100" />
-            <text x="1748" y="29" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-white dark:fill-neutral-950">06 运维拆迁与装修回装</text>
+            <!-- 外框与白底 -->
+            <rect x="6" y="6" width="2004" height="588" class="fill-white dark:fill-[#121212] stroke-slate-400 dark:stroke-neutral-700" stroke-width="1.2" />
 
-            <!-- 5 条水平泳道背景与左侧职能标题 -->
-            <!-- Lane 1: 计划与物控 -->
-            <rect x="8" y="50" width="1878" height="104" rx="8" class="fill-white dark:fill-[#121212] stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <rect x="8" y="50" width="132" height="104" rx="8" class="fill-neutral-100/80 dark:fill-neutral-900 stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <text x="74" y="98" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-neutral-950 dark:fill-white">计划与物控</text>
-            <text x="74" y="115" text-anchor="middle" font-size="9.5" class="fill-neutral-500 dark:fill-neutral-400">需求 / 主计划 / 交付 / 物控</text>
+            <!-- 顶部标准蓝标题条 -->
+            <rect x="6" y="6" width="2004" height="34" class="fill-[#3b69c8] dark:fill-[#1e40af]" />
+            <text x="1008" y="28" text-anchor="middle" font-size="13.5" font-weight="700" class="fill-white">“好电站”物料与资产端到端业务流程图</text>
 
-            <!-- Lane 2: 采购与仓储物流 -->
-            <rect x="8" y="160" width="1878" height="104" rx="8" class="fill-white dark:fill-[#121212] stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <rect x="8" y="160" width="132" height="104" rx="8" class="fill-neutral-100/80 dark:fill-neutral-900 stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <text x="74" y="208" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-neutral-950 dark:fill-white">采购与仓储物流</text>
-            <text x="74" y="225" text-anchor="middle" font-size="9.5" class="fill-neutral-500 dark:fill-neutral-400">寻源 / 采购 / 仓储 / 物流</text>
+            <!-- 次级阶段导览条 -->
+            <rect x="6" y="40" width="2004" height="24" class="fill-slate-100 dark:fill-neutral-900 stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <rect x="6" y="40" width="120" height="24" class="fill-slate-200/80 dark:fill-neutral-800 stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <text x="66" y="56" text-anchor="middle" font-size="10" font-weight="700" class="fill-neutral-800 dark:fill-neutral-200">岗位 / 阶段</text>
+            <text x="353" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">01 需求与主计划(买)</text>
+            <text x="639" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">02 采购与入安能仓</text>
+            <text x="925" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">03 安能仓发运(闸口)</text>
+            <text x="1211" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">04 代理商在库与周转</text>
+            <text x="1497" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">05 派工在建与并网/终止</text>
+            <text x="1783" y="56" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-700 dark:fill-neutral-200">06 运维拆迁与装修回装</text>
 
-            <!-- Lane 3: 区域业务与建设交付 -->
-            <rect x="8" y="272" width="1878" height="84" rx="8" class="fill-white dark:fill-[#121212] stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <rect x="8" y="272" width="132" height="84" rx="8" class="fill-neutral-100/80 dark:fill-neutral-900 stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <text x="74" y="310" text-anchor="middle" font-size="11" font-weight="700" class="fill-neutral-950 dark:fill-white">区域业务与建设交付</text>
-            <text x="74" y="327" text-anchor="middle" font-size="9.2" class="fill-neutral-500 dark:fill-neutral-400">区域 / 施工 / 审单 / 商务交易</text>
+            <!-- 5 条水平泳道与左侧蓝底职能列 -->
+            <rect x="6" y="64" width="120" height="110" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#3b82f6]" stroke-width="1" />
+            <text x="66" y="116" text-anchor="middle" font-size="10.8" font-weight="700" class="fill-white">计划与物控</text>
+            <text x="66" y="131" text-anchor="middle" font-size="8.2" class="fill-white/90">需求·主计划·交付·物控</text>
+            <line x1="6" y1="174" x2="2010" y2="174" class="stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <rect x="6" y="174" width="120" height="114" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#3b82f6]" stroke-width="1" />
+            <text x="66" y="228" text-anchor="middle" font-size="10.8" font-weight="700" class="fill-white">采购与仓储物流</text>
+            <text x="66" y="243" text-anchor="middle" font-size="8.2" class="fill-white/90">寻源·采购·仓储·物流</text>
+            <line x1="6" y1="288" x2="2010" y2="288" class="stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <rect x="6" y="288" width="120" height="96" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#3b82f6]" stroke-width="1" />
+            <text x="66" y="333" text-anchor="middle" font-size="10.8" font-weight="700" class="fill-white">区域业务与建设交付</text>
+            <text x="66" y="348" text-anchor="middle" font-size="8.2" class="fill-white/90">区域·施工·审单·商务</text>
+            <line x1="6" y1="384" x2="2010" y2="384" class="stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <rect x="6" y="384" width="120" height="94" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#3b82f6]" stroke-width="1" />
+            <text x="66" y="428" text-anchor="middle" font-size="10.8" font-weight="700" class="fill-white">小安运维与资产</text>
+            <text x="66" y="443" text-anchor="middle" font-size="8.2" class="fill-white/90">区域运维·资产·运营</text>
+            <line x1="6" y1="478" x2="2010" y2="478" class="stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
+            <rect x="6" y="478" width="120" height="116" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#3b82f6]" stroke-width="1" />
+            <text x="66" y="533" text-anchor="middle" font-size="10.8" font-weight="700" class="fill-white">跨部门支撑保障</text>
+            <text x="66" y="548" text-anchor="middle" font-size="8.2" class="fill-white/90">质量·结算·财税法务</text>
+            <line x1="6" y1="594" x2="2010" y2="594" class="stroke-slate-300 dark:stroke-neutral-700" stroke-width="1" />
 
-            <!-- Lane 4: 小安运维与资产 -->
-            <rect x="8" y="364" width="1878" height="84" rx="8" class="fill-white dark:fill-[#121212] stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <rect x="8" y="364" width="132" height="84" rx="8" class="fill-neutral-100/80 dark:fill-neutral-900 stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <text x="74" y="402" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-neutral-950 dark:fill-white">小安运维与资产</text>
-            <text x="74" y="419" text-anchor="middle" font-size="9.2" class="fill-neutral-500 dark:fill-neutral-400">区域运维 / 资产 / 运营</text>
+            <!-- 阶段纵向分隔淡线 -->
+            <line x1="496" y1="40" x2="496" y2="594" class="stroke-slate-200/90 dark:stroke-neutral-800/80" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="782" y1="40" x2="782" y2="594" class="stroke-slate-200/90 dark:stroke-neutral-800/80" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="1068" y1="40" x2="1068" y2="594" class="stroke-slate-200/90 dark:stroke-neutral-800/80" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="1354" y1="40" x2="1354" y2="594" class="stroke-slate-200/90 dark:stroke-neutral-800/80" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="1640" y1="40" x2="1640" y2="594" class="stroke-slate-200/90 dark:stroke-neutral-800/80" stroke-width="1" stroke-dasharray="3 3" />
 
-            <!-- Lane 5: 跨部门支撑保障 -->
-            <rect x="8" y="456" width="1878" height="100" rx="8" class="fill-white dark:fill-[#121212] stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <rect x="8" y="456" width="132" height="100" rx="8" class="fill-neutral-100/80 dark:fill-neutral-900 stroke-neutral-200 dark:stroke-neutral-800" stroke-width="1" />
-            <text x="74" y="502" text-anchor="middle" font-size="11.5" font-weight="700" class="fill-neutral-950 dark:fill-white">跨部门支撑保障</text>
-            <text x="74" y="519" text-anchor="middle" font-size="9.2" class="fill-neutral-500 dark:fill-neutral-400">质量核验 / 结算 / 财税法务</text>
+            <!-- ==================== 连接线（置于节点下方） ==================== -->
+            <!-- 业务主干实线 -->
+            <path d="M 204 336 L 217 336" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 281 308 L 281 161" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 342 130 L 361 130" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 486 130 L 496 130 L 496 242 L 503 242" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 628 242 L 647 242" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 772 242 L 782 242 L 782 130 L 785 130" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 853 164 L 853 211" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 914 242 L 933 242" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1058 242 L 1075 242" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1139 270 L 1139 280 L 1354 280 L 1354 336 L 1361 336" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1486 336 L 1501 336" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1634 336 L 1640 336 L 1640 431 L 1647 431" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1772 431 L 1791 431" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
+            <path d="M 1920 242 L 1933 242" fill="none" class="stroke-slate-600 dark:stroke-neutral-400" stroke-width="1.3" marker-end="url(#arrow-gray)" />
 
-            <!-- 垂直阶段分隔淡线 -->
-            <line x1="434" y1="50" x2="434" y2="556" class="stroke-neutral-100 dark:stroke-neutral-800/70" stroke-width="1" />
-            <line x1="726" y1="50" x2="726" y2="556" class="stroke-neutral-100 dark:stroke-neutral-800/70" stroke-width="1" />
-            <line x1="1018" y1="50" x2="1018" y2="556" class="stroke-neutral-100 dark:stroke-neutral-800/70" stroke-width="1" />
-            <line x1="1310" y1="50" x2="1310" y2="556" class="stroke-neutral-100 dark:stroke-neutral-800/70" stroke-width="1" />
-            <line x1="1602" y1="50" x2="1602" y2="556" class="stroke-neutral-100 dark:stroke-neutral-800/70" stroke-width="1" />
+            <!-- 周转治理实线分支 -->
+            <path d="M 1139 214 L 1139 167" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+            <path d="M 1204 130 L 1219 130" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+            <path d="M 1425 308 L 1425 273" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+            <path d="M 1569 302 L 1569 273" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+            <path d="M 1855 403 L 1855 279" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" marker-end="url(#arrow-blue)" />
 
-            <!-- ==================== 流程连接线（置于节点下方） ==================== -->
-            <!-- 业务主干实线：1→2→3→4→5→6→7→8→9→12→14→16→17 -->
-            <path d="M 217 285 L 217 141" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 280 109 L 293 109" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 422 109 L 434 109 L 434 219 L 443 219" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 572 219 L 585 219" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 714 219 L 726 219 L 726 109 L 735 109" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 801 138 L 801 187" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 864 219 L 877 219" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 1006 219 L 1027 219" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 1093 248 L 1093 266 L 1310 266 L 1310 314 L 1319 314" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 1448 314 L 1461 314" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 1590 314 L 1602 314 L 1602 406 L 1611 406" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-            <path d="M 1740 406 L 1753 406" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.4" marker-end="url(#arrow-gray)" />
-
-            <!-- 周转治理实线：9→10→11、12→13、14→15、17→18 -->
-            <path d="M 1093 190 L 1093 141" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-            <path d="M 1156 109 L 1169 109" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-            <path d="M 1385 285 L 1385 251" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-            <path d="M 1527 285 L 1527 251" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-            <path d="M 1819 377 L 1819 251" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-            <text x="1811" y="318" text-anchor="end" font-size="9" font-weight="600" class="fill-blue-700 dark:fill-blue-400">不回装拉回复用</text>
-
-            <!-- 传导虚线：11→6（末端控发）、6→2（前端控买）、15→9（终止回滚） -->
-            <path d="M 1235 80 L 1235 66 L 818 66 L 818 77" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <text x="1026" y="61" text-anchor="middle" font-size="9.5" font-weight="600" class="fill-blue-700 dark:fill-blue-400">末端控发（限额 / 超期 / 签收联动）</text>
-
-            <path d="M 780 80 L 780 66 L 217 66 L 217 77" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <text x="498" y="61" text-anchor="middle" font-size="9.5" font-weight="600" class="fill-blue-700 dark:fill-blue-400">账准后探索：代理商存量反哺前端控买</text>
-
-            <path d="M 1527 190 L 1527 175 L 1118 175 L 1118 187" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <text x="1322" y="170" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-blue-700 dark:fill-blue-400">终止账目及时回滚代理商仓</text>
+            <!-- 传导虚线与回环 -->
+            <path d="M 1074 130 L 1068 130 L 1068 226 L 1075 226" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 1283 102 L 1283 80 L 853 80 L 853 93" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 820 113 L 820 80 L 281 80 L 281 99" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 1569 214 L 1569 192 L 1160 192 L 1160 211" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
 
             <!-- 跨部门支撑虚线 -->
-            <!-- 8 -> S1 (税务回单与法务签收) -->
-            <path d="M 943 248 L 943 475" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
-            <!-- S2 -> 11 (跨区结算冻结与强制回购) -->
-            <path d="M 1235 478 L 1235 141" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <!-- S3 -> 13 (工程质量现场核验 -> 理论BOM盘点与抽核) -->
-            <path d="M 1448 506 L 1456 506 L 1456 219 L 1451 219" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <!-- S3 -> 9 (工程质量现场核验 -> 代理商仓) -->
-            <path d="M 1322 506 L 1308 506 L 1308 466 L 1052 466 L 1052 251" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
-            <text x="1142" y="462" text-anchor="middle" font-size="8.8" font-weight="600" class="fill-blue-700 dark:fill-blue-400">飞检与验收顺带核验</text>
-            <!-- S4 -> 16 & 17 (弃装法务兜底与盘亏扣款) -->
-            <path d="M 1677 478 L 1677 438" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
-            <path d="M 1819 478 L 1819 438" fill="none" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
+            <path d="M 997 270 L 997 511" fill="none" class="stroke-slate-500 dark:stroke-neutral-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
+            <path d="M 1283 514 L 1283 161" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 1486 544 L 1497 544 L 1497 242 L 1489 242" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 1364 544 L 1352 544 L 1352 493 L 1100 493 L 1100 273" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" />
+            <path d="M 1711 514 L 1711 462" fill="none" class="stroke-slate-500 dark:stroke-neutral-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
+            <path d="M 1855 514 L 1855 462" fill="none" class="stroke-slate-500 dark:stroke-neutral-400" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-gray)" />
 
-            <!-- ==================== 泳道内 18 个可点击活动节点 ==================== -->
-            <a href="#step-2" class="swimlane-link" aria-label="跳转至活动 2：月度采购与请购(PR)">
-              <rect x="154" y="80" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="160" y="86" width="16" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="168" y="96.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">2</text>
-              <text x="217" y="112" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">月度采购与请购(PR)</text>
-              <text x="217" y="127" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">主计划 · 探索前端控买</text>
+            <!-- ==================== 流程起点 / 终点 ==================== -->
+            <rect x="134" y="320" width="70" height="32" rx="16" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <text x="169" y="340" text-anchor="middle" font-size="10" font-weight="700" class="fill-white">流程起点</text>
+
+            <polygon points="1936,220 1998,220 1998,248 1967,264 1936,248" class="fill-[#3b69c8] dark:fill-[#1e40af] stroke-[#2c53a3] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <text x="1967" y="242" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">流程终点</text>
+
+            <!-- ==================== 18 个可点击活动与判断节点 ==================== -->
+            <a href="#step-010" class="swimlane-link" aria-label="跳转至活动 010：月度采购与请购(PR)编制">
+              <rect x="220" y="102" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="316" y="106" width="22" height="12" rx="3" class="fill-white" />
+              <text x="327" y="114.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="281" y="116.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">010</text>
+              <text x="281" y="132.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">月度采购与请购</text>
+              <text x="281" y="147" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">(PR)编制</text>
             </a>
-            <a href="#step-3" class="swimlane-link" aria-label="跳转至活动 3：缺料分析与交货计划">
-              <rect x="296" y="80" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="302" y="86" width="16" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="310" y="96.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">3</text>
-              <text x="359" y="112" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">缺料分析与交货计划</text>
-              <text x="359" y="127" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">物控 · 7天预测MRP</text>
+            <a href="#step-015" class="swimlane-link" aria-label="跳转至活动 015：缺料分析与交货计划">
+              <rect x="364" y="102" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="425" y="116.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">015</text>
+              <text x="425" y="132.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">缺料分析与</text>
+              <text x="425" y="147" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">交货计划</text>
             </a>
-            <a href="#step-6" class="swimlane-link" aria-label="跳转至活动 6：备货审核与发运闸口">
-              <rect x="738" y="80" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="744" y="86" width="16" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="752" y="96.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">6</text>
-              <text x="801" y="112" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">备货审核与发运闸口</text>
-              <text x="801" y="127" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">限额80% · 对齐好电站</text>
+            <a href="#step-030" class="swimlane-link" aria-label="跳转至判定节点 030：发运闸口是否达标?">
+              <polygon points="853,96 918,130 853,164 788,130" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="879" y="98" width="22" height="12" rx="3" class="fill-white stroke-[#1d4ed8]" stroke-width="0.8" />
+              <text x="890" y="106.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="853" y="116.5" text-anchor="middle" font-size="8.2" font-weight="700" class="fill-white/95">030</text>
+              <text x="853" y="130.5" text-anchor="middle" font-size="9.0" font-weight="700" class="fill-white">发运闸口</text>
+              <text x="853" y="143.5" text-anchor="middle" font-size="8.8" font-weight="600" class="fill-white/95">是否达标?</text>
             </a>
-            <a href="#step-10" class="swimlane-link" aria-label="跳转至活动 10：库龄分级与退货调拨">
-              <rect x="1030" y="80" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1036" y="86" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1046" y="96.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">10</text>
-              <text x="1093" y="112" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">库龄分级与退货调拨</text>
-              <text x="1093" y="127" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">30/60/90天 · 三方调拨</text>
+            <a href="#step-050" class="swimlane-link" aria-label="跳转至判定节点 050：库龄超60/90天?">
+              <polygon points="1139,96 1204,130 1139,164 1074,130" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1165" y="98" width="22" height="12" rx="3" class="fill-white stroke-[#1d4ed8]" stroke-width="0.8" />
+              <text x="1176" y="106.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1139" y="116.5" text-anchor="middle" font-size="8.2" font-weight="700" class="fill-white/95">050</text>
+              <text x="1139" y="130.5" text-anchor="middle" font-size="9.0" font-weight="700" class="fill-white">库龄超</text>
+              <text x="1139" y="143.5" text-anchor="middle" font-size="8.8" font-weight="600" class="fill-white/95">60/90天?</text>
             </a>
-            <a href="#step-11" class="swimlane-link" aria-label="跳转至活动 11：超期回购与结算卡控">
-              <rect x="1172" y="80" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1178" y="86" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1188" y="96.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">11</text>
-              <text x="1235" y="112" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">超期回购与结算卡控</text>
-              <text x="1235" y="127" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">3日强回购 · 跨区冻结</text>
+            <a href="#step-055" class="swimlane-link" aria-label="跳转至活动 055：超期回购与结算卡控">
+              <rect x="1222" y="102" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1318" y="106" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1329" y="114.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1283" y="116.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">055</text>
+              <text x="1283" y="132.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">超期回购与</text>
+              <text x="1283" y="147" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">结算卡控</text>
             </a>
-            <a href="#step-4" class="swimlane-link" aria-label="跳转至活动 4：采购PO与质检入仓">
-              <rect x="446" y="190" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="452" y="196" width="16" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="460" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">4</text>
-              <text x="509" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">采购PO与质检入仓</text>
-              <text x="509" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">采购 · 安能仓 · IQC</text>
+            <a href="#step-020" class="swimlane-link" aria-label="跳转至活动 020：采购PO与质检入安能仓">
+              <rect x="506" y="214" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="567" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">020</text>
+              <text x="567" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">采购PO与</text>
+              <text x="567" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">质检入安能仓</text>
             </a>
-            <a href="#step-5" class="swimlane-link" aria-label="跳转至活动 5：自有仓管仓与呆滞">
-              <rect x="588" y="190" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="594" y="196" width="16" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="602" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">5</text>
-              <text x="651" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">自有仓管仓与呆滞</text>
-              <text x="651" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">当日记账 · &gt;90天呆滞</text>
+            <a href="#step-025" class="swimlane-link" aria-label="跳转至活动 025：自有仓管仓与呆滞消化">
+              <rect x="650" y="214" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="711" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">025</text>
+              <text x="711" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">自有仓管仓</text>
+              <text x="711" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">与呆滞消化</text>
             </a>
-            <a href="#step-7" class="swimlane-link" aria-label="跳转至活动 7：分单排线与齐套运输">
-              <rect x="738" y="190" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="744" y="196" width="16" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="752" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">7</text>
-              <text x="801" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">分单排线与齐套运输</text>
-              <text x="801" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">沙盘→ROS→TMS · 4H</text>
+            <a href="#step-035" class="swimlane-link" aria-label="跳转至活动 035：分单排线与齐套运输">
+              <rect x="792" y="214" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="853" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">035</text>
+              <text x="853" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">分单排线与</text>
+              <text x="853" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">齐套运输</text>
             </a>
-            <a href="#step-8" class="swimlane-link" aria-label="跳转至活动 8：全渠道回单与签收">
-              <rect x="880" y="190" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="886" y="196" width="16" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="894" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">8</text>
-              <text x="943" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">全渠道回单与签收</text>
-              <text x="943" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">回单模块 · 水印照</text>
+            <a href="#step-040" class="swimlane-link" aria-label="跳转至活动 040：全渠道回单与水印签收">
+              <rect x="936" y="214" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1032" y="218" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1043" y="226.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="997" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">040</text>
+              <text x="997" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">全渠道回单</text>
+              <text x="997" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">与水印签收</text>
             </a>
-            <a href="#step-9" class="swimlane-link" aria-label="跳转至活动 9：代理商仓管与储备料">
-              <rect x="1030" y="190" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1036" y="196" width="16" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1044" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">9</text>
-              <text x="1093" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">代理商仓管与储备料</text>
-              <text x="1093" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">SOP培训 · ≤半月备货</text>
+            <a href="#step-045" class="swimlane-link" aria-label="跳转至活动 045：代理商仓管与储备料">
+              <rect x="1078" y="214" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1174" y="218" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1185" y="226.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1139" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">045</text>
+              <text x="1139" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">代理商仓管</text>
+              <text x="1139" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">与储备料</text>
             </a>
-            <a href="#step-13" class="swimlane-link" aria-label="跳转至活动 13：理论BOM盘点与抽核">
-              <rect x="1322" y="190" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1328" y="196" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1338" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">13</text>
-              <text x="1385" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">理论BOM盘点与抽核</text>
-              <text x="1385" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">逐户BOM · 质量顺带核</text>
+            <a href="#step-065" class="swimlane-link" aria-label="跳转至活动 065：理论BOM盘点与工程抽核">
+              <rect x="1364" y="214" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1460" y="218" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1471" y="226.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1425" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">065</text>
+              <text x="1425" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">理论BOM盘点</text>
+              <text x="1425" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">与工程抽核</text>
             </a>
-            <a href="#step-15" class="swimlane-link" aria-label="跳转至活动 15：账实归因与终止回滚">
-              <rect x="1464" y="190" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1470" y="196" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1480" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">15</text>
-              <text x="1527" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">账实归因与终止回滚</text>
-              <text x="1527" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">查系统卡点 · 账目入仓</text>
+            <a href="#step-075" class="swimlane-link" aria-label="跳转至活动 075：账实归因与终止账目回滚">
+              <rect x="1508" y="214" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1604" y="218" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1615" y="226.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1569" y="228.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">075</text>
+              <text x="1569" y="244.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">账实归因与</text>
+              <text x="1569" y="259" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">终止账目回滚</text>
             </a>
-            <a href="#step-18" class="swimlane-link" aria-label="跳转至活动 18：装修权责与120/150">
-              <rect x="1756" y="190" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1762" y="196" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1772" y="206.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">18</text>
-              <text x="1819" y="222" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">装修权责与120/150</text>
-              <text x="1819" y="237" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">厘清弃装 · 拉回复用</text>
+            <a href="#step-090" class="swimlane-link" aria-label="跳转至判定节点 090：120/150天是否回装?">
+              <polygon points="1855,208 1920,242 1855,276 1790,242" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1881" y="210" width="22" height="12" rx="3" class="fill-white stroke-[#1d4ed8]" stroke-width="0.8" />
+              <text x="1892" y="218.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1855" y="228.5" text-anchor="middle" font-size="8.2" font-weight="700" class="fill-white/95">090</text>
+              <text x="1855" y="242.5" text-anchor="middle" font-size="9.0" font-weight="700" class="fill-white">120/150天</text>
+              <text x="1855" y="255.5" text-anchor="middle" font-size="8.8" font-weight="600" class="fill-white/95">是否回装?</text>
             </a>
-            <a href="#step-1" class="swimlane-link" aria-label="跳转至活动 1：销售预测与需求校准">
-              <rect x="154" y="285" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="160" y="291" width="16" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="168" y="301.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">1</text>
-              <text x="217" y="317" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">销售预测与需求校准</text>
-              <text x="217" y="332" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">区域业务 · 需求计划</text>
+            <a href="#step-005" class="swimlane-link" aria-label="跳转至活动 005：销售预测收集与需求校准">
+              <rect x="220" y="308" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="281" y="322.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">005</text>
+              <text x="281" y="338.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">销售预测收集</text>
+              <text x="281" y="353" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">与需求校准</text>
             </a>
-            <a href="#step-12" class="swimlane-link" aria-label="跳转至活动 12：派工领料与水印留痕">
-              <rect x="1322" y="285" width="126" height="58" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-              <rect x="1328" y="291" width="20" height="14" rx="3.5" class="fill-blue-700 dark:fill-blue-500" />
-              <text x="1338" y="301.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white">12</text>
-              <text x="1385" y="317" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">派工领料与水印留痕</text>
-              <text x="1385" y="332" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">拉货/开工前置水印照</text>
+            <a href="#step-060" class="swimlane-link" aria-label="跳转至活动 060：派工领料与水印前置留痕">
+              <rect x="1364" y="308" width="122" height="56" rx="4" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.5" />
+              <rect x="1460" y="312" width="22" height="12" rx="3" class="fill-white" />
+              <text x="1471" y="320.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+              <text x="1425" y="322.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">060</text>
+              <text x="1425" y="338.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">派工领料与</text>
+              <text x="1425" y="353" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">水印前置留痕</text>
             </a>
-            <a href="#step-14" class="swimlane-link" aria-label="跳转至活动 14：完工并网与超期推进">
-              <rect x="1464" y="285" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="1470" y="291" width="20" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="1480" y="301.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">14</text>
-              <text x="1527" y="317" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">完工并网与超期推进</text>
-              <text x="1527" y="332" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">审单 · 双周会 · 冻结</text>
+            <a href="#step-070" class="swimlane-link" aria-label="跳转至判定节点 070：是否正常完工并网?">
+              <polygon points="1569,302 1634,336 1569,370 1504,336" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="1569" y="322.5" text-anchor="middle" font-size="8.2" font-weight="700" class="fill-white/95">070</text>
+              <text x="1569" y="336.5" text-anchor="middle" font-size="9.0" font-weight="700" class="fill-white">是否正常</text>
+              <text x="1569" y="349.5" text-anchor="middle" font-size="8.8" font-weight="600" class="fill-white/95">完工并网?</text>
             </a>
-            <a href="#step-16" class="swimlane-link" aria-label="跳转至活动 16：运维分品类超期盘点">
-              <rect x="1614" y="377" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="1620" y="383" width="20" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="1630" y="393.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">16</text>
-              <text x="1677" y="409" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">运维分品类超期盘点</text>
-              <text x="1677" y="424" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">30/90/180天 · 季度扣</text>
+            <a href="#step-080" class="swimlane-link" aria-label="跳转至活动 080：运维分品类超期与盘点">
+              <rect x="1650" y="403" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="1711" y="417.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">080</text>
+              <text x="1711" y="433.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">运维分品类</text>
+              <text x="1711" y="448" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">超期与盘点</text>
             </a>
-            <a href="#step-17" class="swimlane-link" aria-label="跳转至活动 17：拆迁分仓与工单核销">
-              <rect x="1756" y="377" width="126" height="58" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-              <rect x="1762" y="383" width="20" height="14" rx="3.5" class="fill-neutral-800 dark:fill-neutral-200" />
-              <text x="1772" y="393.5" text-anchor="middle" font-size="8.5" font-weight="700" class="fill-white dark:fill-neutral-950">17</text>
-              <text x="1819" y="409" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">拆迁分仓与工单核销</text>
-              <text x="1819" y="424" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">10/15天 · 30/45天核销</text>
+            <a href="#step-085" class="swimlane-link" aria-label="跳转至活动 085：拆迁分仓与工单核销">
+              <rect x="1794" y="403" width="122" height="56" rx="4" class="fill-[#4a76cf] dark:fill-[#2563eb] stroke-[#355fb3] dark:stroke-[#3b82f6]" stroke-width="1.1" />
+              <text x="1855" y="417.5" text-anchor="middle" font-size="8.6" font-weight="700" class="fill-white/95">085</text>
+              <text x="1855" y="433.5" text-anchor="middle" font-size="9.6" font-weight="700" class="fill-white">拆迁分仓与</text>
+              <text x="1855" y="448" text-anchor="middle" font-size="9.2" font-weight="600" class="fill-white/95">工单核销</text>
             </a>
 
-            <!-- ==================== Lane 5 跨部门支撑节点 ==================== -->
-            <rect x="880" y="478" width="126" height="56" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-            <text x="943" y="502" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">税务回单与法务签收</text>
-            <text x="943" y="519" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">回单留存合规 · 水印签收</text>
+            <!-- ==================== Lane 5 跨部门支撑 [+] 子流程节点 ==================== -->
+            <rect x="936" y="514" width="122" height="60" rx="3" class="fill-[#5b7ec4] dark:fill-[#335ca8] stroke-[#3f62a8] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <text x="997" y="535" text-anchor="middle" font-size="9.8" font-weight="700" class="fill-white">税务回单与法务签收</text>
+            <text x="997" y="550" text-anchor="middle" font-size="8.2" class="fill-white/90">回单留存合规 · 水印签收</text>
+            <rect x="991.5" y="560.5" width="11" height="11" rx="1" fill="none" class="stroke-white" stroke-width="1" />
+            <line x1="994.0" y1="566.0" x2="1000.0" y2="566.0" class="stroke-white" stroke-width="1.1" />
+            <line x1="997.0" y1="563.0" x2="997.0" y2="569.0" class="stroke-white" stroke-width="1.1" />
+            <rect x="1222" y="514" width="122" height="60" rx="3" class="fill-[#5b7ec4] dark:fill-[#335ca8] stroke-[#3f62a8] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <text x="1283" y="535" text-anchor="middle" font-size="9.8" font-weight="700" class="fill-white">跨区结算冻结与回购</text>
+            <text x="1283" y="550" text-anchor="middle" font-size="8.2" class="fill-white/90">异常结算抵扣 · 法务函3日</text>
+            <rect x="1277.5" y="560.5" width="11" height="11" rx="1" fill="none" class="stroke-white" stroke-width="1" />
+            <line x1="1280.0" y1="566.0" x2="1286.0" y2="566.0" class="stroke-white" stroke-width="1.1" />
+            <line x1="1283.0" y1="563.0" x2="1283.0" y2="569.0" class="stroke-white" stroke-width="1.1" />
+            <rect x="1364" y="514" width="122" height="60" rx="3" class="fill-[#1d4ed8] dark:fill-[#1e40af] stroke-[#1e3a8a] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <rect x="1460" y="518" width="22" height="12" rx="3" class="fill-white" />
+            <text x="1471" y="526.8" text-anchor="middle" font-size="7.5" font-weight="700" class="fill-[#1d4ed8]">优化</text>
+            <text x="1425" y="535" text-anchor="middle" font-size="9.8" font-weight="700" class="fill-white">工程质量现场核验</text>
+            <text x="1425" y="550" text-anchor="middle" font-size="8.2" class="fill-white/90">飞检抽验 · 验收顺带核验</text>
+            <rect x="1419.5" y="560.5" width="11" height="11" rx="1" fill="none" class="stroke-white" stroke-width="1" />
+            <line x1="1422.0" y1="566.0" x2="1428.0" y2="566.0" class="stroke-white" stroke-width="1.1" />
+            <line x1="1425.0" y1="563.0" x2="1425.0" y2="569.0" class="stroke-white" stroke-width="1.1" />
+            <rect x="1650" y="514" width="266" height="60" rx="3" class="fill-[#5b7ec4] dark:fill-[#335ca8] stroke-[#3f62a8] dark:stroke-[#60a5fa]" stroke-width="1.2" />
+            <text x="1783" y="535" text-anchor="middle" font-size="9.8" font-weight="700" class="fill-white">弃装法务兜底与盘亏扣款</text>
+            <text x="1783" y="550" text-anchor="middle" font-size="8.2" class="fill-white/90">界定弃装跨部门责任 · 盘亏从结算款/押金扣除</text>
+            <rect x="1777.5" y="560.5" width="11" height="11" rx="1" fill="none" class="stroke-white" stroke-width="1" />
+            <line x1="1780.0" y1="566.0" x2="1786.0" y2="566.0" class="stroke-white" stroke-width="1.1" />
+            <line x1="1783.0" y1="563.0" x2="1783.0" y2="569.0" class="stroke-white" stroke-width="1.1" />
 
-            <rect x="1172" y="478" width="126" height="56" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-            <text x="1235" y="502" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-neutral-950 dark:fill-white">跨区结算冻结与回购</text>
-            <text x="1235" y="519" text-anchor="middle" font-size="8.5" class="fill-neutral-500 dark:fill-neutral-400">异常结算抵扣 · 法务函3日</text>
-
-            <rect x="1322" y="478" width="126" height="56" rx="7" class="fill-blue-50/75 dark:fill-blue-950/45 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.5" />
-            <text x="1385" y="502" text-anchor="middle" font-size="10.2" font-weight="700" class="fill-blue-800 dark:fill-blue-200">工程质量现场核验</text>
-            <text x="1385" y="519" text-anchor="middle" font-size="8.5" class="fill-neutral-700 dark:fill-neutral-300">飞检抽验 · 验收顺带核验</text>
-
-            <rect x="1614" y="478" width="268" height="56" rx="7" class="fill-neutral-50 dark:fill-neutral-900 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="1.2" />
-            <text x="1748" y="502" text-anchor="middle" font-size="10.5" font-weight="700" class="fill-neutral-950 dark:fill-white">弃装法务兜底与盘亏扣款</text>
-            <text x="1748" y="519" text-anchor="middle" font-size="8.8" class="fill-neutral-500 dark:fill-neutral-400">界定弃装跨部门责任 · 盘亏从结算款/押金扣除</text>
+            <!-- ==================== 分支与联动白底标签 ==================== -->
+            <rect x="839.0" y="181.0" width="28.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="853.0" y="191.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">通过</text>
+            <rect x="1196.0" y="107.0" width="34.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1213.0" y="117.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">&gt;90天</text>
+            <rect x="1030.0" y="168.0" width="76.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1068.0" y="178.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">30-60天调拨/退货</text>
+            <rect x="990.0" y="66.0" width="156.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1068.0" y="76.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">末端控发（限额 / 超期 / 签收联动）</text>
+            <rect x="468.0" y="66.0" width="164.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="550.0" y="76.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">账准后探索：代理商存量反哺前端控买</text>
+            <rect x="1305.0" y="178.0" width="118.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1364.0" y="188.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">终止账目及时回滚代理商仓</text>
+            <rect x="1576.0" y="279.0" width="46.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1599.0" y="289.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">终止/差异</text>
+            <rect x="1618.0" y="374.0" width="44.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1640.0" y="384.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">正常并网</text>
+            <rect x="1821.0" y="330.0" width="68.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1855.0" y="340.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">不回装拉回复用</text>
+            <rect x="1941.0" y="201.0" width="52.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1967.0" y="211.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">闭环 / 拉回</text>
+            <rect x="1149.0" y="479.0" width="86.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="1192.0" y="489.0" text-anchor="middle" font-size="8.4" font-weight="600" class="fill-blue-700 dark:fill-blue-400">飞检与验收顺带核验</text>
           </svg>
         </div>
       </div>
 
-      <!-- ==================== 流程角色职责说明（对照上方泳道图 · 公司标准格式） ==================== -->
+      <!-- ==================== 流程角色及职责 ==================== -->
       <div class="p-5 sm:p-6 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div class="text-[13px] font-bold text-neutral-950 dark:text-white tracking-tight">
-            流程角色职责说明（对照上方泳道图 · 按部门归类）
+            流程角色及职责（对照上方流程图 · 按部门筛选）
           </div>
-          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">同部门及相近岗位归并展示，点击下方标签可按部门筛选</span>
+          <span class="text-[11px] text-neutral-500 dark:text-neutral-400">点击下方标签可按所属部门筛选，岗位名称与下方活动表严格一一对应</span>
         </div>
         <div id="role-dept-filters" class="flex flex-wrap items-center gap-1.5 no-print">
           <button type="button" data-filter="all" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-neutral-950 text-white border-neutral-950 dark:bg-neutral-100 dark:text-neutral-950 dark:border-neutral-100">全部 (16)</button>
@@ -673,102 +713,111 @@
           <button type="button" data-filter="财法数智流程支撑" class="role-filter-btn px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800">财法数智流程支撑 (2)</button>
         </div>
         <div class="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212]">
-          <table id="roles-table" class="w-full min-w-[820px] text-left border-collapse text-xs">
+          <table id="roles-table" class="w-full min-w-[920px] text-left border-collapse text-xs">
             <thead>
               <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
-                <th class="py-3 px-3.5 font-bold text-center border-r border-neutral-200 dark:border-neutral-800 w-40">所属部门</th>
-                <th class="py-3 px-3.5 font-bold whitespace-nowrap w-36">角色名称</th>
-                <th class="py-3 px-3.5 font-bold">职责</th>
-                <th class="py-3 px-3.5 font-bold w-64">对应二级/三级模块</th>
+                <th class="py-3 px-3.5 font-bold whitespace-nowrap w-64">角色名称</th>
+                <th class="py-3 px-3.5 font-bold min-w-[300px]">职责</th>
+                <th class="py-3 px-3.5 font-bold w-64">对应职位/岗位</th>
+                <th class="py-3 px-3.5 font-bold whitespace-nowrap w-36">岗位组</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 text-[11.5px] leading-relaxed">
               <tr data-dept="运营服务中心">
-                <td rowspan="10" class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">运营服务中心</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">需求计划</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-需求计划岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责定期线上发布销售预测任务，汇总并分析区域与代理商提报预测，结合历史发货、上单趋势与方案变更评估需求合理性并编制需求计划；组织月度区域产销协同会议并监控每日上单趋势。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-主计划组（需求计划组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">计划物控组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">主计划</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-主计划岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责依据月度提货计划、历史发货、已审未备货电站、安能仓现有库存及在途订单，制定《月度采购计划》与《物料请购计划(PR)》；统筹新老物料切换与中心仓安全库存策略，协调消化中心仓呆滞及不良品库存；探索在账实治理后引入代理商真实存量反哺前端测算。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-主计划组（物料计划组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">计划物控组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">交付计划</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-交付计划岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责核查代理商及运维商备货单物料齐套性，通过 LTC 发货沙盘编制每日发运计划与优先消耗替代料；执行物控通报的呆滞/超期不达标代理商暂缓发货管控，把牢“安能仓→代理商仓”最后一道发运闸口。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-交付计划组</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">计划物控组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物控管理</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-物控管理岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责安能仓呆滞(&gt;90天)月度消化统筹，及代理商与运维商库存健康管控；负责每两周测算代理商库存金额限额(80%预警)、监控 0-30/30-60/60-90/90+ 天停滞分级与储备料合理性，牵头异常清账、超期物料正常/强制回购及运维拆迁/装修滞留物料调配复用。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">计划物控部-物控组（代理商库存管理组、运维物控组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">计划物控组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">采购执行</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-采购执行岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责依据签批后的请购计划下达采购订单(PO)，跟进供应商排产、到货交付进度及例外异常处理；负责供应商来料发票核对、应付对账与货款申请支付，保障安能仓及直发物资及时供给。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-采购组</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">采购仓储物流组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">仓储管理</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-仓储管理岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责安能自有仓、代理商仓及运维商仓的统筹管理与 WMS 系统优化，监督自有仓当日记账、齐套 4H 装车及月度自盘；负责代理商仓监控在线、账物一致性与物资安全；牵头推进回单管理模块、在建月度盘点水印留痕规范与代理商仓管赋能培训。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-仓储组（自有仓储组、代理商仓储组、运维仓储组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">采购仓储物流组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">物流调度</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-物流调度岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责供应商自提、安能配送、快运及零星用车调度，通过 ROS 排线与 TMS 跟踪管理在途时效与货差货损异常；负责监督整车回单上传、纸质原件留存抽查及第三方物流月度 KPI 考核与运费结算。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">采购仓储物流部-物流组（供应商自提物流组、仓配物流组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">采购仓储物流组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">业务结算</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-业务结算岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责代理商销售退货与三方抵扣协议评审、安装开发费与材料款结算提交及档案归档；负责按跨区域整体维度执行退货不良品、超期未并网及盘点未闭环等异常结算抵扣与冻结。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">业务结算部（结算组、档案组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">结算商务与审单组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">商务与交易交付</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-商务与交易交付岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责制定业务管控策略以减少超期电站产生、改善并网周期，归口处理商务工单及资方退单整改；组织区域并网推进双周会预警并网风险，管理合同与建站有效期并定时清理长期停滞电站。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">商务服务部（一/二组）、电站交易服务部（电站交付计划组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">结算商务与审单组</td>
               </tr>
               <tr data-dept="运营服务中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">审单审核</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">运营服务中心-审单审核岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责电站从建档、完工至并网发电前的线上商务与技术资料审核及变更审核，把关建档、完工、并网及终止节点系统状态准确性，支撑账实核销闭环。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">审单中心（建档审核部、完工并网审核部）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">结算商务与审单组</td>
               </tr>
               <tr data-dept="户用光伏事业部">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">户用光伏事业部</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">区域业务代表</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">户用光伏事业部-区域业务代表</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责收集并提报辖区代理商月度组件提货计划与市场需求预测；协同开展代理商仓储与交付能力帮扶，推进滞留物料三方调拨、退货及超额备货临时解锁 OA 申请，督促代理商加快派工消耗与异常电站终止闭环。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">安能 / 光伏星 / 绿电家户用光伏事业部各区域公司及办事处</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">区域业务组</td>
               </tr>
               <tr data-dept="集成供应链中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">集成供应链中心</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">供应链寻源</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">集成供应链中心-供应链寻源岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责组件、逆变器、支架、电表箱及物流/仓储供应商的市场行情研判、寻源招标、准入导入、定商定价与全生命周期绩效管理；主导签订物资采购及第三方物流/仓储服务合同。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">供应链管理一/二/三部、物流管理部</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">供应链寻源组</td>
               </tr>
               <tr data-dept="质量与安全中心">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">质量与安全中心</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">质量与工程核验</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">质量与安全中心-质量与工程核验岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责供应商到货及代理商退货的进料质量检验与判定，主导代理商退货流程梳理与标准化；负责渠道代理商现场飞检稽查与实物质量闭环验证，本次专项协同在定期抽验及常规电站验收时顺带核验代理商仓实物及未并网在建安装实况。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">供方质量管控部（原材料检验组）、电站质量管控部（质量管理组、工程管理一至十组）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">质量与工程核验组</td>
               </tr>
               <tr data-dept="小安到家运维事业部">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">小安到家运维事业部</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">小安运维与资产</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">小安到家运维事业部-小安运维与资产岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责运维商准入退出、工单逾期率及特殊运维费管理；负责所辖区域拆迁、置换、装修回装跟进与物料管控，确保账实一致；统筹非重建装修 ≤180 天回装考核、电站拆建流程闭环及运维超期/盘亏扣款执行，配合落地 120/150 天前置确认与跨部门共担 SLA。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">国内区域运维办事处/问题专家组、资产管理部、电站运营部</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">小安运维与资产组</td>
               </tr>
               <tr data-dept="财法数智流程支撑">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">财务中心 / 合规法务部</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">财务税务与法务</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">财务与合规法务-财务税务与法务岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责存货核算、结算付款审核及不定期仓库抽盘监督；主导全链路税务合规与财税档案管理，提出发货签收回单系统留存合规要求；负责合同风控、强制回购发函、涉诉举证标准审核（含电子回单+水印照强制签收）及农户装修弃装权责界定。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">财务中心（成本核算部、税务管理部）、合规法务部（综合法务部）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">财法合规支撑组</td>
               </tr>
               <tr data-dept="财法数智流程支撑">
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle text-center">数智能源研发中心 / 战略与运营管控中心</td>
-                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">数智研发与流程推进</td>
+                <td class="py-3 px-3.5 font-bold text-neutral-950 dark:text-white align-top whitespace-nowrap">数智与流程部-数智研发与流程推进岗</td>
                 <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">负责回单管理模块、强制签收、理论库存与在建 BOM 逐户清单、终止账目回滚等数字化功能的产品规划与研发落地；负责端到端流程诊断、跨部门权责边界厘清、制度与流程方案定稿及 PDCA 持续改善。</td>
                 <td class="py-3 px-3.5 text-neutral-600 dark:text-neutral-400 align-top">数智能源研发中心（平台产品/研发部）、战略与运营管控中心（流程与变革管理部）</td>
+                <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">数智与流程推进组</td>
               </tr>
             </tbody>
           </table>
@@ -1187,184 +1236,218 @@
       </div>
     </section>
 
-    <!-- ==================== 二、端到端流程步骤说明（公司标准格式） ==================== -->
+    <!-- ==================== 二、流程说明（活动描述明细） ==================== -->
     <section class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-7 sm:p-9 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-4 rounded-full bg-neutral-950 dark:bg-neutral-100"></span>
           <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">
-            二、端到端流程步骤说明
+            二、流程说明（活动描述明细）
           </h2>
         </div>
-        <span class="text-xs text-neutral-500 dark:text-neutral-400">含现行执行步骤与蓝色“专项优化”节点</span>
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">活动编码 005–090 与顶部流程图一一对应 · 蓝色为专项优化活动</span>
       </div>
 
       <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
-        <table id="process-steps-table" class="w-full min-w-[960px] text-left border-collapse text-xs">
+        <table id="process-steps-table" class="w-full min-w-[1220px] text-left border-collapse text-xs">
           <thead>
             <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
-              <th class="py-3 px-3 font-bold whitespace-nowrap text-center border-r border-neutral-200 dark:border-neutral-800 w-36">阶段</th>
-              <th class="py-3 px-2.5 font-bold whitespace-nowrap text-center w-10">N</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap w-40">活动名称</th>
-              <th class="py-3 px-3.5 font-bold min-w-[290px]">活动说明</th>
+              <th class="py-3 px-2.5 font-bold whitespace-nowrap text-center w-16">活动编码</th>
+              <th class="py-3 px-3 font-bold w-40">活动名称</th>
+              <th class="py-3 px-3.5 font-bold min-w-[300px]">活动内容</th>
+              <th class="py-3 px-3 font-bold w-48">岗位</th>
+              <th class="py-3 px-3 font-bold w-44">输入</th>
               <th class="py-3 px-3 font-bold w-44">输出</th>
-              <th class="py-3 px-3 font-bold w-36">角色</th>
-              <th class="py-3 px-3 font-bold w-44">引用文件/附件</th>
+              <th class="py-3 px-3 font-bold w-32">时间</th>
+              <th class="py-3 px-3 font-bold w-36">信息系统</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212] text-[11.5px] leading-relaxed">
-            <tr id="step-1" class="scroll-mt-8">
-              <td rowspan="3" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">01 需求与主计划(买)</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">1</td>
+            <tr id="step-005" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">005</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">销售预测收集与需求校准</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">需求计划定期在线上发布销售预测任务，汇总区域及代理商月度提货预测；结合历史发货数据、每日上单趋势、新老方案 BOM 变更及抢并网等重大节点评估需求合理性并修正偏差，组织月度区域产销协同会对齐供需。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">户用光伏事业部-区域业务代表、运营服务中心-需求计划岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">区域及代理商提货预测、历史发货与每日上单趋势、方案 BOM 变更</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《月度需求计划》、产销协同会议纪要</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">区域业务代表、需求计划</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">月度</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、ERP</td>
             </tr>
-            <tr id="step-2" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">2</td>
+            <tr id="step-010" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">010</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">月度采购与物料请购(PR)编制 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">主计划依据签批后的月度提货计划、历史发货、已审核未备货电站物料、安能仓现有库存及在途 PO，拆解至组件/逆变器/电表箱/支架等物料级，编制《月度采购计划》与《物料请购计划(PR)》并完成签批；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>账实治理后探索将代理商真实在库/在建存量纳入前端校准参考，从源头减少重复采购。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-主计划岗、运营服务中心-物控管理岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">《月度需求计划》、已审未备货电站明细、安能仓现有库存、在途 PO（探索纳入代理商真实存量）</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《月度采购计划》、《物料请购计划(PR)》</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">主计划、物控管理</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">月度</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">ERP、OA</td>
             </tr>
-            <tr id="step-3" class="scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">3</td>
+            <tr id="step-015" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">015</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">缺料分析与周/月度交货计划</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">物控导出 MRP 数据，按已支付订单缺口、安全库存缺口及未支付订单分析需求是否覆盖 7 天预测，编制周/月度交货计划；若提货量大于 PO 或 PR 及时提醒采购下单或主计划补提 PR，并协调跨仓代发或替代料规则。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-物控管理岗、运营服务中心-主计划岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">MRP 供需数据、已支付/未支付订单、安全库存标准</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《周/月度交货计划》、缺料预警及替代明细</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">物控管理、主计划</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">周度/月度（覆盖 7 天预测）</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">ERP/MRP</td>
             </tr>
-            <tr id="step-4" class="scroll-mt-8">
-              <td rowspan="2" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">02 采购与入安能仓</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">4</td>
+            <tr id="step-020" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">020</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">采购下单(PO)与来料质检入安能仓</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">供应链寻源完成招标定商定价后，采购执行依据签批 PR 下达 PO 并跟进供应商交期；物资到达安能自有仓后，仓管员初检核对订单/包装并通知进料检验员(IQC)检验，合格品当日记账入库并更新物料卡与台账，不合格品隔离存放并通知办理退换货。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">集成供应链中心-供应链寻源岗、运营服务中心-采购执行岗、运营服务中心-仓储管理岗、质量与安全中心-质量与工程核验岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">签批《物料请购计划(PR)》、供应商排产与送货单</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">采购订单(PO)、入库单、IQC 检验记录、不良品退货单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">供应链寻源、采购执行、仓储管理、质量与工程核验</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20708-2025 安能自有仓管理标准；Q/ANN G31121 来料检验管理办法</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">到货当日记账</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">SRM、ERP、WMS、QMS</td>
             </tr>
-            <tr id="step-5" class="scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">5</td>
+            <tr id="step-025" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">025</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">安能自有仓日常管仓与呆滞消化</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">自有仓落实当日记账、每月自盘及财务不定期抽盘（三大件+支架须 100% 相符，大件盘亏不可跨仓/跨组互抵）；常规超 90 天无出入库或设计变更淘汰物料归入呆滞并隔离标识，月底由物控组织技术、运维、采购召开月度呆滞会，按替换、改制(限租赁电站优先用)、报废、特价购买、供方回购、让步使用 6 类路径消化。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-仓储管理岗、运营服务中心-物控管理岗、财务与合规法务-财务税务与法务岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">安能自有仓库存台账、库龄及设计变更清单</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">月度自盘/抽盘报告、月度呆滞会议纪要及消化台账</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">仓储管理、物控管理、财务税务与法务</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20708-2025 安能自有仓管理标准；Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">每日记账、月度自盘、呆滞 &gt;90 天</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">WMS、ERP</td>
             </tr>
-            <tr id="step-6" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td rowspan="3" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">03 安能仓发运(闸口)</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">6</td>
+            <tr id="step-030" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">030</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">备货申请审核与发运闸口卡控 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">代理商在业务系统提交发货需求，物控与交付计划核查两周滚动库存限额(达 80% 预警、超额锁单需 OA 盖章临时解锁)、呆滞消耗达标情况及 15 天未签收限制（与商务维护的电网红黄绿区域区分）；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>先对齐“好电站”官方核心指标口径，核验既有发运闸口覆盖度并严控“安能仓→代理商仓”最后一公里出口。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">户用光伏事业部-区域业务代表、运营服务中心-物控管理岗、运营服务中心-交付计划岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">代理商备货发货需求、两周库存限额数据、未签收与呆滞清单</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">审核通过的发货单、限发/临时解锁 OA 审批单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">区域业务代表、物控管理、交付计划</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20705-2026 物流管理标准；Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">两周滚动限额、超 15 天未签收锁单</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、ERP、OA</td>
             </tr>
-            <tr id="step-7" class="scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">7</td>
+            <tr id="step-035" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">035</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">分单排线、齐套出库与在途运输</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">交付计划将达直发标准的组件/支架拆单至供应商直发，其余分配至安能仓发货（优先消耗替代料）并推入 LTC 发货沙盘；物流组/主计划导入 ROS 排线生成 LTC 用车计划号后下发 TMS 执行，自有仓按先进先出拣配（齐套订单 4H 内装车及时率 &gt;99%），物流组通过 TMS 实时跟踪并处置延误、货差、货损异常。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-交付计划岗、运营服务中心-仓储管理岗、运营服务中心-物流调度岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">审核通过的发货单、库存可用量及替代料优先级</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">拣配单、项目材料出货清单、ROS 排线方案、TMS 运单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">交付计划、仓储管理、物流调度</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20705-2026 物流管理标准；Q/ANN G20708-2025 安能自有仓管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">齐套订单 4H 内装车（&gt;99%）</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 发货沙盘、ROS、TMS、WMS</td>
             </tr>
-            <tr id="step-8" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">8</td>
+            <tr id="step-040" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">040</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">全渠道回单留存与水印强制签收 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">货物送达后司机与收货人清点签字，现行整车回单传 TMS 作运费结算且纸质原件由物流商留存 ≥3 年；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>针对税务留存与法务涉诉原件高成本及代理商不在 LTC 签收痛点，新建全渠道回单管理模块（自提物流商传、含运供应商传、快递抓面单），并建立“电子回单 + 司机现场水印照”触发 LTC 系统强制签收闭环，每月 5/10 日完成物流对账与含回单及时率的 KPI 结算。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-物流调度岗、运营服务中心-仓储管理岗、财务与合规法务-财务税务与法务岗、数智与流程部-数智研发与流程推进岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">TMS 运单、物流商/供应商/快递回单、司机现场水印照</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">全渠道电子回单、司机现场水印照、LTC 签收入库记录、物流 KPI 结算单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">物流调度、仓储管理、财务税务与法务、数智研发与流程推进</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20705-2026 物流管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">纸质留存 ≥3 年、每月 5/10 日对账</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">TMS、LTC 签收、全渠道回单模块（新建）</td>
             </tr>
-            <tr id="step-9" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td rowspan="3" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">04 代理商在库与周转</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">9</td>
+            <tr id="step-045" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">045</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">代理商平时仓管赋能与储备料管理 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">物控审核代理商储备料合理性（一般不超过平均半个月用量）；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>针对薄弱区域兼职管仓能力弱的现状，对齐“好电站”周转口径，编制并宣贯代理商仓储管理标准指引与 SOP，开展分层仓管培训，督促平时规范发、签、退、调与损毁核销，杜绝年终突击对账。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-仓储管理岗、运营服务中心-物控管理岗、户用光伏事业部-区域业务代表</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 签收入库记录、代理商历史用量与储备料申请</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《代理商仓储管理标准指引与 SOP》、储备料审核记录</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">仓储管理、物控管理、区域业务代表</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">常态化执行（储备料 ≤ 平均半个月）</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、WMS</td>
             </tr>
-            <tr id="step-10" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">10</td>
+            <tr id="step-050" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">050</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">库龄停滞分级管控与退货/三方调拨 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">物控按 0-30 天、30-60 天、60-90 天及 90 天以上监控代理商库龄：超 30 天提醒消耗；超 60 天排查原因并推动三方调拨转有需求代理商或 OA 退回安能仓；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>联合质量(原材料检验组)与仓储重点疏通代理商退货与三方调拨流程断点，畅通 60 天+滞留料盘活路径。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-物控管理岗、运营服务中心-仓储管理岗、质量与安全中心-质量与工程核验岗、户用光伏事业部-区域业务代表</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">代理商在库库龄明细、退货/三方调拨申请</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">库龄监控报表、三方调拨协议、OA 退货单与退货质检记录</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">物控管理、仓储管理、质量与工程核验、区域业务代表</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">30 天提醒、60 天调拨/退货</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">ERP、LTC 业务系统、OA、QMS</td>
             </tr>
-            <tr id="step-11" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">11</td>
+            <tr id="step-055" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">055</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">超期物料回购与跨区域结算联动卡控 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">停滞超 90 天督促购买/限发：配合代理商经小金库/结算款/保证金完成正常回购，不配合则联合法务寄发《强制回购函》，签收 3 日后下达商务销售单强制回购；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>将月度盘点与长期未签收单据强挂钩（未清完则盘点无法完成），对盘点未闭环或超期不处置代理商升级触发发货管控与跨区域整体结算抵扣/冻结，杜绝“好区域领结算、差区域不管”。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-物控管理岗、运营服务中心-业务结算岗、财务与合规法务-财务税务与法务岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">超 90 天滞留清单、盘点未闭环及未签收明细</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《强制回购函》、商务销售单、异常结算抵扣/冻结单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">物控管理、业务结算、财务税务与法务</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20704-2024 计划物控管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">停滞 &gt;90 天、发函签收后 3 日</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">ERP、结算系统、法务合规系统</td>
             </tr>
-            <tr id="step-12" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td rowspan="4" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">05 派工在建与并网/终止</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">12</td>
+            <tr id="step-060" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">060</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">派工领料与在建现场水印前置留痕 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">代理商按电站建档信息发起派工领料并拉运物料至农户现场施工；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>制定在库及未并网在建盘点留痕规范，强制要求物料派工出库或拉至施工现场时即前置留存“货到现场及开工水印照片”（即使暂未及时系统派工也须留存），避免事后索要凭证被推脱或被迫一刀切限发。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">户用光伏事业部-区域业务代表、运营服务中心-仓储管理岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">电站建档信息、派工领料指令</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">派工领料单、货到现场与开工水印照片归档记录</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">区域业务代表、仓储管理</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">—</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">派工出库/到场实时留痕</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、移动端水印拍照</td>
             </tr>
-            <tr id="step-13" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">13</td>
+            <tr id="step-065" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">065</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">理论 BOM 逐户月度盘点与工程质量抽核 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top"><strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>新增《在库及未并网在建工程月度盘点流程与规范》，推动系统输出完整“理论库存与在建 BOM 逐户清单”（清晰拆解应有在库、已派工未完工/未并网及部分派工数量）实现逐户交叉校验；同步明确电站工程管理团队在定期飞检抽验及常规电站验收时顺带核验代理商仓实物与周边在建实况的职责边界，堵住假派工挪料盲区。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-仓储管理岗、质量与安全中心-质量与工程核验岗、数智与流程部-数智研发与流程推进岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">代理商库存台账、已派工未完工/未并网清单、现场水印照</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《理论库存与在建 BOM 逐户清单》、《月度在建资产盘点确认单》、工程质量现场核验记录</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">仓储管理、质量与工程核验、数智研发与流程推进</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">—</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">月度盘点、定期飞检/验收同步</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">WMS、LTC 业务系统、理论 BOM 清单（规划）</td>
             </tr>
-            <tr id="step-14" class="scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">14</td>
+            <tr id="step-070" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">070</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">完工并网审核与超期电站推进闭环</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">审单中心审核电站建档、完工及并网线上资料并把关状态准确性；商务服务部制定业务管控策略减少超期电站、跟进资方退单与竞价驳回整改；电站交付计划组与区域召开并网推进双周会预警并网风险，定时清理长期未开展业务的合同及电站，业务结算部同步执行超期未并网结算冻结。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-审单审核岗、运营服务中心-商务与交易交付岗、运营服务中心-业务结算岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">电站建档/完工/并网线上资料、资方退单与驳回信息</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">完工/并网审核记录、并网推进双周会纪要、超期未并网结算冻结清单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">审单审核、商务与交易交付、业务结算</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">—</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">双周会预警、按期冻结超期电站</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、结算系统</td>
             </tr>
-            <tr id="step-15" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">15</td>
+            <tr id="step-075" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">075</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">账实差异归因与电站终止账目回滚 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top"><strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>依托月度盘点及理论 BOM 逐户清单，针对“实物已拉回仓库但系统电站终止未发起或卡顿走不完”等典型账实差异开展根因排查与系统断点治理；优化电站终止/迁移与退料核销流程，推动电站终止后物料账目及时回滚代理商仓释放可用存量，减少重复备货与资金占用，正常完工电站完成终验后移交运维。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-仓储管理岗、运营服务中心-物控管理岗、运营服务中心-审单审核岗、数智与流程部-数智研发与流程推进岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">月度盘点差异清单、理论 BOM 逐户清单、终止/迁移申请</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">账实差异根因分析清单、电站终止账目回滚记录、电站移交单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">仓储管理、物控管理、审单审核、数智研发与流程推进</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">—</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">月度盘点后闭环</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">LTC 业务系统、WMS、ERP</td>
             </tr>
-            <tr id="step-16" class="scroll-mt-8">
-              <td rowspan="3" class="py-3 px-3 font-bold text-neutral-950 dark:text-white bg-neutral-50/80 dark:bg-neutral-900/60 border-r border-neutral-200 dark:border-neutral-800 align-middle whitespace-nowrap text-center">06 运维拆迁与装修回装</td>
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">16</td>
+            <tr id="step-080" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">080</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">运维维修物料分品类超期管控与盘点</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">物控按品类监控运维商仓库龄（逆变器 &gt;30 天，组件/支架/电表箱 &gt;90 天，采集器/元器件/辅料等 &gt;180 天，提前 10 天预警），每季度末由小安电站运营部协同区域运维确认须回购明细，资产管理部从运维费/押金/关联款项扣款；同步执行运维商自盘、财务线下抽盘、总部仓储每月线上抽盘 20 家(水印照/视频)及半年度/年度盘点，盘亏拒付从结算款/保证金扣除。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">运营服务中心-物控管理岗、小安到家运维事业部-小安运维与资产岗、运营服务中心-仓储管理岗、财务与合规法务-财务税务与法务岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">运维商库存及库龄报表、盘点计划</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">季度运维超期回购明细、运维商月度/半年度盘点报告、运维费扣款单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">物控管理、小安运维与资产、仓储管理、财务税务与法务</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20713-2026 运维物料管理标准；Q/ANN L 0767 运维商盘点管理</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">提前 10 天预警；30/90/180 天；季度确认扣款；月抽盘 20 家</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">小安运维系统、ERP、结算系统</td>
             </tr>
-            <tr id="step-17" class="scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">17</td>
+            <tr id="step-085" class="scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-neutral-700 dark:text-neutral-300 align-top whitespace-nowrap">085</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">拆迁物料分仓消纳与运维工单核销</td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">自持电站拆迁入库单生成后区域运维须跟进 10 天内发运、15 天内闭环（资方电站置换后 1 月内签确认单、7 天内分仓）；2 年内拆迁物料入原代理商或指定代理商仓优先消纳，2 年外分类处置；运维商须在工单闭环后 30 天内发起核销、45 天内闭环（未闭环不付特殊运维费，运维商原因无法核销须打款赔偿）。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">小安到家运维事业部-小安运维与资产岗、运营服务中心-物控管理岗、户用光伏事业部-区域业务代表</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">电站拆迁/置换工单、入库单、运维维修工单</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">拆迁入库单、置换/交易确认单、物料核销单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">小安运维与资产、物控管理、区域业务代表</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20713-2026 运维物料管理标准；Q/ANN G20408 运维物料管理及核销标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">拆迁 10/15 天；置换 1 月/7 天；核销 30/45 天</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">小安运维系统、ERP、WMS</td>
             </tr>
-            <tr id="step-18" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
-              <td class="py-3 px-2.5 text-center font-semibold text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">18</td>
+            <tr id="step-090" class="bg-blue-50/20 dark:bg-blue-950/15 scroll-mt-8">
+              <td class="py-3 px-2.5 text-center font-bold text-blue-700 dark:text-blue-400 align-top whitespace-nowrap">090</td>
               <td class="py-3 px-3 font-bold text-neutral-950 dark:text-white align-top">装修待回装权责厘清与 120/150 天前置确认复用 <span class="inline-block ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 align-middle">专项优化</span></td>
               <td class="py-3 px-3.5 text-neutral-700 dark:text-neutral-300 align-top">业主房屋装修拆站入代管仓，现行制度规定非重建回装 ≤180 天、小安资产管理部考核、物控可按维修需求调配；<strong class="font-semibold text-blue-700 dark:text-blue-400">【专项优化】</strong>先联合法务、小安与业务厘清“农户装修完改签竞品弃装”的兜底责任归属与跨部门共担机制；并在 180 天底线前增设 120 天(提前 2 月)预警 + 150 天(提前 1 月)强制确认与量化响应 SLA，确认不回装或逾期未反馈即按既定规则拉回复用或回购处置。</td>
+              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">小安到家运维事业部-小安运维与资产岗、运营服务中心-物控管理岗、财务与合规法务-财务税务与法务岗、数智与流程部-数智研发与流程推进岗</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">装修拆站入代管仓记录、客户回装意向与 180 天台账</td>
               <td class="py-3 px-3 text-neutral-700 dark:text-neutral-300 align-top">《装修弃装权责与兜底协议》、120/150 天前置确认单、闲置物料调拨/回购单</td>
-              <td class="py-3 px-3 text-neutral-800 dark:text-neutral-200 align-top">小安运维与资产、物控管理、财务税务与法务、数智研发与流程推进</td>
-              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">Q/ANN G20713-2026 运维物料管理标准</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top whitespace-nowrap">120 天预警、150 天确认、≤180 天底线</td>
+              <td class="py-3 px-3 text-neutral-600 dark:text-neutral-400 align-top">小安运维系统、ERP、OA</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+        <strong class="font-semibold text-neutral-700 dark:text-neutral-300">引用制度与标准依据：</strong>Q/ANN G20704-2024《计划物控管理标准》；Q/ANN G20708-2025《安能自有仓管理标准》；Q/ANN G20705-2026《物流管理标准》；Q/ANN G20713-2026《运维物料管理标准》；Q/ANN G31121《来料检验管理办法》；Q/ANN L 0767《运维商盘点管理》；Q/ANN G20408《运维物料管理及核销标准》。
       </div>
     </section>
 
