@@ -55,7 +55,7 @@
 </head>
 <body class="bg-[#fafafa] text-neutral-950 dark:bg-[#0a0a0a] dark:text-neutral-100 transition-colors duration-200 min-h-screen">
 
-  <div class="container-wrap max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-11 space-y-7">
+  <div class="container-wrap max-w-[1820px] mx-auto px-3 sm:px-5 lg:px-6 py-6 sm:py-9 space-y-7">
 
     <!-- ==================== 顶部 Header ==================== -->
     <header class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-t-[3px] border-t-neutral-950 dark:border-t-neutral-100 rounded-2xl shadow-sm p-7 sm:p-9 space-y-6">
@@ -403,12 +403,21 @@
             </span>
           </div>
         </div>
-        <div class="text-[11px] text-neutral-500 dark:text-neutral-400 no-print">
-          所有泳道名称均严格取自公司《组织架构图及职能定位》及现行企业标准；阶段 03 完整拆解“闸口锁单 OA 解锁”“供应商直发（安能自提 / 供应商含运）”“安能仓发运（专车配送 / 快递快运 / 零星用车 / 代理自提）”。点击节点（005–100）可直达并高亮下方活动表对应行。
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 no-print">
+          <div class="text-[11px] text-neutral-500 dark:text-neutral-400">
+            所有泳道名称均严格取自公司《组织架构图及职能定位》及现行企业标准；阶段 03 完整拆解“闸口锁单 OA 解锁”“供应商直发（安能自提 / 供应商含运）”“安能仓发运（专车配送 / 快递快运 / 零星用车 / 代理自提）”。点击节点（005–100）可直达并高亮下方活动表对应行。
+          </div>
+          <button
+            id="flowchart-zoom-toggle"
+            type="button"
+            class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            放大查看（1:1）
+          </button>
         </div>
 
         <div class="overflow-x-auto pb-1">
-          <svg viewBox="0 0 2204 1372" class="w-full min-w-[1640px] h-auto block select-none" role="img" aria-label="供应链端到端核心业务流转泳道图">
+          <svg id="main-flowchart-svg" viewBox="0 0 2204 1372" class="w-full min-w-[1180px] h-auto block select-none" role="img" aria-label="供应链端到端核心业务流转泳道图">
             <defs>
               <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                 <path d="M 1 2 L 8 5 L 1 8 z" class="fill-slate-600 dark:fill-neutral-400" />
@@ -772,8 +781,8 @@
             <text x="1045.0" y="144.0" text-anchor="middle" font-size="8.0" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">直发：安能自提</text>
             <rect x="911.0" y="305.0" width="26.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
             <text x="924.0" y="315.0" text-anchor="middle" font-size="8.0" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">通过</text>
-            <rect x="806.0" y="492.0" width="58.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
-            <text x="835.0" y="502.0" text-anchor="middle" font-size="8.0" font-weight="600" class="fill-blue-700 dark:fill-blue-400">锁单/OA解锁</text>
+            <rect x="806.0" y="632.0" width="58.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
+            <text x="835.0" y="642.0" text-anchor="middle" font-size="8.0" font-weight="600" class="fill-blue-700 dark:fill-blue-400">锁单/OA解锁</text>
             <rect x="947.0" y="446.0" width="52.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
             <text x="973.0" y="456.0" text-anchor="middle" font-size="8.0" font-weight="600" class="fill-slate-700 dark:fill-neutral-200">安能仓发货</text>
             <rect x="862.0" y="510.0" width="78.0" height="13" rx="3" class="fill-white/95 dark:fill-[#121212]/95" />
@@ -1808,6 +1817,18 @@
     document.getElementById('theme-toggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
     });
+
+    const zoomBtn = document.getElementById('flowchart-zoom-toggle');
+    const mainFlowSvg = document.getElementById('main-flowchart-svg');
+    if (zoomBtn && mainFlowSvg) {
+      let zoomed = false;
+      zoomBtn.addEventListener('click', () => {
+        zoomed = !zoomed;
+        mainFlowSvg.classList.toggle('min-w-[1180px]', !zoomed);
+        mainFlowSvg.classList.toggle('min-w-[2060px]', zoomed);
+        zoomBtn.textContent = zoomed ? '适配整屏' : '放大查看（1:1）';
+      });
+    }
 
     const roleFilterBtns = document.querySelectorAll('#role-dept-filters .role-filter-btn');
     const roleRows = document.querySelectorAll('#roles-table tbody tr[data-dept]');
