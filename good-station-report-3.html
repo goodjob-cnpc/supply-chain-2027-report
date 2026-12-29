@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年好电站物料与资产全链路管控汇报方案3.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang SC"',
+              '"Hiragino Sans GB"',
+              '"Microsoft YaHei"',
+              '"Segoe UI"',
+              'Roboto',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+    .zoomable-img { cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .zoomable-img:hover { box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12); }
+    html.dark .zoomable-img:hover { box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0a0a0a !important; font-size: 12px !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #d4d4d4 !important; break-inside: avoid; page-break-inside: avoid; }
+      .container-wrap { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-neutral-950 dark:bg-[#0a0a0a] dark:text-neutral-100 transition-colors duration-200 min-h-screen">
+
+  <div class="container-wrap max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+
+    <!-- ==================== 顶部封面 Header + 章节快捷导航 ==================== -->
+    <header class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-t-[3px] border-t-neutral-950 dark:border-t-neutral-100 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white leading-snug">
+          2027年好电站物料与资产全链路管控汇报方案3.0
+        </h1>
+
+        <div class="flex items-center gap-2 shrink-0 no-print">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:text-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer"
+          >
+            <span>深/浅色</span>
+          </button>
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer"
+          >
+            <span>打印 / 导出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 快捷目录导航栏 -->
+      <nav aria-label="章节导航" class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800 text-xs no-print">
+        <a href="#sec-summary" class="px-2.5 py-1 rounded-md font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 transition-colors">执行摘要</a>
+        <a href="#sec-01" class="px-2.5 py-1 rounded-md font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 transition-colors">一、现状</a>
+        <a href="#sec-02" class="px-2.5 py-1 rounded-md font-medium bg-red-50 hover:bg-red-100 text-red-700 dark:bg-red-950/40 dark:hover:bg-red-950/70 dark:text-red-300 transition-colors">二、痛点说明</a>
+        <a href="#sec-03" class="px-2.5 py-1 rounded-md font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:hover:bg-blue-950/70 dark:text-blue-300 transition-colors">三、解决方案</a>
+        <a href="#sec-04" class="px-2.5 py-1 rounded-md font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 transition-colors">四、后续计划</a>
+      </nav>
+    </header>
+
+    <!-- ==================== 执行摘要 ==================== -->
+    <section id="sec-summary" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-4 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">执行摘要：</h2>
+      </div>
+      <ul class="space-y-3 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed list-disc pl-5 marker:text-neutral-400 dark:marker:text-neutral-600">
+        <li><strong class="font-bold text-neutral-950 dark:text-white">底数告急：</strong>截至 2026-12-25，代理商库存总金额 <strong class="font-bold text-neutral-950 dark:text-white">¥5.72 亿</strong>，其中超期 <strong class="font-bold text-neutral-950 dark:text-white">¥7,087.7 万（占比 12.4%，涉及 1,814 家代理商）</strong>，180 天长库龄 <strong class="font-bold text-neutral-950 dark:text-white">¥1,604.7 万（占比 2.8%，908 家，近期仍在缓慢抬头）</strong>；电站终止（CO）滞留库存达 <strong class="font-bold text-neutral-950 dark:text-white">¥3,891.4 万（仅占全盘 6.8%，却占超期总额高达 18.8%）</strong>。</li>
+        <li><strong class="font-bold text-neutral-950 dark:text-white">核心破局：</strong>先通过 <strong class="font-bold text-neutral-950 dark:text-white">3 大基础治理（源头回单、平时仓管、在建核验）</strong> 把账算准，再向上撬动 <strong class="font-bold text-neutral-950 dark:text-white">3 大周转杠杆（前端控买、末端控发、存量快转）</strong>。即便仅盘活 <strong class="font-bold text-neutral-950 dark:text-white">5%–10%</strong> 代理商真实存量反哺前端，即可释放约 <strong class="font-bold text-neutral-950 dark:text-white">2,860 万–5,720 万元</strong> 资金占用，同步压降 CO 滞留与呆滞坏账。</li>
+        <li><strong class="font-bold text-neutral-950 dark:text-white">本次汇报诉求：</strong>对齐“现状底数与 8 大核心痛点”，明确 8 项闭环改善举措与牵头分工，确认 <strong class="font-bold text-neutral-950 dark:text-white">2027 Q1 调研至方案定稿、Q2 系统开发及落地</strong> 的推进节奏。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 一、现状（AS-IS） ==================== -->
+    <section id="sec-01" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-7 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">一、现状（AS-IS）：实盘底数与端到端主链路</h2>
+      </div>
+
+      <!-- 1.1 -->
+      <div class="space-y-4">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white">1.1 代理商库存与周转实盘底数（2026-12-25 BI 快照）</h3>
+        <div class="text-xs sm:text-[13px] font-bold text-neutral-900 dark:text-neutral-100">表 1-1：代理商库存核心指标总览表</div>
+
+        <figure class="space-y-2">
+          <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white overflow-hidden p-1.5 sm:p-2">
+            <img
+              src="assets/v3/bi-inventory-20261225.png"
+              alt="图 1-1：代理商库存管理系统 BI 总览快照（2026-12-25 ）"
+              class="zoomable-img w-full h-auto block rounded-lg"
+              data-caption="图 1-1：代理商库存管理系统 BI 总览快照（2026-12-25 ）。"
+            />
+          </div>
+          <figcaption class="text-xs text-neutral-500 dark:text-neutral-400 italic flex items-center justify-between gap-2">
+            <span>图 1-1：代理商库存管理系统 BI 总览快照（2026-12-25 ）。</span>
+            <span class="no-print text-[11px] not-italic text-neutral-400 dark:text-neutral-500">点击图片可放大查看</span>
+          </figcaption>
+        </figure>
+
+        <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
+                <th class="py-3 px-4 font-bold whitespace-nowrap">指标维度</th>
+                <th class="py-3 px-4 font-bold whitespace-nowrap">核心指标</th>
+                <th class="py-3 px-4 font-bold whitespace-nowrap">当前实盘（2026-12-25）</th>
+                <th class="py-3 px-4 font-bold">管理信号与关注点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">全盘库存</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 whitespace-nowrap align-top">当前库存总金额</td>
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">¥5.72 亿</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">存量资金占用基数高，需持续控量提周转。</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">全盘超期</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 align-top">超期金额与占比<br/><span class="text-neutral-500 dark:text-neutral-400">（组件 &gt;60 天 / 其他 &gt;90 天）</span></td>
+                <td class="py-3.5 px-4 whitespace-nowrap align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥7,087.7 万</strong><br/><span class="text-neutral-600 dark:text-neutral-400">占比 <strong class="font-semibold text-neutral-950 dark:text-white">12.4%</strong>｜1,814 家代理商</span></td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">较 11-25（8,153.9 万）有所回落，但覆盖 1,814 家代理商，长尾管理压力大。</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">长库龄风险</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 whitespace-nowrap align-top">180 天长库龄金额</td>
+                <td class="py-3.5 px-4 whitespace-nowrap align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥1,604.7 万</strong><br/><span class="text-neutral-600 dark:text-neutral-400">占比 <strong class="font-semibold text-neutral-950 dark:text-white">2.8%</strong>｜908 家代理商</span></td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">12-23 至 12-25 从 1,574.9 万缓增至 1,604.7 万，需警惕劣质存量沉淀为坏账。</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">电站终止（CO）</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 whitespace-nowrap align-top">CO 库存总金额</td>
+                <td class="py-3.5 px-4 whitespace-nowrap align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥3,891.4 万</strong><br/><span class="text-neutral-600 dark:text-neutral-400">占全盘库存 <strong class="font-semibold text-neutral-950 dark:text-white">6.8%</strong></span></td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">因无“逆派工”且终止流程易卡顿，已终止或待终止物料滞留在库、难及时释放。</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">CO 超期</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 whitespace-nowrap align-top">CO 超期金额</td>
+                <td class="py-3.5 px-4 whitespace-nowrap align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥1,331.1 万</strong><br/><span class="text-neutral-600 dark:text-neutral-400">占全盘超期总额 <strong class="font-semibold text-neutral-950 dark:text-white">18.8%</strong></span></td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">仅占全盘库存 6.8%，却贡献了近 1/5 的超期金额，是最急需打通的高杠杆堵点。</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap align-top">CO 长库龄</td>
+                <td class="py-3.5 px-4 text-neutral-800 dark:text-neutral-200 whitespace-nowrap align-top">CO 180 天以上金额</td>
+                <td class="py-3.5 px-4 whitespace-nowrap align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥232.7 万</strong><br/><span class="text-neutral-600 dark:text-neutral-400">占 180 天总额 <strong class="font-semibold text-neutral-950 dark:text-white">14.5%</strong></span></td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">长期悬而未决的终止单直接推高呆滞风险，亟需专项剖析并建立回滚释放通道。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="space-y-4 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white pt-2">1.2 供应链端到端现状主链路（AS-IS 泳道图）</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          端到端现状主链路覆盖 6 大阶段：<strong class="font-bold text-neutral-950 dark:text-white">计划请购 →代理商备货 → 仓配发运 → 代理商在库/在建 → 完工并网结算 → 逆向终止/拆迁/装修</strong>。
+        </p>
+        <figure class="space-y-2">
+          <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white overflow-hidden p-1.5 sm:p-2">
+            <img
+              src="assets/v3/asis-whiteboard-8pains.png"
+              alt="1.2 供应链端到端现状主链路（AS-IS 泳道图 · 12 泳道 · 痛点 1–8）"
+              class="zoomable-img w-full h-auto block rounded-lg"
+              data-caption="1.2 供应链端到端现状主链路（AS-IS 泳道图 · 12 泳道 · 痛点 1–8）"
+            />
+          </div>
+          <figcaption class="text-xs text-neutral-400 dark:text-neutral-500 text-right no-print">点击泳道图可全屏放大查看细节</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 二、痛点说明 ==================== -->
+    <section id="sec-02" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">二、痛点说明</h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <table id="pain-points-table" class="w-full text-left border-collapse text-xs sm:text-[13px]">
+          <thead>
+            <tr class="bg-red-50/70 dark:bg-red-950/30 border-b border-red-200/80 dark:border-red-900/50 text-red-900 dark:text-red-200">
+              <th class="py-3 px-4 font-bold whitespace-nowrap">编号与优先级</th>
+              <th class="py-3 px-4 font-bold">核心痛点</th>
+              <th class="py-3 px-4 font-bold">根因剖析</th>
+              <th class="py-3 px-4 font-bold">业务 / 合规 / 资金影响</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">涉及部门与岗位</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 1</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">代理商库存不准、跨商调拨断层；预测未细化至屋面方案，无法将存量纳入 PR 测算</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">前端预测经 5 级提报层层加缓冲且缺屋面方案颗粒度；代理商账实失真导致计划不敢采信真实库存。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top"><strong class="font-bold text-neutral-950 dark:text-white">¥5.72 亿</strong>存量难复用，新备货仍依赖直发与安能仓保障，易重复采购、放大资金占用。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-主计划岗<br/>计划物流部-需求计划岗<br/>户用光伏事业部、代理商</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 2</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">备货超期/超额多靠客户经理线下承诺博弈解控，缺留痕与复控闭环</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">现行 OA 临时解锁周期较长，业务扩张诉求强；线下放行缺少统一台账、责任绑定与到期回查机制。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">卡控尺度失衡，难区分正常扩张与恶性囤货；当前全盘超期已达 <strong class="font-bold text-neutral-950 dark:text-white">¥7,087.7 万（1,814 家）</strong>。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-物控岗<br/>户用光伏事业部-客户经理岗</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 3</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">自提、含运直发、快运回单割裂；纸质原件留存 ≥3 年举证成本高，代理商未及时签收</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">缺乏统一全渠道回单归集模块，在途签收未与 LTC 强制节点强绑定。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">纠纷取证与财税合规存隐患，在途/在库账面失真，直接拖累对账与月盘可信度。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-物流效能岗<br/>财务中心-税务会计岗<br/>法务合规部、供应商/承运商</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 4</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">多数代理商兼职管仓，专业度与合规性不足，发/签/退/调与损毁核销不规范</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">代理商缺专职仓管与易执行标准 SOP，日常疏于记账与及时盘点。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">平时不管账、年终突击对账，账实差异持续积累，放大 180 天长库龄（<strong class="font-bold text-neutral-950 dark:text-white">¥1,604.7 万</strong>）。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-仓储管理岗<br/>计划物流部-物控岗<br/>代理商</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 5</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">施工现场管理与代理商派工挪料存在管控盲区，导致现场实际物料底数不清</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">施工现场领用与在建实物缺乏防重拍水印规范、理论 BOM 逐户清单及工程飞检顺带核验抓手。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">易生假派工挪料盲区，<strong class="font-bold text-neutral-950 dark:text-white">事后盘点库存不一致</strong>，推高盘亏与坏账隐患。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">代理商<br/>计划物流部-仓储管理岗<br/>质量与安全中心-工程管理岗</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 6</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">电站齐套超 30 天未完工，暂无系统管控</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">目前仅依赖物控组每日人工通报与客户经理线下填报进度，缺少统一管理规范与系统级自动预警/硬卡控。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">超期未完工电站长期占用财务库存，难以形成进度追踪闭环，放大物料滞留与并网违约风险。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-物控岗<br/>代理商</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 7</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">无“逆派工”功能，仅代理商可走终止（解约作废重跑备案），且终止流程易卡顿</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">系统仅支持正向派工、不支持可控退料回滚；终止链路跨审单、备案与研发多环节，体验卡顿。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top"><strong class="font-bold text-neutral-950 dark:text-white">CO 滞留达 ¥3,891.4 万</strong>（占超期总额高达 <strong class="font-bold text-neutral-950 dark:text-white">18.8%</strong>、180 天长库龄 <strong class="font-bold text-neutral-950 dark:text-white">14.5%</strong>），引发重复备货与坏账风险。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-仓储管理岗<br/>审单中心-电站审核岗<br/>数智能源研发中心、代理商</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap align-top">痛点 8</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">装修物料 180 天底线前缺阶段性进度汇报与客户提醒；农户弃装兜底责任不清</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">仅设置 180 天单点考核，缺少前置 120/150 天预警 SLA 与法务责任边界约定。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">易忘单/被撬单，导致装修物料长期滞留代管仓，跨部门处置效率低。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">小安到家-电站变更管理岗<br/>小安到家-区域运维岗<br/>计划物流部-物控岗</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 三、解决方案 ==================== -->
+    <section id="sec-03" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">三、解决方案：</h2>
+      </div>
+
+      <!-- 变革逻辑图（紧跟标题三下方，与飞书顺序一致） -->
+      <figure class="space-y-2">
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white overflow-hidden p-1.5 sm:p-2">
+          <img
+            src="assets/v3/transformation-logic.png"
+            alt="核心变革逻辑：从“基础治理（把账算准）”向“周转提效（三大杠杆）”传导"
+            class="zoomable-img w-full h-auto block rounded-lg"
+            data-caption="核心变革逻辑：从“基础治理（把账算准）”向“周转提效（三大杠杆）”传导"
+          />
+        </div>
+        <figcaption class="text-xs text-neutral-400 dark:text-neutral-500 text-right no-print">点击图示可放大查看</figcaption>
+      </figure>
+
+      <!-- 3.1 -->
+      <div class="space-y-3">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white">3.1 核心变革逻辑：从“基础治理”向“周转提效”传导</h3>
+        <ul class="space-y-2.5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed list-disc pl-5 marker:text-neutral-400 dark:marker:text-neutral-600">
+          <li><strong class="font-bold text-neutral-950 dark:text-white">下层底座（3 大基础治理 · 把账算准）：</strong>通过源头回单与强制签收、平时仓管 SOP 与逆向治理、在建盲区核验与差异归因，杜绝“只做盘点洁癖、日常不用功”。</li>
+          <li><strong class="font-bold text-neutral-950 dark:text-white">上层目标（3 大周转杠杆 · 撬动资金）：</strong>账实可信后向上撬动前端控买（探索）、末端控发（重点）与存量快转（闭环）；代理商存量 <strong class="font-bold text-neutral-950 dark:text-white">¥5.72 亿</strong> 中即便仅盘活 <strong class="font-bold text-neutral-950 dark:text-white">5%–10%</strong>，即可释放约 <strong class="font-bold text-neutral-950 dark:text-white">2,860 万–5,720 万元</strong> 资金占用。</li>
+        </ul>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="space-y-4 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white pt-2">3.2 改善方案明细表</h3>
+
+        <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <table id="solution-table" class="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-blue-700 dark:bg-blue-900/70 text-white">
+                <th class="py-3 px-4 font-bold">改善点与对应痛点</th>
+                <th class="py-3 px-4 font-bold">中长期固化动作（系统/数据，Q2+）</th>
+                <th class="py-3 px-4 font-bold">预期收益</th>
+                <th class="py-3 px-4 font-bold whitespace-nowrap">牵头责任人</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 1</strong><br/>代理商账不准、预测偏差放大且调拨断层</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">账实治理可靠后，探索将代理商真实存量纳入 PR 前端测算，打通跨商调拨推荐。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">撬动 <strong class="font-bold text-neutral-950 dark:text-white">5%–10%</strong> 存量复用即可释放约 <strong class="font-bold text-neutral-950 dark:text-white">2,860 万–5,720 万</strong> 资金占用，实现前端控买。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">王丽<br/>劳金祥<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 2</strong><br/>流程不规范，靠线下解控缺闭环</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">搭建线上解控反馈及审批流程，强联动两周限额与 30/60/90 天停滞自动复控。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">强化末端控发，收紧 <strong class="font-bold text-neutral-950 dark:text-white">¥7,087.7 万</strong> 超期敞口，压缩烂账与抵债金额。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">王丽<br/>邹阳<br/>庞程</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 3</strong><br/>三路回单割裂、举证成本高且签收滞后</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">新建全渠道回单模块，以“电子回单 + 司机水印照”触发 LTC 强制签收并强挂钩月盘。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">补齐财税与法务双合规证据链。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 4</strong><br/>兼职管仓不规范、年终突击对账</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">发布《代理商仓储管理标准指引与 SOP》（发/签/退/调与损毁核销），联合客户经理开展分层培训与常态化评分考核，把日常账实准确率纳入代理商评价。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">变年终突击为平时规范，从源头遏制 180 天长库龄（<strong class="font-bold text-neutral-950 dark:text-white">¥1,604.7 万</strong>）新增。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>刘金<br/>庞程</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 5</strong><br/>施工现场管理与派工挪料盲区，事后盘点库存不一致</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">制定施工现场拉货/开工水印拍摄维度规范防重拍；明确现场物料领用与盘点核对标准。推动工程质量飞检及验收时顺带核验仓及在建实物。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">封堵假派工挪料盲区，显著降低事后盘点账实不一致。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>刘金<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 6</strong><br/>电站齐套超 30 天未完工，暂无系统管控</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">推进超 30 天未完工电站<strong class="font-bold text-neutral-950 dark:text-white">系统化管控</strong>（自动预警、进度在线跟踪、联动备货管控与结算管控闭环）。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">变人工盯防为规范化+系统化硬管控，压降超期在建资金占用与滞留风险。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">邹阳<br/>庞程</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 7</strong><br/>无“逆派工”功能、终止代价高且卡顿</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">协同研发与审单中心评估新增可控“逆派工/退料入仓”功能或优化终止流程，及时回滚释放存量。（待与法务合规性确认后，确认能否执行）</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">定向攻坚 <strong class="font-bold text-neutral-950 dark:text-white">¥3,891.4 万</strong> CO 滞留（含超期 ¥1,331.1 万），避免重复备货。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>邹阳</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 8</strong><br/>装修缺阶段提醒、弃装兜底权责不清</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">系统固化 <strong class="font-bold text-neutral-950 dark:text-white">120 天预警 + 150 天强制确认 SLA</strong>，逾期不回装即触发拉回复用或回购。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">加速装修待回装资产复用，消除跨部门推诿与呆滞滞留。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">侯强德<br/>庞程</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 四、后续计划 ==================== -->
+    <section id="sec-04" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">四、后续计划：</h2>
+      </div>
+
+      <!-- A. 横向里程碑时间轴 -->
+      <div class="rounded-xl bg-neutral-50/70 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 px-5 py-5">
+        <div class="relative">
+          <!-- 桌面端贯穿连线 -->
+          <div class="hidden md:block absolute top-4 left-[10%] right-[10%] h-px bg-neutral-300 dark:bg-neutral-700"></div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-2 relative">
+            <!-- 节点 01 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">01</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">需求调研</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01（节前）</div>
+              </div>
+            </div>
+            <!-- 节点 02 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">02</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">问题分析</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01 – 02</div>
+              </div>
+            </div>
+            <!-- 节点 03 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">03</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">解决方案讨论</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.02（含春节）</div>
+              </div>
+            </div>
+            <!-- 节点 04（Q1 核心里程碑高亮） -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-blue-700 dark:bg-blue-500 text-white text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-blue-100 dark:ring-blue-950/60">04</div>
+              <div>
+                <div class="text-xs font-bold text-blue-700 dark:text-blue-400">方案定稿</div>
+                <div class="text-[11px] text-blue-700/80 dark:text-blue-400/80 font-medium mt-0.5">2027.03（Q1 里程碑）</div>
+              </div>
+            </div>
+            <!-- 节点 05 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">05</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">系统落地</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027 Q2 及后续</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. 结构化推进明细表（严格 4 列） -->
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+          <thead>
+            <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
+              <th class="py-3 px-4 font-bold whitespace-nowrap">阶段</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">时间节点</th>
+              <th class="py-3 px-4 font-bold">核心工作内容</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">阶段输出物</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">01 需求调研</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027.01（节前）</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">先吃透现行计划物控/运维制度、组织架构发文与系统账实数据，再带着“4 大待求证问题”拉通计划物流、质量、法务、税务、事业部及小安开展一次性精准深访。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">现状调研与问题求证纪要</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">02 问题分析</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027.01 – 02</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">按“基础治理 + 周转杠杆”双主线，梳理账实不一致典型情形及系统卡点、催周转权责盲区、装修弃装责任边界与法务/税务合规风险，形成问题与权责清单。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">问题归因与权责清单</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">03 解决方案讨论</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027.02（含春节）</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">结合春节节奏，围绕回单模块与强制签收、退货/三方调拨与跨区结算卡控、水印留痕+理论BOM+工程质量核验、终止回滚、小安120/150天确认及前端计划传导方案开展共创预审。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">流程方案草案</td>
+            </tr>
+            <tr class="bg-blue-50/30 dark:bg-blue-950/20">
+              <td class="py-3.5 px-4 font-bold text-blue-700 dark:text-blue-400 whitespace-nowrap">04 方案定稿</td>
+              <td class="py-3.5 px-4 text-blue-700 dark:text-blue-400 font-medium whitespace-nowrap">2027.03（节后）</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed">组织跨部门正式评审，完成《“好电站”物料与资产全链路管控流程方案》定稿与发布。</td>
+              <td class="py-3.5 px-4 font-bold text-blue-700 dark:text-blue-400 whitespace-nowrap">流程方案（定稿）</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">05 系统落地</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027 Q2 及后续</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">基于定稿流程方案，协同 IT 与业务方推进回单模块、强制签收、理论 BOM 清单及终止回滚等系统改造、区域试点复盘与常态化固化。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">系统上线与常态固化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== 图片放大 Lightbox 弹窗 ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button id="lightbox-close" type="button" class="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer">关闭 (ESC)</button>
+    <div class="max-w-[96vw] max-h-[92vh] overflow-auto bg-white rounded-xl p-2 shadow-2xl">
+      <img id="lightbox-img" src="" alt="" class="max-w-none w-auto max-h-[84vh] block rounded-lg" />
+      <p id="lightbox-caption" class="text-xs text-neutral-600 text-center pt-2 pb-1 px-2"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 深/浅色模式切换
+      const root = document.documentElement;
+      const saved = localStorage.getItem('report-theme');
+      if (saved === 'dark') root.classList.add('dark');
+      const toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          root.classList.toggle('dark');
+          localStorage.setItem('report-theme', root.classList.contains('dark') ? 'dark' : 'light');
+        });
+      }
+
+      // 图片放大查看 Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      function closeLb() {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.zoomable-img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt;
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lb.classList.contains('hidden')) closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>
