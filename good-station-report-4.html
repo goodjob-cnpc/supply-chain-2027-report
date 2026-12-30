@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年好电站物料与资产全链路管控汇报方案v4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang SC"',
+              '"Hiragino Sans GB"',
+              '"Microsoft YaHei"',
+              '"Segoe UI"',
+              'Roboto',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+    .zoomable-img { cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .zoomable-img:hover { box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12); }
+    html.dark .zoomable-img:hover { box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0a0a0a !important; font-size: 12px !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #d4d4d4 !important; break-inside: avoid; page-break-inside: avoid; }
+      .container-wrap { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-neutral-950 dark:bg-[#0a0a0a] dark:text-neutral-100 transition-colors duration-200 min-h-screen">
+
+  <div class="container-wrap max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+
+    <!-- ==================== 顶部封面 Header + 章节快捷导航 ==================== -->
+    <header class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 border-t-[3px] border-t-neutral-950 dark:border-t-neutral-100 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white leading-snug">
+          2027年好电站物料与资产全链路管控汇报方案v4
+        </h1>
+
+        <div class="flex items-center gap-2 shrink-0 no-print">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:text-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer"
+          >
+            <span>深/浅色</span>
+          </button>
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-950 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors cursor-pointer"
+          >
+            <span>打印 / 导出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 快捷目录导航栏 -->
+      <nav aria-label="章节导航" class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800 text-xs no-print">
+        <a href="#sec-01" class="px-2.5 py-1 rounded-md font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 transition-colors">一、现状</a>
+        <a href="#sec-02" class="px-2.5 py-1 rounded-md font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 dark:text-amber-300 transition-colors">二、当前协同难点与深化优化空间</a>
+        <a href="#sec-03" class="px-2.5 py-1 rounded-md font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:hover:bg-blue-950/70 dark:text-blue-300 transition-colors">三、解决方案</a>
+        <a href="#sec-04" class="px-2.5 py-1 rounded-md font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 transition-colors">四、后续计划</a>
+      </nav>
+    </header>
+
+    <!-- ==================== 一、现状（AS-IS）： ==================== -->
+    <section id="sec-01" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">一、现状（AS-IS）：</h2>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white">1.1 供应链端到端现状主链路</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          端到端现状主链路覆盖 6 大阶段：计划请购 → 代理商备货 → 仓配发运 → 代理商在库/在建 → 完工并网结算 → 逆向终止/拆迁/装修。
+        </p>
+        <figure class="space-y-2">
+          <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white overflow-hidden p-1.5 sm:p-2">
+            <img
+              src="assets/v4/asis-whiteboard-6pains.png"
+              alt="1.1 供应链端到端现状主链路"
+              class="zoomable-img w-full h-auto block rounded-lg"
+              data-caption="1.1 供应链端到端现状主链路"
+            />
+          </div>
+          <figcaption class="text-xs text-neutral-400 dark:text-neutral-500 text-right no-print">点击泳道图可全屏放大查看细节</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 二、当前协同难点与深化优化空间 ==================== -->
+    <section id="sec-02" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-5 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">二、当前协同难点与深化优化空间</h2>
+      </div>
+
+      <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        一线业务及计划物流团队在日常保障中投入了大量精力，确保了业务高速发展期的供应连续与风险可控。结合跨部门访谈与流程梳理，从客观机制与协同效率角度，以下6 项环节具备进一步线上化、标准化与联动赋能的深化空间：
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <table id="pain-points-table" class="w-full text-left border-collapse text-xs sm:text-[13px]">
+          <thead>
+            <tr class="bg-amber-50/80 dark:bg-amber-950/30 border-b border-amber-200/80 dark:border-amber-900/50 text-amber-950 dark:text-amber-200">
+              <th class="py-3 px-4 font-bold whitespace-nowrap">序号</th>
+              <th class="py-3 px-4 font-bold">当前可优化现象</th>
+              <th class="py-3 px-4 font-bold">客观背景与成因</th>
+              <th class="py-3 px-4 font-bold">进一步优化价值</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">协同部门与岗位</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点1</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">自提、含运直发与快运回单分散在不同渠道，回单没有留存</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">多种物流发运模式并行，业务发展快，尚未上线统一的全渠道回单归集模块</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">推进全渠道回单管理系统化与 OCR 自动审核，在显著提升审核人效的同时，进一步夯实财税与法务合规证据链。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-物流效能岗<br/>财务中心-税务会计岗<br/>法务合规部、供应商/承运商</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点2</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">部分代理商多由人员兼职管仓，未按公司标准操作，导致库存账务和实物存在差异，并影响周转效率。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">代理商规模差异较大，中小型代理商缺少专职仓管力量与通俗易用的标准操作指引，日常管理能力薄弱。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">通过对代理商库存管理培训，提升代理商仓库管理能力、周转效率</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-仓储管理岗<br/>计划物流部-物控岗<br/>代理商</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点3</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">仓储现场盘点人力配置相对有限，暂难以实现全量高频覆盖，在建与在库核对存在客观压力</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">代理商分布广、点位多，现有现场盘点团队已全力保障重点抽盘，但单靠单一团队人力仍较难全面兼顾所有区域及在建现场。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">联动仓储与工程质量既有力量开展联合抽盘，低成本提升覆盖面与账实准确度；同步上线在建电站物料在线对账，强化在建可视化与法务合规举证支撑。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">代理商<br/>计划物流部-仓储管理岗<br/>质量与安全中心-工程管理岗</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点4</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">电站齐套派工未完工电站超30天需要人工督促完工，缺少系统管控</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">物控已有自建AI系统，对超30未完工电站进行系统化跟进，但LTC系统待上线超期未完工电站管控。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">继续优化AI系统，形成可沉淀的操作流程经验，上线LTC系统管控并更新SOP和培训内容，持续进行培训；</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-物控岗<br/>代理商</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点5</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">目前尚未配置“逆向终止”功能，仅支持代理商发起终止（涉及解约重跑备案），跨节点流转耗时较长</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">系统最初按正向发料与合规备案逻辑设计，稳健性较好；但在逆向终止流程，衔接体验有待进一步优化。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">在充分确认法务合规性的前提下，协同评估逆向终止流转路径，有助于可用物料更及时地释放复用。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">计划物流部-仓储管理岗<br/>审单中心-电站审核岗<br/>数智能源研发中心、代理商</td>
+            </tr>
+            <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap align-top">痛点6</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top">装修物料 180 天回装底线前缺少阶段性进度提醒；农户弃装场景下的协同处置口径待进一步明确</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">现有管理标准已明确 180 天考核底线，执行清晰；但在 180 天前的长周期内尚未设置前置提醒节点，且涉及外部业主的特殊情形权责界定较为复杂。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">补齐 120/150 天前置提醒与法务协同口径后，有助于小安团队更从容地提前沟通跟进，提升装修待回装资产的复用效率。</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-nowrap align-top">小安到家-电站变更管理岗<br/>小安到家-资产管理岗/区域运维岗<br/>计划物流部-物控岗</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 三、解决方案：协同赋能与周转提效蓝图 ==================== -->
+    <section id="sec-03" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">三、解决方案：协同赋能与周转提效蓝图</h2>
+      </div>
+
+      <!-- 变革逻辑图（紧跟标题三下方，与飞书顺序与图像一致） -->
+      <figure class="space-y-2">
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white overflow-hidden p-1.5 sm:p-2">
+          <img
+            src="assets/v4/transformation-logic-soft.png"
+            alt="核心变革逻辑：从“夯实日常基础”向“周转协同提效”传导"
+            class="zoomable-img w-full h-auto block rounded-lg"
+            data-caption="核心变革逻辑：从“夯实日常基础”向“周转协同提效”传导"
+          />
+        </div>
+        <figcaption class="text-xs text-neutral-400 dark:text-neutral-500 text-right no-print">点击图示可放大查看</figcaption>
+      </figure>
+
+      <!-- 3.1 -->
+      <div class="space-y-3">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white">3.1 核心变革逻辑：从“夯实基础”向“周转提效”协同传导</h3>
+        <ul class="space-y-2.5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed list-disc pl-5 marker:text-neutral-400 dark:marker:text-neutral-600">
+          <li>下层底座（三大日常基础赋能）：依托回单电子化与签收联动、易用仓管 SOP 培训赋能、联合现场抽盘与线上预警，把一线行之有效的经验沉淀为长期稳定的日常机制。</li>
+          <li>上层目标（三大周转提效杠杆）：在账实清晰、凭证完整的基础上，向上协同撬动前端需求精细化、末端备货规范化与存量资产快周转，形成可持续的正向循环。</li>
+        </ul>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="space-y-4 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+        <h3 class="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white pt-2">3.2 改善方案明细表</h3>
+
+        <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <table id="solution-table" class="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-blue-700 dark:bg-blue-900/70 text-white">
+                <th class="py-3 px-4 font-bold">改善点与对应事项</th>
+                <th class="py-3 px-4 font-bold">解决思路</th>
+                <th class="py-3 px-4 font-bold">预期价值</th>
+                <th class="py-3 px-4 font-bold whitespace-nowrap">牵头责任人</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 1</strong><br/>对应痛点 1：全渠道回单留存与 OCR 审核</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">建设全渠道回单模块，统筹自提、含运直发与快运回单线上留存；以“电子回单 + 水印照”并引入 OCR 自动审核。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">减轻人工核对与归档负担，提升审核人效，夯实财税与法务合规证据链。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">善点 2</strong><br/>对应痛点 2：代理商兼职管仓标准赋能</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">发布通俗易用的代理商仓管标准指引（SOP），联合客户经理/代理商开展库存管理分层培训。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">提升代理商仓库管理能力，减少账实差异并提高库存周转效率。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>刘金<br/>庞程</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 3</strong><br/>对应痛点 3：联合现场抽盘与在建在线对账</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">1、联动仓储与工程质量既有力量开展联合抽盘；<br/>2、开发上线在建电站物料在线对账功能，固化核对留痕。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">低成本提升盘点覆盖面与账实准确度，强化在建可视化及法务合规举证支撑。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>刘金<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 4</strong><br/>电站齐套超 30 天未完工系统化承接</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">梳理固化现有每日跟踪经验，逐步推进超 30 天未完工电站的系统化辅助管理（自动预警、进度在线跟踪、联动备货管控闭环）。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">让人工经验沉淀为系统能力，为一线团队减负并稳步提升在建周转效率。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">邹阳<br/>庞程</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 5</strong><br/>逆向终止优化</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">探索新增可控“逆向终止”功能，助力可用物料及时回滚释放。（待与法务合规性确认后，确认能否执行）</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">缩短逆向流转周期，提升已拉回可用物料的复用顺畅度与整体体验。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">刘勇<br/>邹阳<br/>庞程</td>
+              </tr>
+              <tr class="bg-neutral-50/40 dark:bg-neutral-900/20">
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed align-top"><strong class="font-bold text-blue-700 dark:text-blue-400">改善点 6</strong><br/>装修物料前置提醒与弃装口径明确</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">在 180 天底线前增设系统化的 120 天温和预警与 150 天前置确认 SLA，协同法务完善特殊情形（如弃装）的处置口径。</td>
+                <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed align-top">为小安及协同团队预留更充足的跟进窗口，提升装修待回装资产复用效率。</td>
+                <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed whitespace-nowrap align-top">侯强德<br/>庞程<br/>吴瑞利</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 四、后续计划： ==================== -->
+    <section id="sec-04" class="print-card bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-6">
+      <div class="pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">四、后续计划：</h2>
+      </div>
+
+      <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-pre-wrap">整体按“01 需求调研 → 02问题分析/解决方案讨论 → 03方案定稿（Q1 里程碑） → 04  系统落地 ”稳步推进，</p>
+
+      <!-- A. 4 步横向里程碑时间轴（视觉映射） -->
+      <div class="rounded-xl bg-neutral-50/70 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 px-5 py-5">
+        <div class="relative">
+          <div class="hidden md:block absolute top-4 left-[12.5%] right-[12.5%] h-px bg-neutral-300 dark:bg-neutral-700"></div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-2 relative">
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">01</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">需求调研</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01（节前）</div>
+              </div>
+            </div>
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">02</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">问题分析/解决方案讨论</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027.01 – 02</div>
+              </div>
+            </div>
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-blue-700 dark:bg-blue-500 text-white text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-blue-100 dark:ring-blue-950/60">03</div>
+              <div>
+                <div class="text-xs font-bold text-blue-700 dark:text-blue-400">方案定稿</div>
+                <div class="text-[11px] text-blue-700/80 dark:text-blue-400/80 font-medium mt-0.5">2027.03（节后）</div>
+              </div>
+            </div>
+            <div class="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div class="relative z-10 w-8 h-8 rounded-full bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-bold flex items-center justify-center shrink-0 ring-4 ring-white dark:ring-[#121212]">04</div>
+              <div>
+                <div class="text-xs font-bold text-neutral-950 dark:text-white">系统落地</div>
+                <div class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">2027 Q2 及后续</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. 4 列路线图表（逐字一致） -->
+      <div class="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <table id="roadmap-table" class="w-full text-left border-collapse text-xs sm:text-[13px]">
+          <thead>
+            <tr class="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white">
+              <th class="py-3 px-4 font-bold whitespace-nowrap">阶段</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">时间节点</th>
+              <th class="py-3 px-4 font-bold">核心工作内容</th>
+              <th class="py-3 px-4 font-bold whitespace-nowrap">阶段输出物</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-[#121212]">
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">01 需求调研</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027.01（节前）</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">充分学习并消化现有计划物控/运维制度与组织架构发文，围绕重点协同事项与计划物流、质量、法务、税务、事业部及小安开展一次性高效访谈求证，减少对业务一线的重复打扰。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">现状调研与问题求证纪要</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">02 问题分析/解决方案讨论</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027.01 – 02</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">按“日常基础赋能 + 周转协同提效”双主线，客观梳理典型衔接情形、系统衔接断点、权责协同界面与法务/税务合规要点，形成清晰的共创优化清单。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">流程方案草案</td>
+            </tr>
+            <tr class="bg-blue-50/30 dark:bg-blue-950/20">
+              <td class="py-3.5 px-4 font-bold text-blue-700 dark:text-blue-400 whitespace-nowrap">03 方案定稿</td>
+              <td class="py-3.5 px-4 text-blue-700 dark:text-blue-400 font-medium whitespace-nowrap">2027.03（节后）</td>
+              <td class="py-3.5 px-4 text-neutral-900 dark:text-neutral-100 leading-relaxed">组织跨部门正式评审，凝聚各方共识后完成《“好电站”物料与资产全链路管控流程方案》定稿</td>
+              <td class="py-3.5 px-4 font-bold text-blue-700 dark:text-blue-400 whitespace-nowrap">流程方案（定稿）</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-neutral-950 dark:text-white whitespace-nowrap">04系统落地</td>
+              <td class="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">2027 Q2 及后续</td>
+              <td class="py-3.5 px-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">基于定稿流程方案，协同 IT 与各业务团队分步推进系统功能完善、区域试点验证与常态化运营赋能。</td>
+              <td class="py-3.5 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">系统上线与常态赋能</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== 图片放大 Lightbox 弹窗 ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button id="lightbox-close" type="button" class="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer">关闭 (ESC)</button>
+    <div class="max-w-[96vw] max-h-[92vh] overflow-auto bg-white rounded-xl p-2 shadow-2xl">
+      <img id="lightbox-img" src="" alt="" class="max-w-none w-auto max-h-[84vh] block rounded-lg" />
+      <p id="lightbox-caption" class="text-xs text-neutral-600 text-center pt-2 pb-1 px-2"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('report-theme');
+      if (saved === 'dark') root.classList.add('dark');
+      const toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          root.classList.toggle('dark');
+          localStorage.setItem('report-theme', root.classList.contains('dark') ? 'dark' : 'light');
+        });
+      }
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      function closeLb() {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.zoomable-img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt;
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lb.classList.contains('hidden')) closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>
